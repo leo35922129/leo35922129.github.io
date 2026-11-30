@@ -509,3 +509,95 @@
    (20px / 500 / --tx / -0.4px, no caps) instead of the small grey uppercase labels; Team Daily Reports card titles 600 -> 500. */
 #app.mode-daily #main .rp-sec b,#app.mode-daily #main .dr-lab > span:first-child{font-size:var(--fs-head);font-weight:500;color:var(--tx);letter-spacing:-.02em;text-transform:none;line-height:1.2}
 #app.mode-daily #main .dr-ctitle{font-weight:500}
+
+
+/* v147: Lei via CSO — "Modify team daily report page, news page, automation page, fonts, match attached image font."
+   Match the "Your time with Grok Bot" card: -apple-system / SF Pro stack, medium (500) white titles,
+   regular (400) body and grey labels, light (300) numerals, #9aa1ab secondary grey (--t-lab-c).
+   v142 Team Daily Reports section titles (20px / 500 / --tx / -0.4px, no caps) are unchanged.
+   Scoped to Team Daily Reports, News, and Automation only. Savings, Energy, Control, Trips,
+   the bottom tab bar, v134 .card-edge / --switch-gap, and News orange accents are untouched. */
+#app.mode-daily #main,
+#app.mode-report #main,
+#app.mode-auto #main,
+#sheet.auto-sheet{
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display",Segoe UI,Roboto,Helvetica,sans-serif;
+}
+
+/* News + Automation section titles: same v142 card-title style. Automation category color (Comfort/Security/Charging) is kept. */
+#app.mode-report #main .rp-sec b{
+  font-size:var(--fs-head);font-weight:500;color:var(--tx);letter-spacing:-.02em;text-transform:none;line-height:1.2}
+#app.mode-auto #main .auto-sec{
+  font-size:var(--fs-head);font-weight:500;letter-spacing:-.02em;text-transform:none;line-height:1.2}
+
+/* Player titles, story titles, comparison names, archive rows, automation card titles: medium, white */
+#app.mode-daily #main .rp-name,
+#app.mode-report #main .rp-name{
+  font-weight:500;letter-spacing:-.02em}
+#app.mode-report #main .rp-hcard h2,
+#app.mode-report #main .rp-wk b,
+#app.mode-daily #main .rp-wk b,
+#app.mode-auto #main .auto-name,
+#app.mode-auto #main .auto-push-h,
+#app.mode-auto #main .auto-add,
+#app.mode-auto #main .auto-logtop,
+#sheet.auto-sheet .auto-sheet-h{
+  font-weight:500;color:var(--tx)}
+#app.mode-report #main .rp-op .oname{font-weight:500}
+#app.mode-report #main .rp-op.tesla .oname{color:var(--fsd)}
+
+/* Story / analysis numerals: light, like the 12.2 hero */
+#app.mode-report #main .rp-hcard .num,
+#app.mode-report #main .rp-anum{font-weight:300}
+
+/* Small regular grey labels (Bot hours / Bots) */
+#app.mode-daily #main .dr-sub,
+#app.mode-daily #main .dr-rowlab,
+#app.mode-daily #main .dr-labnote,
+#app.mode-report #main .rp-kv .k,
+#app.mode-report #main .rp-tw th,
+#app.mode-report #main .rp-wk span,
+#app.mode-daily #main .rp-wk span,
+#app.mode-auto #main .auto-lab,
+#app.mode-auto #main .auto-edit label span,
+#sheet.auto-sheet .auto-field span,
+#sheet.auto-sheet .auto-edit label span{
+  font-size:var(--t-lab);font-weight:400;color:var(--t-lab-c);letter-spacing:0;text-transform:none}
+
+/* Stat / hours values: regular, medium-large, white */
+#app.mode-daily #main .dr-cright,
+#app.mode-daily #main .dr-hrs,
+#app.mode-daily #main .dr-amon{
+  font-size:var(--t-val);font-weight:400;color:var(--tx)}
+#app.mode-daily #main .dr-amonmeta{font-weight:400;color:var(--t-lab-c)}
+#app.mode-daily #main .dr-chip{font-weight:400}
+
+/* Secondary / meta / player times / previews: regular grey. News --mut may be warm on glow cards; use the shared label grey. */
+#app.mode-daily #main .rp-times,
+#app.mode-daily #main .rp-elapsed,
+#app.mode-daily #main .rp-total,
+#app.mode-report #main .rp-times,
+#app.mode-report #main .rp-elapsed,
+#app.mode-report #main .rp-total,
+#app.mode-report #main .rp-hint,
+#app.mode-report #main .rp-line:not(.on),
+#app.mode-daily #main .rp-line:not(.on),
+#app.mode-auto #main .auto-preview,
+#app.mode-auto #main .auto-meta,
+#app.mode-auto #main .auto-small,
+#app.mode-auto #main .auto-note,
+#app.mode-auto #main .auto-act{
+  font-weight:400;color:var(--t-lab-c)}
+
+/* Chips and tools: slightly softer, size unchanged. Category tabs and CTA color stay. */
+#app.mode-auto #main .auto-chip{font-weight:500}
+#app.mode-auto #main .auto-tool,
+#app.mode-auto #main .auto-pushbtn,
+#app.mode-auto #main .auto-btn,
+#app.mode-auto #main .auto-del,
+#app.mode-auto #main .auto-addtrig,
+#app.mode-auto #main .auto-cat,
+#sheet.auto-sheet .auto-btn,
+#sheet.auto-sheet .auto-del,
+#sheet.auto-sheet .auto-addtrig,
+#sheet.auto-sheet .auto-chip{font-weight:500}
