@@ -1,0 +1,913 @@
+{
+ "headlines": [
+  {
+   "h": "Cybertruck gets update 2026.44.3.1; FSD v15 still Model Y only; Musk promises tap-to-drive",
+   "t": "Teslascope logged Cybertruck AWD and Cyberbeast trucks moving from 2026.44.1 to 2026.44.3.1 on Nov 28 and 29. Not a Tesla App's release notes for the build list Cybertruck among the models, with FSD Supervised v14.3.13, Manual Battery Preconditioning (start about an hour before a fast charge, app v4.63.0 required), Charger Network View and Automatic Collision Evasion. FSD v15.0.1 reached older HW4 Model Ys without a front bumper camera, and as of Nov 26 was still limited to Model Y. On Nov 27 Musk said V15 will let you point at a spot in Reality View and have the car drive there, in a point release in a week or two.",
+   "why": "Your truck is on the v14.3.13 track now, and v15 has no confirmed Cybertruck date. Musk's timelines are targets, not commitments; EVXL's arithmetic puts tap-to-drive between Dec 4 and Dec 11.",
+   "s": [
+    "scope_ct",
+    "nata_4431",
+    "evb_week",
+    "evxl_v15",
+    "fsdupdate"
+   ],
+   "tags": [
+    "Tesla"
+   ]
+  },
+  {
+   "h": "Tesla widens Dallas Robotaxi zone about 83% and cuts fares",
+   "t": "On Nov 25 the Robotaxi account on X said the Dallas service \"just grew wider\" with \"more cars, less $.\" EV Bandit puts the new zone about 83% larger on Tesla's map, mostly north toward Farmers Branch, Addison and Richardson. Tesla gave no new fare or end date for the lower pricing. Tesla North's check of Texas records found 822 Cybercabs and 734 Model Ys under Tesla's statewide Robotaxi authorization, and Tesla's safety counter passed six million estimated autonomous miles on Nov 24.",
+   "why": "A second city's zone nearly doubled within a week of Cybercab launch. Texas records show authorizations statewide, not how many cars run in Dallas, and Tesla did not give a fleet count.",
+   "s": [
+    "tn_dallas",
+    "evb_week"
+   ],
+   "tags": [
+    "Tesla"
+   ]
+  },
+  {
+   "h": "Waymo recalls nearly 4,500 vehicles over closed freeway lanes",
+   "t": "Waymo said (CNBC, Nov 24) its new recall covers nearly 4,500 vehicles and was prompted by 11 incidents of robotaxis entering closed freeway lanes since Oct 1, including three on a single day this month. NHTSA acknowledged the recall (26E086) on Nov 23. The Verge adds a Nov 6 incident on I-280 where a Waymo tried to pass two California Highway Patrol cruisers during a traffic break. Waymo paused commercial freeway rides across all US markets after California's DMV barred it from state freeways.",
+   "why": "Freeways were supposed to be the easy part. This is the second freeway pause of the year, and the remedy is still being developed.",
+   "s": [
+    "cnbc_recall",
+    "nhtsa_26e086",
+    "verge_waymo"
+   ],
+   "tags": [
+    "Waymo",
+    "NHTSA"
+   ]
+  },
+  {
+   "h": "EU moves Tesla Assisted Driving vote from Dec 1 to Dec 15",
+   "t": "Automotive World reports the EU committee (TCMV) that may consider bloc-wide approval of Tesla Assisted Driving now meets Dec 15, not Dec 1; no reason was given. Twelve countries have recognised the Dutch approval, together about 29% of EU population by Electrek's count. Approval needs 15 of 27 states and 65% of population. Germany, which has said it will vote yes, would lift the total to about 47%.",
+   "why": "Tesla still needs France, or Spain and Poland. A rejection would invalidate national approvals already granted, so a vote is not guaranteed to help.",
+   "s": [
+    "aw_eu",
+    "electrek_italy"
+   ],
+   "tags": [
+    "Tesla"
+   ]
+  },
+  {
+   "h": "Uber, Nuro and Lucid begin driverless testing of Gravity robotaxis",
+   "t": "TechCrunch reports (Nov 24) that Uber and Nuro started driverless testing of Lucid Gravity SUVs in the San Francisco Bay Area, with employee rides coming soon and a commercial launch in Q1 2027. Uber's Lucid investment has grown from $300 million to $500 million, and its commitment is at least 35,000 Gravity vehicles.",
+   "why": "This is the first real challenge to Waymo and Tesla in the Bay Area, but it is employee-only until 2027.",
+   "s": [
+    "tc_nuro"
+   ],
+   "tags": [
+    "Uber",
+    "Nuro",
+    "Lucid"
+   ]
+  },
+  {
+   "h": "NIO unveils NWM 3.0 world model; December rollout",
+   "t": "At NIO IN on Nov 25, NIO said NWM 3.0 cuts onboard compute for attention 36-fold, cuts vehicle control latency 54%, and needs 40% fewer driver interventions than the prior generation (company figures). It rolls out from December to Banyan, Cedar, Cedar S and Coconut+ systems after regulatory filing and clearance.",
+   "why": "A concrete world-model claim from China, but the numbers are NIO's own and the rollout is subject to approval.",
+   "s": [
+    "nio_in"
+   ],
+   "tags": [
+    "NIO"
+   ]
+  },
+  {
+   "h": "XPeng debuts VLA 3.0, IRON humanoid and a robotaxi for 2027",
+   "t": "At its Nov 25 AI Day XPeng unveiled the Turing Physical AI Architecture (VLA 3.0), showed its IRON humanoid (store-assistant training in Q1 2027, public release targeted Q2 2027) and said its first purpose-built robotaxi, YOYO-01, is scheduled for 2027.",
+   "why": "XPeng is tying cars, robots and robotaxis to one AI stack, the same shared-brain idea Tesla describes for FSD, Robotaxi and Optimus.",
+   "s": [
+    "xpeng_ai"
+   ],
+   "tags": [
+    "XPeng"
+   ]
+  },
+  {
+   "h": "Huawei launches Xingchi, a mass-market L2 driving brand",
+   "t": "On Nov 26 Huawei's Yinwang unit launched Xingchi for mainstream L2 assisted driving, with over 10 models expected in 2027 from Deepal, Wuling, Trumpchi, Arcfox and Dongfeng eπ. Qiankun ADS will focus on higher-level autonomy. Both share the WEWA architecture. China's first mandatory L3 and L4 standard takes effect July 1, 2027.",
+   "why": "Huawei is splitting the market: cheap L2 for volume, ADS for autonomy.",
+   "s": [
+    "cnev_xingchi",
+    "huawei_xc"
+   ],
+   "tags": [
+    "Huawei"
+   ]
+  }
+ ],
+ "watch": [
+  {
+   "t": "Tesla: V15 point release with tap-to-drive (Musk: a week or two from Nov 27), V15 wide release in December, and whether Cybertruck is on the list.",
+   "s": [
+    "evxl_v15",
+    "fsdupdate"
+   ],
+   "tags": [
+    "Tesla"
+   ]
+  },
+  {
+   "t": "Dec 15: EU committee meeting on Tesla Assisted Driving; watch France, Spain and Poland.",
+   "s": [
+    "aw_eu"
+   ],
+   "tags": [
+    "Tesla"
+   ]
+  },
+  {
+   "t": "Waymo: the closed-lane recall remedy and California DMV conditions for restoring freeway service.",
+   "s": [
+    "cnbc_recall",
+    "verge_waymo"
+   ],
+   "tags": [
+    "Waymo",
+    "NHTSA"
+   ]
+  },
+  {
+   "t": "Dallas: Cybercab and Model Y fleet size after the zone growth; Cybercabs seen arriving in Florida with no launch announced.",
+   "s": [
+    "tn_dallas",
+    "tn_florida"
+   ],
+   "tags": [
+    "Tesla"
+   ]
+  },
+  {
+   "t": "NIO NWM 3.0 December rollout, pending regulatory clearance.",
+   "s": [
+    "nio_in"
+   ],
+   "tags": [
+    "NIO"
+   ]
+  },
+  {
+   "t": "Dec 9: Rivian Autonomy and AI Day.",
+   "s": [
+    "cnbc_rivian"
+   ],
+   "tags": [
+    "Rivian"
+   ]
+  },
+  {
+   "t": "Li Auto OTA 9.3 is reported to target year end with about 250 ms latency.",
+   "s": [
+    "li93"
+   ],
+   "tags": [
+    "Li Auto"
+   ]
+  }
+ ],
+ "robotaxi_table": {
+  "columns": [
+   "Operator",
+   "Where",
+   "Driverless status",
+   "Fleet",
+   "This week"
+  ],
+  "rows": [
+   [
+    {
+     "t": "Tesla",
+     "operator_id": "tesla"
+    },
+    {
+     "t": "Austin and Dallas Cybercab; Model Y in Texas and other metros; Dallas zone about 83% larger since Nov 25",
+     "s": [
+      "tn_dallas",
+      "evb_week"
+     ]
+    },
+    {
+     "t": "Driverless Model Y and Cybercab; Bay Area still has drivers",
+     "s": [
+      "insideevs_dallas"
+     ]
+    },
+    {
+     "t": "822 Cybercabs and 734 Model Ys on the Texas authorization (Tesla North check, Nov 25)",
+     "s": [
+      "tn_dallas"
+     ]
+    },
+    {
+     "t": "Dallas zone and fare cut Nov 25; six million autonomous miles on the safety counter Nov 24; V15 still Model Y only",
+     "s": [
+      "tn_dallas",
+      "evxl_v15"
+     ]
+    }
+   ],
+   [
+    {
+     "t": "Waymo",
+     "operator_id": "waymo"
+    },
+    {
+     "t": "14 paid-ride cities reported by CARC (Denver, San Diego, Tampa added); service areas grew in 5 cities",
+     "s": [
+      "carc_waymo14",
+      "waymo_oct27"
+     ]
+    },
+    {
+     "t": "Fully driverless, paid; freeway rides paused nationwide",
+     "s": [
+      "verge_waymo"
+     ]
+    },
+    {
+     "t": "4,000+ vehicles and 500,000+ paid rides a week (CARC); 1,364 registered in Texas",
+     "s": [
+      "carc_waymo14",
+      "evwire_changelog"
+     ]
+    },
+    {
+     "t": "Recall of nearly 4,500 vehicles after 11 closed-lane incidents (Nov 24)",
+     "s": [
+      "cnbc_recall",
+      "nhtsa_26e086"
+     ]
+    }
+   ],
+   [
+    {
+     "t": "Zoox",
+     "operator_id": "zoox"
+    },
+    {
+     "t": "Las Vegas (app and Uber), San Francisco early riders; Santa Monica, Atlanta, Austin, Miami testing",
+     "s": [
+      "zoox_uber",
+      "zoox_la",
+      "latimes_zoox"
+     ]
+    },
+    {
+     "t": "Driverless, purpose-built; public in Las Vegas",
+     "s": [
+      "zoox_uber"
+     ]
+    },
+    {
+     "t": "85 registered in Texas (Nov 23)",
+     "s": [
+      "evwire_tracker"
+     ]
+    },
+    {
+     "t": "No new launch this week; employee rides began in Atlanta and Los Angeles earlier in November",
+     "s": [
+      "zoox_atl",
+      "zoox_la"
+     ]
+    }
+   ],
+   [
+    {
+     "t": "Baidu Apollo Go",
+     "operator_id": "baidu-apollo-go"
+    },
+    {
+     "t": "30 cities (Oct); Dubai, Hong Kong, London testing",
+     "s": [
+      "baidu_q3"
+     ]
+    },
+    {
+     "t": "390M+ fully autonomous km cumulative (carried from last week)",
+     "s": [
+      "baidu_q3"
+     ]
+    },
+    {
+     "t": "Not stated in the release"
+    },
+    {
+     "t": "No new item found this week"
+    }
+   ],
+   [
+    {
+     "t": "Pony.ai",
+     "operator_id": "pony-ai"
+    },
+    {
+     "t": "China tier-one cities; Guangzhou area now over 1,000 sq km; Zagreb test rides; London and Manchester planned",
+     "s": [
+      "pony_q3"
+     ]
+    },
+    {
+     "t": "Gen-7 fully driverless commercial in China; Zagreb invited riders",
+     "s": [
+      "pony_q3",
+      "pony_toyota"
+     ]
+    },
+    {
+     "t": "2,768 (Sep 30); target 3,500 by year end",
+     "s": [
+      "pony_q3"
+     ]
+    },
+    {
+     "t": "No new item found this week"
+    }
+   ],
+   [
+    {
+     "t": "WeRide",
+     "operator_id": "weride"
+    },
+    {
+     "t": "China plus overseas markets incl. Spain, Switzerland, Belgium and France; Slovakia road testing",
+     "s": [
+      "weride_q3"
+     ]
+    },
+    {
+     "t": "Guangzhou robotaxi operations at positive unit economics; overseas is over 90% of robotaxi revenue",
+     "s": [
+      "weride_q3"
+     ]
+    },
+    {
+     "t": "About 4,100 L4 vehicles, 2,300+ robotaxis (Oct 31)",
+     "s": [
+      "weride_q3"
+     ]
+    },
+    {
+     "t": "No new item found this week"
+    }
+   ]
+  ]
+ },
+ "adas_table": {
+  "columns": [
+   "System",
+   "What it does today",
+   "Next step"
+  ],
+  "rows": [
+   [
+    {
+     "t": "Tesla FSD (Supervised) v14.3.13 / v15",
+     "operator_id": "tesla"
+    },
+    {
+     "t": "2026.44.3.1 reaching Cybertrucks Nov 28 and 29 with FSD v14.3.13; v15.0.1 on older HW4 Model Ys (Model Y only)",
+     "s": [
+      "scope_ct",
+      "nata_4431",
+      "evb_week"
+     ]
+    },
+    {
+     "t": "V15 tap-to-drive in a week or two (Musk); V15 wide in December; EU vote Dec 15",
+     "s": [
+      "evxl_v15",
+      "aw_eu"
+     ]
+    }
+   ],
+   [
+    {
+     "t": "GM Super Cruise",
+     "operator_id": "gm"
+    },
+    {
+     "t": "Hands-free on mapped highways; about 750,000 enabled vehicles in North America (Nov 9 report)",
+     "s": [
+      "sc_eu"
+     ]
+    },
+    {
+     "t": "Europe from mid-December; eyes-off targeted for 2028",
+     "s": [
+      "sc_eu",
+      "gm_eyesoff"
+     ]
+    }
+   ],
+   [
+    {
+     "t": "Rivian",
+     "operator_id": "rivian"
+    },
+    {
+     "t": "Invitation-only Autonomy Early Access program for Gen 2 R1 and R2 owners",
+     "s": [
+      "ev_rivian"
+     ]
+    },
+    {
+     "t": "Dec 9 event; broader release 2027",
+     "s": [
+      "cnbc_rivian"
+     ]
+    }
+   ],
+   [
+    {
+     "t": "Mercedes MB.Drive Assist Pro",
+     "operator_id": "mercedes-benz"
+    },
+    {
+     "t": "Point-to-point L2; hands-free on highways, hand on wheel in cities; NVIDIA Hyperion and Alpamayo cited for robotaxi work",
+     "s": [
+      "mb",
+      "nvda_call"
+     ]
+    },
+    {
+     "t": "Broad rollout early next year incl. OTA for eligible cars",
+     "s": [
+      "mb"
+     ]
+    }
+   ],
+   [
+    {
+     "t": "BMW",
+     "operator_id": "bmw"
+    },
+    {
+     "t": "City Assistant stops and starts at lights",
+     "s": [
+      "bmw"
+     ]
+    },
+    {
+     "t": "Navigation-guided city L2 in Germany from 2027",
+     "s": [
+      "bmw"
+     ]
+    }
+   ],
+   [
+    {
+     "t": "Huawei ADS and Xingchi",
+     "operator_id": "huawei"
+    },
+    {
+     "t": "Xingchi mass-market L2 brand launched Nov 26; Qiankun ADS aimed at higher-level autonomy",
+     "s": [
+      "cnev_xingchi",
+      "huawei_xc"
+     ]
+    },
+    {
+     "t": "More than 10 Xingchi models in 2027; China L3 and L4 standard effective July 1, 2027",
+     "s": [
+      "cnev_xingchi"
+     ]
+    }
+   ],
+   [
+    {
+     "t": "BYD God's Eye",
+     "operator_id": "byd"
+    },
+    {
+     "t": "Denza N8 (Nov 12) lists lidar-based God's Eye B and 5.0; launch claims only",
+     "s": [
+      "denza"
+     ]
+    },
+    {
+     "t": "No new item this week"
+    }
+   ],
+   [
+    {
+     "t": "Li Auto",
+     "operator_id": "li-auto"
+    },
+    {
+     "t": "OTA 9.2 (Nov 6) adds a 3D ViT perception model and Apple CarPlay",
+     "s": [
+      "li_ota"
+     ]
+    },
+    {
+     "t": "CEO said it brings Mach VLA 2.5; rollout detail not confirmed by Li Auto",
+     "s": [
+      "li_ota"
+     ]
+    }
+   ]
+  ]
+ },
+ "deep": [
+  {
+   "h": "Tesla FSD & Robotaxi",
+   "tags": [
+    "Tesla",
+    "Waymo"
+   ],
+   "items": [
+    {
+     "t": "Cybertruck software. Teslascope logged a Cybertruck AWD and a Cyberbeast moving from 2026.44.1 to 2026.44.3.1 on Nov 28 and 29. Not a Tesla App's release notes, dated Nov 26, list Cybertruck among the models and name FSD Supervised v14.3.13 and v14.3 Lite, Automatic Collision Evasion and Start Self-Driving from Park alongside the new features. Those are Tesla's notes; we did not verify each item on a truck.",
+     "s": [
+      "scope_ct",
+      "nata_4431"
+     ],
+     "tags": [
+      "Tesla"
+     ]
+    },
+    {
+     "t": "New in the build. Manual Battery Preconditioning: start about an hour before fast charging, and the optimal temperature is held for thirty minutes. The mobile app can start it from Charging, Precondition for Fast Charging, and needs app v4.63.0. Charger Network View clusters charger pins on the map at normal zoom.",
+     "s": [
+      "nata_4431",
+      "evb_week"
+     ],
+     "tags": [
+      "Tesla"
+     ]
+    },
+    {
+     "t": "FSD v15. Tesla began the rollout Nov 21. On Nov 24 an owner showed build 2026.38.6.11 downloading on an older Model Y, one built before the 2025 refresh and without the front bumper camera. As of Nov 26 it was still Model Y only. Cybertruck has AI4 hardware, but Tesla has not announced a Cybertruck date.",
+     "s": [
+      "evb_week",
+      "evxl_v15",
+      "fsdupdate"
+     ],
+     "tags": [
+      "Tesla"
+     ]
+    },
+    {
+     "t": "Tap-to-drive. Musk posted at 10:06 p.m. Eastern on Nov 27 that V15 will let you point at a spot in Reality View and have the car go there, in a point release in a week or two. He answered Yeah when asked if it would include choosing a parking space. Today V15 highlights parking lots and street spots at your destination and you tap one, but FSD picks the individual space. V15 is still FSD Supervised, so you keep watching the road.",
+     "s": [
+      "evxl_v15"
+     ],
+     "tags": [
+      "Tesla"
+     ]
+    },
+    {
+     "t": "Dallas Robotaxi. Tesla said on Nov 25 that Dallas grew wider with more cars and lower fares, without giving a new fare, a fleet figure or how long the pricing lasts. EV Bandit puts the zone about 83% larger by Tesla's map, and Tesla North describes growth to the north past University Park toward Farmers Branch, Addison and Richardson.",
+     "s": [
+      "tn_dallas",
+      "evb_week"
+     ],
+     "tags": [
+      "Tesla"
+     ]
+    },
+    {
+     "t": "Fleet and miles. Tesla North's check of Texas vehicle records found 822 Cybercabs and 734 Model Ys under the statewide Robotaxi authorization; the registry does not split vehicles by city. The Robotaxi safety counter passed six million estimated autonomous miles on Nov 24. Tesla North also reports Cybercabs arriving on three truckloads in Florida, with no Florida Cybercab launch announced.",
+     "s": [
+      "tn_dallas",
+      "tn_florida"
+     ],
+     "tags": [
+      "Tesla"
+     ]
+    },
+    {
+     "t": "Used Cybertruck prices. EV Bandit reports asking prices for used Cybertrucks up about 10 to 15% in a month. These are asking prices, not what trucks sell for.",
+     "s": [
+      "evb_week"
+     ],
+     "tags": [
+      "Tesla"
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Robotaxi & L4 (beyond Tesla)",
+   "tags": [
+    "Waymo",
+    "Uber",
+    "Nuro",
+    "Lucid",
+    "Zoox"
+   ],
+   "items": [
+    {
+     "t": "Waymo recall. The recall covers nearly 4,500 vehicles and followed 11 incidents of robotaxis entering closed freeway lanes since Oct 1, three of them on one day in November. NHTSA's Nov 23 letter acknowledges recall 26E086 for fifth and sixth generation vehicles. A second recall, over manual traffic control, followed a May 8 collision in which a Waymo obeyed an officer who was then obstructed; Waymo says that update was completed Nov 6.",
+     "s": [
+      "cnbc_recall",
+      "nhtsa_26e086"
+     ],
+     "tags": [
+      "Waymo",
+      "NHTSA"
+     ]
+    },
+    {
+     "t": "Why freeways are hard. The Verge reports a Nov 6 incident on I-280 in which a driverless Waymo tried to overtake two California Highway Patrol cruisers during a traffic break, and says repeated construction-zone failures led to California's ban and Waymo's decision to pause commercial freeway rides in all US markets.",
+     "s": [
+      "verge_waymo"
+     ],
+     "tags": [
+      "Waymo"
+     ]
+    },
+    {
+     "t": "Uber, Nuro and Lucid. Driverless testing of Lucid Gravity SUVs has started on Bay Area public streets, with employee rides soon and a commercial launch planned for Q1 2027. TechCrunch reports Uber's Lucid investment grew from $300 million to $500 million and that Uber has agreed to buy at least 35,000 Gravity vehicles.",
+     "s": [
+      "tc_nuro"
+     ],
+     "tags": [
+      "Uber",
+      "Nuro",
+      "Lucid"
+     ]
+    },
+    {
+     "t": "Zoox. We found no new Zoox launch this week. Earlier in November Zoox began employee-only operations in Atlanta and Los Angeles; public launch dates are not set.",
+     "s": [
+      "zoox_atl",
+      "zoox_la"
+     ],
+     "tags": [
+      "Zoox"
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Consumer ADAS / L2+",
+   "tags": [
+    "Rivian",
+    "GM",
+    "Mercedes",
+    "BMW"
+   ],
+   "items": [
+    {
+     "t": "Huawei Xingchi. See China below: the largest consumer-ADAS item of the week was Huawei's new mass-market brand.",
+     "s": [
+      "cnev_xingchi"
+     ],
+     "tags": [
+      "Huawei"
+     ]
+    },
+    {
+     "t": "Western automakers. We found no new announcements this week from GM, Ford, Rivian, Mercedes, BMW or VW in the sources we opened. For context, Rivian's Autonomy and AI Day is Dec 9, and GM and Ford both target eyes-off driving in 2028.",
+     "s": [
+      "cnbc_rivian",
+      "gm_eyesoff"
+     ],
+     "tags": [
+      "Rivian",
+      "GM",
+      "Ford"
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Chips & compute",
+   "tags": [
+    "NVIDIA",
+    "NIO",
+    "XPeng"
+   ],
+   "items": [
+    {
+     "t": "No major new chip launch. We found no new NVIDIA DRIVE or Qualcomm automotive announcement in the window. For context before the window, Kakao Mobility signed a Level 4 cooperation MOU on NVIDIA Hyperion and Thor on Nov 9.",
+     "s": [
+      "kakao_nv"
+     ],
+     "tags": [
+      "NVIDIA"
+     ]
+    },
+    {
+     "t": "NIO's efficiency claims. NIO says NWM 3.0 needs 36 times less onboard compute for attention, cuts chassis control latency 78% and overall vehicle control latency 54%, through joint work on algorithms, chips and chassis control. These are NIO's figures.",
+     "s": [
+      "nio_in"
+     ],
+     "tags": [
+      "NIO"
+     ]
+    },
+    {
+     "t": "XPeng's own stack. XPeng describes a full stack from proprietary chips and AI models to perception, control and hardware, shared by its cars and its IRON humanoid.",
+     "s": [
+      "xpeng_ai"
+     ],
+     "tags": [
+      "XPeng"
+     ]
+    }
+   ]
+  },
+  {
+   "h": "China",
+   "tags": [
+    "NIO",
+    "XPeng",
+    "Huawei",
+    "Li Auto"
+   ],
+   "items": [
+    {
+     "t": "NIO NWM 3.0. Unveiled Nov 25 at NIO IN in Guangzhou. NIO says training efficiency is five times the previous generation and driver interventions fall 40%. From December it rolls out to all users of Banyan, Cedar, Cedar S and Coconut+ systems after regulatory filing and clearance. NIO also unveiled NOMI Intelligence 4.0.",
+     "s": [
+      "nio_in"
+     ],
+     "tags": [
+      "NIO"
+     ]
+    },
+    {
+     "t": "XPeng. At its eighth AI Day on Nov 25, XPeng unveiled the Turing Physical AI Architecture (VLA 3.0) and showed IRON. IRON begins store-assistant training in Q1 2027 with a public release targeted for Q2 2027. XPeng's first purpose-built robotaxi, YOYO-01, is scheduled for 2027.",
+     "s": [
+      "xpeng_ai"
+     ],
+     "tags": [
+      "XPeng"
+     ]
+    },
+    {
+     "t": "Huawei Xingchi. Launched Nov 26 for mainstream L2 assisted driving. More than 10 models are expected in 2027, starting with Deepal, Wuling, Trumpchi, Arcfox and Dongfeng eπ. Qiankun ADS, now in its fifth generation, will focus on autonomy. Both use the WEWA architecture and share cloud compute and data.",
+     "s": [
+      "cnev_xingchi",
+      "huawei_xc"
+     ],
+     "tags": [
+      "Huawei"
+     ]
+    },
+    {
+     "t": "Li Auto. OTA 9.3 is reported to target year end, with about 15 frames per second inference and roughly 250 millisecond latency. That is a reported target.",
+     "s": [
+      "li93"
+     ],
+     "tags": [
+      "Li Auto"
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Regulation & safety",
+   "tags": [
+    "Tesla",
+    "Waymo",
+    "NHTSA"
+   ],
+   "items": [
+    {
+     "t": "EU vote. The committee meeting moved to Dec 15. Bloc-wide approval needs 15 of 27 states representing 65% of population; twelve countries are about 29%, Germany would make about 47% by Electrek's calculation, leaving France, or Spain and Poland. Sweden asked in June for rejection unless Tesla removes the ability to drive above the limit. Tesla has cut its maximum speed offset from 50% to 10% above the limit, and Musk said in October he would be surprised if approval took longer than Q1 2027.",
+     "s": [
+      "aw_eu"
+     ],
+     "tags": [
+      "Tesla"
+     ]
+    },
+    {
+     "t": "NHTSA on Tesla. Investigation EA26002, into whether FSD's camera-degradation detection warns drivers in time in glare, fog and dust, remains open per NHTSA's file. NHTSA's page lists an estimated 3.2 million vehicles; no finding has been reported.",
+     "s": [
+      "nhtsa_ea26002"
+     ],
+     "tags": [
+      "Tesla",
+      "NHTSA"
+     ]
+    },
+    {
+     "t": "NHTSA on Waymo. Besides the recall, CNBC notes NHTSA's recall query over robotaxis passing stopped school buses, and separate NHTSA and NTSB probes of a Waymo that struck a child in Santa Monica.",
+     "s": [
+      "cnbc_recall"
+     ],
+     "tags": [
+      "Waymo",
+      "NHTSA"
+     ]
+    }
+   ]
+  },
+  {
+   "h": "SDV & OTA",
+   "tags": [
+    "Tesla",
+    "Li Auto",
+    "NIO"
+   ],
+   "items": [
+    {
+     "t": "Tesla builds. In about a week and a half Tesla's tracked builds went from 2026.44.1 to 2026.44.3.1, with v15's 2026.38.6.11 on a separate early-access track. Not a Tesla App's tracker showed 435 cars, 3.5% of its tracked fleet, on 2026.44.3.1 when we opened it, so this rollout is just starting.",
+     "s": [
+      "nata_4431",
+      "scope_ct"
+     ],
+     "tags": [
+      "Tesla"
+     ]
+    },
+    {
+     "t": "NIO and Li Auto OTA. NIO's NWM 3.0 arrives by OTA from December, pending clearance. Li Auto's OTA 9.2 shipped Nov 6 and OTA 9.3 is targeted for year end.",
+     "s": [
+      "nio_in",
+      "li93"
+     ],
+     "tags": [
+      "NIO",
+      "Li Auto"
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Funding & deals",
+   "tags": [
+    "Uber",
+    "Nuro",
+    "Lucid"
+   ],
+   "items": [
+    {
+     "t": "Uber, Nuro, Lucid. The week's financial detail is a reminder of scale: Uber's Lucid commitment is $500 million with at least 35,000 vehicles, and TechCrunch reports nearly $500 million into Nuro. We found no new funding rounds this week in sources we opened.",
+     "s": [
+      "tc_nuro"
+     ],
+     "tags": [
+      "Uber",
+      "Nuro",
+      "Lucid"
+     ]
+    }
+   ]
+  }
+ ],
+ "before": [
+  {
+   "t": "Pony.ai reported Q3 revenue of $44.6 million, up 75.2% (Nov 17).",
+   "s": [
+    "pony_q3"
+   ],
+   "tags": [
+    "Pony.ai"
+   ]
+  },
+  {
+   "t": "WeRide reported Q3 revenue of RMB321.5 million, up 88%.",
+   "s": [
+    "weride_q3"
+   ],
+   "tags": [
+    "WeRide"
+   ]
+  },
+  {
+   "t": "Zoox began employee rides in Atlanta (Nov 13) and Los Angeles (Nov 19).",
+   "s": [
+    "zoox_atl",
+    "zoox_la"
+   ],
+   "tags": [
+    "Zoox"
+   ]
+  },
+  {
+   "t": "Italy became the twelfth country to approve Tesla Assisted Driving (Nov 20).",
+   "s": [
+    "electrek_italy"
+   ],
+   "tags": [
+    "Tesla"
+   ]
+  },
+  {
+   "t": "Aurora's Q3 letter (Oct 28) reported 500,000 driverless miles.",
+   "s": [
+    "aurora"
+   ],
+   "tags": [
+    "Aurora"
+   ]
+  }
+ ],
+ "analysis": [
+  "The biggest story is Waymo's freeway retreat: a recall of nearly 4,500 vehicles after 11 closed-lane incidents, with freeway rides still paused nationwide, while Tesla widened Dallas and cut fares.",
+  "For your Cybertruck, 2026.44.3.1 is the live update. V15 has no confirmed Cybertruck date, and Musk's tap-to-drive timeline is a target.",
+  "Texas authorizations are not service data. 822 Cybercabs and 734 Model Ys are statewide authorizations, and Tesla has not given a Dallas fleet count.",
+  "The EU still needs France, or Spain and Poland. The Dec 15 meeting may not produce a vote.",
+  "China is shipping driving AI claims. NIO, XPeng and Huawei all announced this week, but the performance numbers are company claims."
+ ]
+}

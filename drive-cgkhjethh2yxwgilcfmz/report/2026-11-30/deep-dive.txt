@@ -1,0 +1,96 @@
+Autonomy Weekly, for the week of November 24 to 30, 2026. This is the deep dive. It covers the top stories, then eight themes, a Tesla versus competitors comparison, and what to watch.
+Top stories.
+Story one. Cybertruck gets update 2026.44.3.1; FSD version 15 still Model Y only; Musk promises tap-to-drive.
+Teslascope logged Cybertruck AWD and Cyberbeast trucks moving from 2026.44.1 to 2026.44.3.1 on Nov 28 and 29. Not a Tesla App's release notes for the build list Cybertruck among the models, with FSD Supervised version 14.3.13, Manual Battery Preconditioning (start about an hour before a fast charge, app version 4.63.0 required), Charger Network View and Automatic Collision Evasion. FSD version 15.0.1 reached older HW4 Model Ys without a front bumper camera, and as of Nov 26 was still limited to Model Y. On Nov 27 Musk said version 15 will let you point at a spot in Reality View and have the car drive there, in a point release in a week or two.
+Why it matters. Your truck is on the version 14.3.13 track now, and version 15 has no confirmed Cybertruck date. Musk's timelines are targets, not commitments; EVXL's arithmetic puts tap-to-drive between Dec 4 and Dec 11.
+Story two. Tesla widens Dallas Robotaxi zone about 83% and cuts fares.
+On Nov 25 the Robotaxi account on X said the Dallas service just grew wider with more cars, less money. EV Bandit puts the new zone about 83% larger on Tesla's map, mostly north toward Farmers Branch, Addison and Richardson. Tesla gave no new fare or end date for the lower pricing. Tesla North's check of Texas records found 822 Cybercabs and 734 Model Ys under Tesla's statewide Robotaxi authorization, and Tesla's safety counter passed six million estimated autonomous miles on Nov 24.
+Why it matters. A second city's zone nearly doubled within a week of Cybercab launch. Texas records show authorizations statewide, not how many cars run in Dallas, and Tesla did not give a fleet count.
+Story three. Waymo recalls nearly 4,500 vehicles over closed freeway lanes.
+Waymo said (CNBC, Nov 24) its new recall covers nearly 4,500 vehicles and was prompted by 11 incidents of robotaxis entering closed freeway lanes since Oct 1, including three on a single day this month. NHTSA acknowledged the recall (26E086) on Nov 23. The Verge adds a Nov 6 incident on Interstate 280 where a Waymo tried to pass two California Highway Patrol cruisers during a traffic break. Waymo paused commercial freeway rides across all US markets after California's DMV barred it from state freeways.
+Why it matters. Freeways were supposed to be the easy part. This is the second freeway pause of the year, and the remedy is still being developed.
+Story four. EU moves Tesla Assisted Driving vote from Dec 1 to Dec 15.
+Automotive World reports the EU committee (TCMV) that may consider bloc-wide approval of Tesla Assisted Driving now meets Dec 15, not Dec 1; no reason was given. Twelve countries have recognised the Dutch approval, together about 29% of EU population by Electrek's count. Approval needs 15 of 27 states and 65% of population. Germany, which has said it will vote yes, would lift the total to about 47%.
+Why it matters. Tesla still needs France, or Spain and Poland. A rejection would invalidate national approvals already granted, so a vote is not guaranteed to help.
+Story five. Uber, Nuro and Lucid begin driverless testing of Gravity robotaxis.
+TechCrunch reports (Nov 24) that Uber and Nuro started driverless testing of Lucid Gravity SUVs in the San Francisco Bay Area, with employee rides coming soon and a commercial launch in the first quarter 2027. Uber's Lucid investment has grown from $300 million to $500 million, and its commitment is at least 35,000 Gravity vehicles.
+Why it matters. This is the first real challenge to Waymo and Tesla in the Bay Area, but it is employee-only until 2027.
+Story six. NIO unveils NWM 3.0 world model; December rollout.
+At NIO IN on Nov 25, NIO said NWM 3.0 cuts onboard compute for attention 36-fold, cuts vehicle control latency 54%, and needs 40% fewer driver interventions than the prior generation (company figures). It rolls out from December to Banyan, Cedar, Cedar S and Coconut+ systems after regulatory filing and clearance.
+Why it matters. A concrete world-model claim from China, but the numbers are NIO's own and the rollout is subject to approval.
+Story seven. XPeng debuts V L A 3.0, IRON humanoid and a robotaxi for 2027.
+At its Nov 25 AI Day XPeng unveiled the Turing Physical AI Architecture (V L A 3.0), showed its IRON humanoid (store-assistant training in the first quarter 2027, public release targeted the second quarter 2027) and said its first purpose-built robotaxi, YOYO-01, is scheduled for 2027.
+Why it matters. XPeng is tying cars, robots and robotaxis to one AI stack, the same shared-brain idea Tesla describes for FSD, Robotaxi and Optimus.
+Story eight. Huawei launches Xingchi, a mass-market level 2 driving brand.
+On Nov 26 Huawei's Yinwang unit launched Xingchi for mainstream level 2 assisted driving, with over 10 models expected in 2027 from Deepal, Wuling, Trumpchi, Arcfox and Dongfeng e pi. Qiankun ADS will focus on higher-level autonomy. Both share the WEWA architecture. China's first mandatory level 3 and level 4 standard takes effect July 1, 2027.
+Why it matters. Huawei is splitting the market: cheap level 2 for volume, ADS for autonomy.
+Part one. Tesla FSD & Robotaxi.
+Cybertruck software. Teslascope logged a Cybertruck AWD and a Cyberbeast moving from 2026.44.1 to 2026.44.3.1 on Nov 28 and 29. Not a Tesla App's release notes, dated Nov 26, list Cybertruck among the models and name FSD Supervised version 14.3.13 and version 14.3 Lite, Automatic Collision Evasion and Start Self-Driving from Park alongside the new features. Those are Tesla's notes; we did not verify each item on a truck.
+New in the build. Manual Battery Preconditioning: start about an hour before fast charging, and the optimal temperature is held for thirty minutes. The mobile app can start it from Charging, Precondition for Fast Charging, and needs app version 4.63.0. Charger Network View clusters charger pins on the map at normal zoom.
+FSD version 15. Tesla began the rollout Nov 21. On Nov 24 an owner showed build 2026.38.6.11 downloading on an older Model Y, one built before the 2025 refresh and without the front bumper camera. As of Nov 26 it was still Model Y only. Cybertruck has AI4 hardware, but Tesla has not announced a Cybertruck date.
+Tap-to-drive. Musk posted at 10:06 PM Eastern on Nov 27 that version 15 will let you point at a spot in Reality View and have the car go there, in a point release in a week or two. He answered Yeah when asked if it would include choosing a parking space. Today version 15 highlights parking lots and street spots at your destination and you tap one, but FSD picks the individual space. version 15 is still FSD Supervised, so you keep watching the road.
+Dallas Robotaxi. Tesla said on Nov 25 that Dallas grew wider with more cars and lower fares, without giving a new fare, a fleet figure or how long the pricing lasts. EV Bandit puts the zone about 83% larger by Tesla's map, and Tesla North describes growth to the north past University Park toward Farmers Branch, Addison and Richardson.
+Fleet and miles. Tesla North's check of Texas vehicle records found 822 Cybercabs and 734 Model Ys under the statewide Robotaxi authorization; the registry does not split vehicles by city. The Robotaxi safety counter passed six million estimated autonomous miles on Nov 24. Tesla North also reports Cybercabs arriving on three truckloads in Florida, with no Florida Cybercab launch announced.
+Used Cybertruck prices. EV Bandit reports asking prices for used Cybertrucks up about 10 to 15% in a month. These are asking prices, not what trucks sell for.
+Part two. Robotaxi & level 4 (beyond Tesla).
+Waymo recall. The recall covers nearly 4,500 vehicles and followed 11 incidents of robotaxis entering closed freeway lanes since Oct 1, three of them on one day in November. NHTSA's Nov 23 letter acknowledges recall 26E086 for fifth and sixth generation vehicles. A second recall, over manual traffic control, followed a May 8 collision in which a Waymo obeyed an officer who was then obstructed; Waymo says that update was completed Nov 6.
+Why freeways are hard. The Verge reports a Nov 6 incident on Interstate 280 in which a driverless Waymo tried to overtake two California Highway Patrol cruisers during a traffic break, and says repeated construction-zone failures led to California's ban and Waymo's decision to pause commercial freeway rides in all US markets.
+Uber, Nuro and Lucid. Driverless testing of Lucid Gravity SUVs has started on Bay Area public streets, with employee rides soon and a commercial launch planned for the first quarter 2027. TechCrunch reports Uber's Lucid investment grew from $300 million to $500 million and that Uber has agreed to buy at least 35,000 Gravity vehicles.
+Zoox. We found no new Zoox launch this week. Earlier in November Zoox began employee-only operations in Atlanta and Los Angeles; public launch dates are not set.
+Part three. Consumer ADAS / level 2+.
+Huawei Xingchi. See China below: the largest consumer-ADAS item of the week was Huawei's new mass-market brand.
+Western automakers. We found no new announcements this week from GM, Ford, Rivian, Mercedes, BMW or VW in the sources we opened. For context, Rivian's Autonomy and AI Day is Dec 9, and GM and Ford both target eyes-off driving in 2028.
+Part four. Chips & compute.
+No major new chip launch. We found no new NVIDIA DRIVE or Qualcomm automotive announcement in the window. For context before the window, Kakao Mobility signed a Level 4 cooperation MOU on NVIDIA Hyperion and Thor on Nov 9.
+NIO's efficiency claims. NIO says NWM 3.0 needs 36 times less onboard compute for attention, cuts chassis control latency 78% and overall vehicle control latency 54%, through joint work on algorithms, chips and chassis control. These are NIO's figures.
+XPeng's own stack. XPeng describes a full stack from proprietary chips and AI models to perception, control and hardware, shared by its cars and its IRON humanoid.
+Part five. China.
+NIO NWM 3.0. Unveiled Nov 25 at NIO IN in Guangzhou. NIO says training efficiency is five times the previous generation and driver interventions fall 40%. From December it rolls out to all users of Banyan, Cedar, Cedar S and Coconut+ systems after regulatory filing and clearance. NIO also unveiled NOMI Intelligence 4.0.
+XPeng. At its eighth AI Day on Nov 25, XPeng unveiled the Turing Physical AI Architecture (V L A 3.0) and showed IRON. IRON begins store-assistant training in the first quarter 2027 with a public release targeted for the second quarter 2027. XPeng's first purpose-built robotaxi, YOYO-01, is scheduled for 2027.
+Huawei Xingchi. Launched Nov 26 for mainstream level 2 assisted driving. More than 10 models are expected in 2027, starting with Deepal, Wuling, Trumpchi, Arcfox and Dongfeng e pi. Qiankun ADS, now in its fifth generation, will focus on autonomy. Both use the WEWA architecture and share cloud compute and data.
+Li Auto. OTA 9.3 is reported to target year end, with about 15 frames per second inference and roughly 250 millisecond latency. That is a reported target.
+Part six. Regulation & safety.
+EU vote. The committee meeting moved to Dec 15. Bloc-wide approval needs 15 of 27 states representing 65% of population; twelve countries are about 29%, Germany would make about 47% by Electrek's calculation, leaving France, or Spain and Poland. Sweden asked in June for rejection unless Tesla removes the ability to drive above the limit. Tesla has cut its maximum speed offset from 50% to 10% above the limit, and Musk said in October he would be surprised if approval took longer than the first quarter 2027.
+NHTSA on Tesla. Investigation EA26002, into whether FSD's camera-degradation detection warns drivers in time in glare, fog and dust, remains open per NHTSA's file. NHTSA's page lists an estimated 3.2 million vehicles; no finding has been reported.
+NHTSA on Waymo. Besides the recall, CNBC notes NHTSA's recall query over robotaxis passing stopped school buses, and separate NHTSA and NTSB probes of a Waymo that struck a child in Santa Monica.
+Part seven. SDV & OTA.
+Tesla builds. In about a week and a half Tesla's tracked builds went from 2026.44.1 to 2026.44.3.1, with version 15's 2026.38.6.11 on a separate early-access track. Not a Tesla App's tracker showed 435 cars, 3.5% of its tracked fleet, on 2026.44.3.1 when we opened it, so this rollout is just starting.
+NIO and Li Auto OTA. NIO's NWM 3.0 arrives by OTA from December, pending clearance. Li Auto's OTA 9.2 shipped Nov 6 and OTA 9.3 is targeted for year end.
+Part eight. Funding & deals.
+Uber, Nuro, Lucid. The week's financial detail is a reminder of scale: Uber's Lucid commitment is $500 million with at least 35,000 vehicles, and TechCrunch reports nearly $500 million into Nuro. We found no new funding rounds this week in sources we opened.
+Tesla versus competitors.
+Tesla. Where: Austin and Dallas Cybercab; Model Y in Texas and other metros; Dallas zone about 83% larger since Nov 25. Status: Driverless Model Y and Cybercab; Bay Area still has drivers. Fleet: 822 Cybercabs and 734 Model Ys on the Texas authorization (Tesla North check, Nov 25). This week: Dallas zone and fare cut Nov 25; six million autonomous miles on the safety counter Nov 24; version 15 still Model Y only.
+Waymo. Where: 14 paid-ride cities reported by CARC (Denver, San Diego, Tampa added); service areas grew in 5 cities. Status: Fully driverless, paid; freeway rides paused nationwide. Fleet: 4,000+ vehicles and 500,000+ paid rides a week (CARC); 1,364 registered in Texas. This week: Recall of nearly 4,500 vehicles after 11 closed-lane incidents (Nov 24).
+Zoox. Where: Las Vegas (app and Uber), San Francisco early riders; Santa Monica, Atlanta, Austin, Miami testing. Status: Driverless, purpose-built; public in Las Vegas. Fleet: 85 registered in Texas (Nov 23). This week: No new launch this week; employee rides began in Atlanta and Los Angeles earlier in November.
+Baidu Apollo Go. Where: 30 cities (Oct); Dubai, Hong Kong, London testing. Status: 390M+ fully autonomous km cumulative (carried from last week). Fleet: Not stated in the release. This week: No new item found this week.
+Pony.ai. Where: China tier-one cities; Guangzhou area now over 1,000 sq km; Zagreb test rides; London and Manchester planned. Status: Gen-7 fully driverless commercial in China; Zagreb invited riders. Fleet: 2,768 (Sep 30); target 3,500 by year end. This week: No new item found this week.
+WeRide. Where: China plus overseas markets incl. Spain, Switzerland, Belgium and France; Slovakia road testing. Status: Guangzhou robotaxi operations at positive unit economics; overseas is over 90% of robotaxi revenue. Fleet: About 4,100 level 4 vehicles, 2,300+ robotaxis (Oct 31). This week: No new item found this week.
+Tesla FSD (Supervised) version 14.3.13 / version 15. Today: 2026.44.3.1 reaching Cybertrucks Nov 28 and 29 with FSD version 14.3.13; version 15.0.1 on older HW4 Model Ys (Model Y only). Next: version 15 tap-to-drive in a week or two (Musk); version 15 wide in December; EU vote Dec 15.
+GM Super Cruise. Today: Hands-free on mapped highways; about 750,000 enabled vehicles in North America (Nov 9 report). Next: Europe from mid-December; eyes-off targeted for 2028.
+Rivian. Today: Invitation-only Autonomy Early Access program for Gen 2 R1 and R2 owners. Next: Dec 9 event; broader release 2027.
+Mercedes MB.Drive Assist Pro. Today: Point-to-point level 2; hands-free on highways, hand on wheel in cities; NVIDIA Hyperion and Alpamayo cited for robotaxi work. Next: Broad rollout early next year incl. OTA for eligible cars.
+BMW. Today: City Assistant stops and starts at lights. Next: Navigation-guided city level 2 in Germany from 2027.
+Huawei ADS and Xingchi. Today: Xingchi mass-market level 2 brand launched Nov 26; Qiankun ADS aimed at higher-level autonomy. Next: More than 10 Xingchi models in 2027; China level 3 and level 4 standard effective July 1, 2027.
+BYD God's Eye. Today: Denza N8 (Nov 12) lists lidar-based God's Eye B and 5.0; launch claims only. Next: No new item this week.
+Li Auto. Today: OTA 9.2 (Nov 6) adds a 3D ViT perception model and Apple CarPlay. Next: CEO said it brings Mach VLA 2.5; rollout detail not confirmed by Li Auto.
+Before the window, for context.
+Pony.ai reported Q3 revenue of $44.6 million, up 75.2% (Nov 17).
+WeRide reported Q3 revenue of RMB321.5 million, up 88%.
+Zoox began employee rides in Atlanta (Nov 13) and Los Angeles (Nov 19).
+Italy became the twelfth country to approve Tesla Assisted Driving (Nov 20).
+Aurora's Q3 letter (Oct 28) reported 500,000 driverless miles.
+Closing analysis.
+First. The biggest story is Waymo's freeway retreat: a recall of nearly 4,500 vehicles after 11 closed-lane incidents, with freeway rides still paused nationwide, while Tesla widened Dallas and cut fares.
+Second. For your Cybertruck, 2026.44.3.1 is the live update. version 15 has no confirmed Cybertruck date, and Musk's tap-to-drive timeline is a target.
+Third. Texas authorizations are not service data. 822 Cybercabs and 734 Model Ys are statewide authorizations, and Tesla has not given a Dallas fleet count.
+Fourth. The EU still needs France, or Spain and Poland. The Dec 15 meeting may not produce a vote.
+Fifth. China is shipping driving AI claims. NIO, XPeng and Huawei all announced this week, but the performance numbers are company claims.
+What to watch next.
+Tesla: version 15 point release with tap-to-drive (Musk: a week or two from Nov 27), version 15 wide release in December, and whether Cybertruck is on the list.
+Dec 15: EU committee meeting on Tesla Assisted Driving; watch France, Spain and Poland.
+Waymo: the closed-lane recall remedy and California DMV conditions for restoring freeway service.
+Dallas: Cybercab and Model Y fleet size after the zone growth; Cybercabs seen arriving in Florida with no launch announced.
+NIO NWM 3.0 December rollout, pending regulatory clearance.
+Dec 9: Rivian Autonomy and AI Day.
+Li Auto OTA 9.3 is reported to target year end with about 250 ms latency.
+That is the deep dive.

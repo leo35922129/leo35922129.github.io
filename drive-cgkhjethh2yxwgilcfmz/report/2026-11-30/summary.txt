@@ -1,0 +1,23 @@
+Autonomy Weekly, for the week of November 24 to 30, 2026. This is the three-minute summary.
+Headline one. Cybertruck gets update 2026.44.3.1; FSD version 15 still Model Y only; Musk promises tap-to-drive.
+Teslascope logged Cybertruck AWD and Cyberbeast trucks moving from 2026.44.1 to 2026.44.3.1 on Nov 28 and 29.
+Your truck is on the version 14.3.13 track now, and version 15 has no confirmed Cybertruck date. Musk's timelines are targets, not commitments; EVXL's arithmetic puts tap-to-drive between Dec 4 and Dec 11.
+Headline two. Tesla widens Dallas Robotaxi zone about 83% and cuts fares.
+On Nov 25 the Robotaxi account on X said the Dallas service just grew wider with more cars, less money. EV Bandit puts the new zone about 83% larger on Tesla's map, mostly north toward Farmers Branch, Addison and Richardson.
+A second city's zone nearly doubled within a week of Cybercab launch. Texas records show authorizations statewide, not how many cars run in Dallas, and Tesla did not give a fleet count.
+Headline three. Waymo recalls nearly 4,500 vehicles over closed freeway lanes.
+Waymo said (CNBC, Nov 24) its new recall covers nearly 4,500 vehicles and was prompted by 11 incidents of robotaxis entering closed freeway lanes since Oct 1, including three on a single day this month.
+Freeways were supposed to be the easy part. This is the second freeway pause of the year, and the remedy is still being developed.
+Headline four. EU moves Tesla Assisted Driving vote from Dec 1 to Dec 15.
+Automotive World reports the EU committee (TCMV) that may consider bloc-wide approval of Tesla Assisted Driving now meets Dec 15, not Dec 1; no reason was given.
+Tesla still needs France, or Spain and Poland. A rejection would invalidate national approvals already granted, so a vote is not guaranteed to help.
+Headline five. Uber, Nuro and Lucid begin driverless testing of Gravity robotaxis.
+TechCrunch reports (Nov 24) that Uber and Nuro started driverless testing of Lucid Gravity SUVs in the San Francisco Bay Area, with employee rides coming soon and a commercial launch in the first quarter 2027.
+Headline six. NIO unveils NWM 3.0 world model; December rollout.
+At NIO IN on Nov 25, NIO said NWM 3.0 cuts onboard compute for attention 36-fold, cuts vehicle control latency 54%, and needs 40% fewer driver interventions than the prior generation (company figures).
+Headline seven. XPeng debuts V L A 3.0, IRON humanoid and a robotaxi for 2027.
+At its Nov 25 AI Day XPeng unveiled the Turing Physical AI Architecture (V L A 3.0), showed its IRON humanoid (store-assistant training in the first quarter 2027, public release targeted the second quarter 2027) and said its first purpose-built robotaxi, YOYO-01, is scheduled for 2027.
+Headline eight. Huawei launches Xingchi, a mass-market level 2 driving brand.
+On Nov 26 Huawei's Yinwang unit launched Xingchi for mainstream level 2 assisted driving, with over 10 models expected in 2027 from Deepal, Wuling, Trumpchi, Arcfox and Dongfeng e pi.
+What to watch. Tesla: version 15 point release with tap-to-drive (Musk: a week or two from Nov 27), version 15 wide release in December, and whether Cybertruck is on the list. Dec 15: EU committee meeting on Tesla Assisted Driving; watch France, Spain and Poland. Waymo: the closed-lane recall remedy and California DMV conditions for restoring freeway service. Dallas: Cybercab and Model Y fleet size after the zone growth; Cybercabs seen arriving in Florida with no launch announced.
+That is the summary.
