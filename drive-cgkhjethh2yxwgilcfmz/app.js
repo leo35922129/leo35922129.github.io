@@ -3,7 +3,7 @@ const TZ = 'America/Detroit';
 const $ = s => document.querySelector(s);
 const S = {
   view: localStorage.getItem('ht_view') || 'month',
-  mode: (['energy','automation','report','control','daily'].includes(localStorage.getItem('ht_mode')) ? localStorage.getItem('ht_mode') : 'saving'),
+  mode: (['energy','automation','report','control','customization','daily'].includes(localStorage.getItem('ht_mode')) ? localStorage.getItem('ht_mode') : 'saving'),
   cur: new Date(), meta: null, months: {}, key: null
 };
 const money = v => (v == null ? '–' : (v < 0 ? '-$' : '$') + Math.abs(v).toFixed(2));
@@ -186,12 +186,12 @@ function exampleSplit(total, specs) {
   return out;
 }
 
-/* v85: four bottom tabs. Saving = Savings|Energy, Control = Control|Automation, News = Grok|ChatGPT, Report = Summary|Team Daily Reports.
+/* v85: four bottom tabs. Saving = Savings|Energy, Control = Control|Automation|Customization (v148), News = Grok|ChatGPT, Report = Summary|Team Daily Reports.
    Each tab remembers its last view (ht_tab_<tab>); ht_mode still stores the exact view, so old stored states land on the merged page. */
-const TAB_OF = { saving: 'saving', energy: 'saving', control: 'control', automation: 'control', trips: 'trips', tripsplan: 'trips', report: 'report', daily: 'daily' };
+const TAB_OF = { saving: 'saving', energy: 'saving', control: 'control', automation: 'control', customization: 'control', trips: 'trips', tripsplan: 'trips', report: 'report', daily: 'daily' };
 const TOPSEG = {
   saving: [['saving', 'Savings'], ['energy', 'Energy']],
-  control: [['control', 'Control'], ['automation', 'Automation']],
+  control: [['control', 'Control'], ['automation', 'Automation'], ['customization', 'Customization']],
   trips: [['trips', 'Explore'], ['tripsplan', 'Trip']]   // v106 Trips tab
 };
 function tabLastMode(tab) {
@@ -206,6 +206,7 @@ function goMode(mode) {
   if (mode !== 'automation') { AUTO.editing = null; AUTO.view = 'list'; }
   if (mode !== 'report' && window.REPORT) { REPORT.archive = false; if (window.stopReportAudio) stopReportAudio(); }
   if (mode !== 'daily' && window.stopDailyAudio) { stopDailyAudio(); if (window.DAILY) DAILY.archive = false; }
+  if (mode !== 'customization' && window.LS && typeof window.LS.stopPlay === 'function') window.LS.stopPlay();
   OPEN.clear();
   render();
   window.scrollTo(0, 0);
@@ -249,11 +250,13 @@ function setModeClass() {
   const auto = S.mode === 'automation';
   const report = S.mode === 'report';
   const control = S.mode === 'control';
+  const customization = S.mode === 'customization';
   const app = $('#app');
   if (app) {
     app.classList.toggle('mode-auto', auto);
     app.classList.toggle('mode-report', report);
     app.classList.toggle('mode-control', control);
+    app.classList.toggle('mode-customization', customization);
     app.classList.toggle('rpt-arch', !!(report && window.REPORT && REPORT.archive));
   }
   const rhead = $('#reporthead');
@@ -279,7 +282,10 @@ function setModeClass() {
   if (TAB_OF[S.mode]) localStorage.setItem('ht_tab_' + TAB_OF[S.mode], S.mode);
   syncTopSeg();
   placeArchive();
-  if (app) app.classList.toggle('tab-saving', TAB_OF[S.mode] === 'saving');
+  if (app) {
+    app.classList.toggle('tab-saving', TAB_OF[S.mode] === 'saving');
+    app.classList.toggle('tab-control', TAB_OF[S.mode] === 'control');
+  }
   syncPCard();   // v123: card tint, --hh and the date-title fit follow every title/chrome change
   document.querySelectorAll('#tabbar button').forEach(b => {
     const on = b.dataset.mode === TAB_OF[S.mode];
@@ -2114,6 +2120,10 @@ async function render() {
     if (window.renderControl) renderControl();
     return;
   }
+  if (S.mode === 'customization') {
+    if (window.renderLightShow) renderLightShow(document.getElementById('main'));
+    return;
+  }
   if (S.mode === 'daily') {
     if (window.renderDaily) renderDaily();
     return;
@@ -2144,7 +2154,7 @@ function showInfo() {
 }
 function move(dir) {
   if (S.mode === 'daily') { if (window.moveDaily) moveDaily(dir); return; }
-  if (S.mode === 'automation' || S.mode === 'control' || TAB_OF[S.mode] === 'trips') return;
+  if (S.mode === 'automation' || S.mode === 'control' || S.mode === 'customization' || TAB_OF[S.mode] === 'trips') return;
   if (S.mode === 'report') { if (window.moveReport) moveReport(dir); return; }
   const c = new Date(S.cur);
   if (S.view === 'day') c.setDate(c.getDate() + dir);
@@ -2175,6 +2185,7 @@ function wire() {
   $('#main').addEventListener('click', e => {
     if (S.mode === 'automation') { handleAutoClick(e); return; }
     if (S.mode === 'control') { if (window.handleControlClick) { handleControlClick(e); } return; }
+    if (S.mode === 'customization') return;
     if (S.mode === 'daily') { if (window.handleDailyClick) handleDailyClick(e); return; }
     if (TAB_OF[S.mode] === 'trips') { if (window.handleTripsClick) handleTripsClick(e); return; }
     const fh = e.target.closest('.fhd');

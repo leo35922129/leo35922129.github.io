@@ -75,7 +75,9 @@ function setControlChrome(){
   const sub = CONTROL.view !== 'home';
   if (back) back.classList.toggle('hidden', !on || !sub);
   if (head) head.classList.toggle('is-sub', !!sub);
-  if (title) title.textContent = CONTROL.view === 'home' ? 'Vehicle Control' : 'Software';
+  if (title){
+    title.textContent = CONTROL.view === 'home' ? 'Vehicle Control' : 'Software';
+  }
 }
 
 function seedControlState(){
@@ -89,6 +91,7 @@ function renderControl(){
   setControlChrome();
   const main = document.getElementById('main');
   if (!main) return;
+  if (window.LS && typeof window.LS.stopPlay === 'function') window.LS.stopPlay();
   if (CONTROL.view === 'software' || CONTROL.view === 'software-detail') {
     loadNotes().then(() => { if (S.mode === 'control') paintSoftware(main); });
     paintSoftware(main);

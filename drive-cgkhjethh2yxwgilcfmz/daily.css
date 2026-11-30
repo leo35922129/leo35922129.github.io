@@ -519,7 +519,7 @@ div.empty,.rp-empty,.dr-empty,.su-empty{background:var(--card);border-radius:var
 .statcard .stat.hi-save .k{color:var(--saved-lab)}
 .statcard .stat.hi-eff .k{color:var(--eff-lab)}
 .statcard .stat.hi-save .v small,.statcard .stat.hi-eff .v small{color:rgba(233,237,242,.75)}
-#app.mode-auto #statcard,#app.mode-report #statcard,#app.mode-control #statcard,#app.mode-daily #statcard,#app.mode-trips #statcard{display:none!important}
+#app.mode-auto #statcard,#app.mode-report #statcard,#app.mode-control #statcard,#app.mode-customization #statcard,#app.mode-daily #statcard,#app.mode-trips #statcard{display:none!important}
 @media(min-width:700px){.statcard{max-width:736px;margin-left:auto;margin-right:auto}}
 @media (max-width:374px){.statcard .stat .k .ico,.statcard .stat .k .dbadge{width:18px;height:18px}}
 
@@ -534,7 +534,7 @@ div.empty,.rp-empty,.dr-empty,.su-empty{background:var(--card);border-radius:var
    the pinned #pcard gets .stuck (full radius + soft shadow). Archive / Summary views keep the plain header. */
 #app{--hh:110px}
 .pcardtop{display:contents}
-#app:not(.mode-auto):not(.mode-report):not(.mode-control):not(.mode-daily):not(.mode-trips) .pcardtop,
+#app:not(.mode-auto):not(.mode-report):not(.mode-control):not(.mode-customization):not(.mode-daily):not(.mode-trips) .pcardtop,
 #app.mode-report:not(.rpt-arch) .pcardtop,
 #app.mode-daily:not(.dr-arch):not(.dr-summ) .pcardtop{
   display:block;padding:4px 12px 0;border-radius:20px 20px 0 0;
@@ -545,7 +545,7 @@ div.empty,.rp-empty,.dr-empty,.su-empty{background:var(--card);border-radius:var
   box-shadow:inset 0 1px 0 rgba(255,255,255,.035);
   transition:border-radius .15s;
 }
-#app:not(.mode-auto):not(.mode-report):not(.mode-control):not(.mode-daily):not(.mode-trips) .pcardtop.stuck,
+#app:not(.mode-auto):not(.mode-report):not(.mode-control):not(.mode-customization):not(.mode-daily):not(.mode-trips) .pcardtop.stuck,
 #app.mode-report:not(.rpt-arch) .pcardtop.stuck,
 #app.mode-daily:not(.dr-arch):not(.dr-summ) .pcardtop.stuck{border-radius:20px;box-shadow:inset 0 1px 0 rgba(255,255,255,.035),0 8px 20px rgba(0,0,0,.45)}
 .pcardtop #seg.seg{border-bottom:1px solid rgba(255,255,255,.08);background:transparent}

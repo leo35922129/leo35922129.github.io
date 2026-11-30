@@ -305,10 +305,12 @@
 #app #topseg,#app #rviewseg{margin-bottom:var(--switch-gap)}
 #app.mode-control:has(#topseg:not(.hidden)) main,
 #app.mode-auto:has(#topseg:not(.hidden)) main,
+#app.mode-customization:has(#topseg:not(.hidden)) main,
 #app.mode-trips:has(#topseg:not(.hidden)) main,
 #app.mode-daily.dr-summ:has(#rviewseg:not(.hidden)) main{padding-top:0}
 #app.mode-trips:has(#topseg:not(.hidden)) main > :first-child,
-#app.mode-control:has(#topseg:not(.hidden)) main > :first-child{margin-top:0}
+#app.mode-control:has(#topseg:not(.hidden)) main > :first-child,
+#app.mode-customization:has(#topseg:not(.hidden)) main > :first-child{margin-top:0}
 
 /* v134 (2/2): Lei - every main card gets the Trips form card's edge: 1px light hairline, brighter top edge, soft dark lift.
    (Lei's explicit ask; overrides the no-outlines rule for main cards only.) Glow colours/gradients untouched.
@@ -322,10 +324,10 @@
 }
 #app .card-edge,#app .card.trp-search,#app.mode-trips main .card,#app .ctl-status.glow-graphite,#app .dr-wrap > .glowbot.su-top,
 #app.mode-report.rpt-arch .glowbot,#app.mode-daily.dr-arch .glowbot{box-shadow:var(--card-edge)}
-#app:not(.mode-auto):not(.mode-report):not(.mode-control):not(.mode-daily):not(.mode-trips) .pcardtop,
+#app:not(.mode-auto):not(.mode-report):not(.mode-control):not(.mode-customization):not(.mode-daily):not(.mode-trips) .pcardtop,
 #app.mode-report:not(.rpt-arch) .pcardtop,
 #app.mode-daily:not(.dr-arch):not(.dr-summ) .pcardtop{box-shadow:var(--card-edge-top)}
-#app:not(.mode-auto):not(.mode-report):not(.mode-control):not(.mode-daily):not(.mode-trips) .pcardtop.stuck,
+#app:not(.mode-auto):not(.mode-report):not(.mode-control):not(.mode-customization):not(.mode-daily):not(.mode-trips) .pcardtop.stuck,
 #app.mode-report:not(.rpt-arch) .pcardtop.stuck,
 #app.mode-daily:not(.dr-arch):not(.dr-summ) .pcardtop.stuck{box-shadow:var(--card-edge)}
 #app #statcard.statcard,#app.mode-report:not(.rpt-arch) .glowbot,#app.mode-daily:not(.dr-arch):not(.dr-summ) .glowbot:not(.su-top){box-shadow:var(--card-edge-bot)}
