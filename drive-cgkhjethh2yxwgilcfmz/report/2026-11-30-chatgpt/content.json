@@ -1,0 +1,372 @@
+{
+  "headlines": [
+    {
+      "h": "Lucid + Nuro + Uber: A new competitor to Tesla and Waymo",
+      "t": "Lucid Motors, Nuro, and Uber have begun testing fully driverless Lucid Gravity robotaxis on public roads in California, including Palo Alto, Mountain View, Los Altos, and Sunnyvale. More than 100 modified Gravity SUVs have been delivered, with more than 35,000 planned purchases across future programs. The vehicles use Nuro's Level 4 driving technology, combining cameras, radar, and solid-state lidar, following approximately one year of supervised testing. The public commercial launch has shifted from late 2026 to early 2027, with Houston expected to follow later in 2027; these remain deployment targets rather than confirmed public service availability.",
+      "why": "In a partnership-based autonomous vehicle, Uber owns the booking relationship, Nuro provides driving intelligence, and Lucid provides the physical vehicle and cabin capabilities, but customers don't want three separate experiences. Future automotive UX must include cross-platform experience governance, not just interface design. An OEM does not necessarily need to own every intelligence technology, but it needs to understand which parts of the customer experience it controls, which are shared, and where integration can fail.",
+      "s": [
+        "verge_lucid"
+      ],
+      "tags": [
+        "Lucid",
+        "Nuro",
+        "Uber",
+        "Tesla",
+        "Waymo"
+      ]
+    },
+    {
+      "h": "Waymo recalls nearly 4,500 vehicles: The limits of continuous AI improvement",
+      "t": "On November 24, Waymo disclosed additional details about its freeway construction-zone problems following last week's suspension of freeway operations. According to Reuters, the incidents involved vehicles entering freeway lanes closed for construction; some occurred despite an earlier operational update intended to reduce exposure to such conditions. Nearly 4,500 vehicles were recalled, with 11 new incidents since October 1. No collisions or injuries were reported in those incidents. Waymo is developing a recall remedy.",
+      "why": "A driving model may perform better overall after an OTA update while still failing in particular situations. A general improvement in autonomous-driving performance does not necessarily demonstrate that every safety-critical behavior has improved. Future ADAS programs need to measure not only how much the AI improves, but also how safely customers can adapt to those improvements.",
+      "s": [
+        "reuters_waymo"
+      ],
+      "tags": [
+        "Waymo"
+      ]
+    },
+    {
+      "h": "Mobileye: Hands-free driving is becoming a mass-market expectation",
+      "t": "Mobileye is facing increasing competition from AI computing companies and autonomous-driving software developers and is emphasizing affordable hands-free highway assistance as a major opportunity for mainstream vehicle manufacturers. Mobileye's expected 2026 vehicle reach is approximately 40 million vehicles, approximately half of global new-vehicle production, according to reporting on the company's expectations. Mobileye expects major next-generation driver-assistance programs to begin ramping up in 2028 and is also targeting limited robotaxi deployment in 2027.",
+      "why": "Combined with Aptiv's PRISM announcement last week, this suggests that advanced hands-free driving is becoming a cost-optimization competition. If multiple suppliers can provide affordable hands-free driving, the capability itself may gradually become less distinctive, creating a challenge for Super Cruise and other branded ADAS systems. As hands-free driving becomes more affordable, OEM differentiation will increasingly depend on availability, behavior, trust, and lifetime software evolution.",
+      "s": [
+        "axios_mobileye"
+      ],
+      "tags": [
+        "Mobileye"
+      ]
+    },
+    {
+      "h": "NHTSA proposes delaying advanced automatic emergency braking requirements",
+      "t": "The US National Highway Traffic Safety Administration is proposing to extend the compliance deadline for advanced automatic emergency braking requirements in nearly all new passenger cars and light trucks. The extension is a proposal, not a finalized regulatory change. The proposed deadline is September 2031. Regulators are also seeking input on technical requirements. One disputed requirement involves avoiding collisions with vehicles ahead at speeds up to 62 mph; manufacturers have raised concerns about technical feasibility and unpredictable emergency-braking behavior.",
+      "why": "Automatic emergency braking is usually treated as an engineering safety feature, but unexpected intervention can significantly influence customer trust. The system needs to avoid insufficient intervention when a genuine hazard exists and inappropriate intervention that surprises the driver or creates another hazard. A proposed regulatory delay should not automatically become a reason to remove future safety capabilities from a vehicle's hardware roadmap; regulatory minimums and strategic hardware requirements should be evaluated separately.",
+      "s": [
+        "reuters_aeb"
+      ],
+      "tags": []
+    },
+    {
+      "h": "Research watch: Driver posture may become the next driver-monitoring frontier",
+      "t": "NHTSA announced a human-factors research effort titled Driver Body Position and Readiness to Respond When Using L2 Systems. The study will examine how seating configuration, body posture, and limb position affect a driver's ability to respond when partially automated driving systems encounter their limits. This is a newly announced research effort, not a completed study with established findings.",
+      "why": "Current driver-monitoring discussions often emphasize eyes on road, hands on wheel, and driver attention, but physical readiness is another dimension. A driver could theoretically be looking at the road while sitting in a position that makes rapid steering or braking more difficult, creating a potential gap between monitoring attention and monitoring actual intervention readiness. Future interior sensing could evolve from driver-attention monitoring toward broader human-readiness understanding. For Level 2 systems, continuous driver supervision remains required regardless of what readiness-monitoring technology is installed.",
+      "s": [
+        "casrai_nhtsa"
+      ],
+      "tags": []
+    }
+  ],
+  "watch": [
+    {
+      "t": "The Lucid, Nuro, and Uber public commercial launch has shifted from late 2026 to early 2027, with Houston expected later in 2027; these remain deployment targets rather than confirmed public service availability.",
+      "s": [
+        "verge_lucid"
+      ],
+      "tags": [
+        "Lucid",
+        "Nuro",
+        "Uber"
+      ]
+    },
+    {
+      "t": "Waymo's recall remedy is in development. No collisions or injuries were reported in the 11 new construction-zone incidents since October 1.",
+      "s": [
+        "reuters_waymo"
+      ],
+      "tags": [
+        "Waymo"
+      ]
+    },
+    {
+      "t": "The NHTSA advanced AEB deadline extension to September 2031 is a proposal, not a finalized regulatory change.",
+      "s": [
+        "reuters_aeb"
+      ],
+      "tags": []
+    },
+    {
+      "t": "NHTSA's driver-posture study is a newly announced research effort, not a completed study with established findings.",
+      "s": [
+        "casrai_nhtsa"
+      ],
+      "tags": []
+    },
+    {
+      "t": "No comparably significant new production cockpit launch could be verified during November 24–30; Lucid Air UX 3.0, announced in September, is used as the hardware-upgrade benchmark.",
+      "s": [
+        "lucid_ux"
+      ],
+      "tags": [
+        "Lucid"
+      ]
+    },
+    {
+      "t": "No major new automotive AI-assistant production launch was identified in this week's verified coverage.",
+      "tags": []
+    }
+  ],
+  "robotaxi_table": {
+    "columns": [
+      "Operator",
+      "This week",
+      "Notes"
+    ],
+    "rows": [
+      [
+        {
+          "t": "Lucid + Nuro + Uber"
+        },
+        {
+          "t": "Began fully driverless testing of Lucid Gravity robotaxis on public roads in California, including Palo Alto, Mountain View, Los Altos, and Sunnyvale.",
+          "s": [
+            "verge_lucid"
+          ]
+        },
+        {
+          "t": "More than 100 modified Gravity SUVs delivered; more than 35,000 planned purchases across future programs; Nuro Level 4 technology with cameras, radar, and solid-state lidar after about a year of supervised testing. Public launch target shifted from late 2026 to early 2027, with Houston later in 2027; these remain deployment targets."
+        }
+      ],
+      [
+        {
+          "t": "Waymo",
+          "operator_id": "waymo"
+        },
+        {
+          "t": "Disclosed additional details on freeway construction-zone problems and a recall of nearly 4,500 vehicles, with 11 new incidents since October 1.",
+          "s": [
+            "reuters_waymo"
+          ]
+        },
+        {
+          "t": "Incidents involved vehicles entering freeway lanes closed for construction, some despite an earlier operational update. No collisions or injuries were reported in those incidents. The recall remedy is in development."
+        }
+      ]
+    ]
+  },
+  "adas_table": {
+    "columns": [
+      "Platform",
+      "This week",
+      "Notes"
+    ],
+    "rows": [
+      [
+        {
+          "t": "Mobileye"
+        },
+        {
+          "t": "Emphasizing affordable hands-free highway assistance amid increasing competition from AI computing companies and autonomous-driving software developers.",
+          "s": [
+            "axios_mobileye"
+          ]
+        },
+        {
+          "t": "Expected 2026 reach of approximately 40 million vehicles, about half of global new-vehicle production, according to reporting on the company's expectations. Next-generation driver-assistance programs are expected to ramp in 2028; limited robotaxi deployment is targeted in 2027."
+        }
+      ],
+      [
+        {
+          "t": "Advanced AEB (NHTSA proposal)"
+        },
+        {
+          "t": "NHTSA is proposing to extend the compliance deadline for advanced automatic emergency braking in nearly all new passenger cars and light trucks to September 2031.",
+          "s": [
+            "reuters_aeb"
+          ]
+        },
+        {
+          "t": "This is a proposal, not a finalized change. Regulators are also seeking input on technical requirements, including avoiding collisions with vehicles ahead at speeds up to 62 mph, where manufacturers have raised feasibility and unpredictable-behavior concerns."
+        }
+      ]
+    ]
+  },
+  "deep": [
+    {
+      "h": "Cross-platform experience governance",
+      "tags": [
+        "Lucid",
+        "Nuro",
+        "Uber"
+      ],
+      "items": [
+        {
+          "t": "The brief's example is a passenger saying, “I'm feeling carsick. Can you drive more gently and make the cabin cooler?” The request potentially involves the mobility application, autonomous-driving behavior, and vehicle climate controls, which raises who interprets the request, who has authority to modify driving behavior, and who confirms that it was executed. That is why future automotive UX must include cross-platform experience governance, not just interface design.",
+          "s": [
+            "verge_lucid"
+          ]
+        }
+      ]
+    },
+    {
+      "h": "Three competing autonomous mobility architectures",
+      "tags": [
+        "Tesla",
+        "Waymo",
+        "Lucid",
+        "Nuro",
+        "Uber"
+      ],
+      "items": [
+        {
+          "t": "As a simplified strategic comparison, not a representation of contractual responsibilities, the brief contrasts three models. Tesla is shown as vertical integration: Tesla owns the vehicle platform, driving intelligence, mobility service, and customer experience. Waymo is shown as autonomy-led: OEM partners provide the vehicle platform, Waymo provides driving intelligence, and Waymo or partners provide the mobility service and customer experience. Uber, Nuro, and Lucid are shown as a partner ecosystem: Lucid supplies the vehicle platform, Nuro the driving intelligence, Uber the mobility service, and the customer experience is shared.",
+          "s": [
+            "verge_lucid"
+          ]
+        }
+      ]
+    },
+    {
+      "h": "Behavioral regression and OTA evaluation",
+      "tags": [
+        "Waymo"
+      ],
+      "items": [
+        {
+          "t": "Last week's briefing focused on capability regression: what happens when customers temporarily lose an autonomous-driving feature. This week's Waymo disclosure exposes a deeper problem: behavioral regression and validation coverage. The brief proposes evaluating ADAS over-the-air updates across six layers: overall performance across representative driving conditions; whether the specific problematic behavior has been corrected; whether previously reliable behaviors deteriorated; whether users still understand the system's behavior; whether real-world fleet operation confirms the expected improvement; and whether the OEM can safely restrict or withdraw a problematic capability.",
+          "s": [
+            "reuters_waymo"
+          ]
+        }
+      ]
+    },
+    {
+      "h": "Behavioral continuity across software versions",
+      "tags": [
+        "Tesla"
+      ],
+      "items": [
+        {
+          "t": "The brief notes that an experienced Tesla FSD customer develops a mental model of the vehicle's behavior over thousands of miles. When an OTA update changes acceleration, braking, lane selection, or intervention behavior, that mental model may no longer be entirely accurate. It suggests a new automotive UX research metric: behavioral continuity across software versions. An OTA should ideally improve capability without introducing unnecessary surprises or misleading expectations. The same issue is relevant to Super Cruise and other branded ADAS systems.",
+          "s": [
+            "reuters_waymo"
+          ]
+        }
+      ]
+    },
+    {
+      "h": "Mass-market hands-free differentiation",
+      "tags": [
+        "Mobileye"
+      ],
+      "items": [
+        {
+          "t": "If multiple suppliers can provide affordable hands-free driving, the capability itself may gradually become less distinctive. The brief contrasts traditional differentiators (hands-free capability, automatic lane changes, supported highway mileage, perception visualization, sensor specifications, and feature availability at SOP) with emerging ones (percentage of journeys supported, smoothness and predictability, reliable point-to-point assistance, intention and uncertainty communication, validated customer-facing capability, and capability evolution throughout ownership). For a 2029 vehicle program, it would avoid evaluating ADAS hardware exclusively against SOP requirements, and would instead ask whether the architecture can support future driving intelligence, more sophisticated driver monitoring, expanded operating domains, and meaningful OTA upgrades, making those trade-offs explicit before hardware decisions become irreversible.",
+          "s": [
+            "axios_mobileye"
+          ]
+        }
+      ]
+    },
+    {
+      "h": "AEB trust and post-event explanation",
+      "tags": [],
+      "items": [
+        {
+          "t": "An automatic emergency-braking event involves hazard recognition, warning timing, vehicle intervention, driver understanding, and post-event explanation. The brief suggests that instead of a generic warning after an event, a future vehicle could provide a concise explanation once the immediate danger has passed, for example: “Emergency braking activated because a potential collision was detected ahead.” A more detailed event summary could be retained in the mobile app where appropriate and supported by validated event data. A proposed regulatory delay should not automatically become a reason to remove future safety capabilities from a vehicle's hardware roadmap.",
+          "s": [
+            "reuters_aeb"
+          ]
+        }
+      ]
+    },
+    {
+      "h": "Driver posture and interior sensing",
+      "tags": [],
+      "items": [
+        {
+          "t": "The brief distinguishes visual readiness (is the driver looking at the relevant driving environment?) from physical readiness (is the driver positioned to respond effectively?). Its proposed conceptual architecture, not an announced NHTSA system, combines visual (gaze and eyelids), cognitive (attention and awareness), and physical (posture and reach) inputs into driver readiness estimation, then combines that with external driving context and validated safety policy to produce context-appropriate HMI. Potential future hardware applications, not established requirements from the announced study, include an interior infrared camera for gaze and head position, a wide-angle cabin camera for upper-body and limb-position estimation, seat-position sensors, steering-wheel sensing, seat occupancy sensing, and exterior perception for environmental risk. Camera resolution alone does not determine future capability; field of view, placement, low-light performance, occlusion, processing capacity, and privacy are equally important. For Level 2 systems, continuous driver supervision remains required.",
+          "s": [
+            "casrai_nhtsa"
+          ]
+        }
+      ]
+    },
+    {
+      "h": "Lucid's hardware-upgrade strategy",
+      "tags": [
+        "Lucid"
+      ],
+      "items": [
+        {
+          "t": "Lucid introduced Air UX 3.0, a major redesign of its digital experience, in September, including improved navigation, vehicle controls, multitasking, profiles, and smartphone projection. Eligible 2025 and newer vehicles can receive it by OTA without a processor replacement; eligible older vehicles, including certain 2022–2024 Lucid Air models, can receive it through a paid 950-dollar infotainment processor upgrade, including installation in the US. The brief contrasts three lifecycle strategies: high-spec hardware at SOP (greater initial headroom, higher upfront cost); fixed hardware with optimized OTA (lower complexity, an eventual capability ceiling); and selectively upgradeable hardware (a potentially longer digital lifespan, with packaging, service, and validation complexity). A replaceable infotainment processor may be considerably more practical than replacing an entire autonomous-driving sensor architecture.",
+          "s": [
+            "lucid_ux"
+          ]
+        },
+        {
+          "t": "Its illustrative expenditure model, not GM or Lucid engineering cost data, uses a 250,000-vehicle production volume, 250 dollars of additional SOP hardware cost per vehicle, a 950-dollar future installed upgrade cost, and 25 percent future upgrade adoption. Additional hardware expenditure is 62.5 million dollars for higher-spec SOP hardware versus 59.4 million dollars for selective future upgrades, with break-even adoption at 26.3 percent, or 62,500 vehicles. The comparison excludes financing, inflation, development, service infrastructure, revenue, validation, and differences in customer capability, and notes that upgrade costs may be paid by customers or the OEM. The two strategies do not deliver identical customer value: higher-spec SOP hardware benefits the entire fleet, whereas selective upgrades benefit only participating vehicles.",
+          "s": [
+            "lucid_ux"
+          ]
+        }
+      ]
+    },
+    {
+      "h": "Vehicle AI availability",
+      "tags": [],
+      "items": [
+        {
+          "t": "The brief did not identify a major new automotive AI-assistant production launch this week, but asks what happens when vehicle intelligence is partially unavailable, using a future OnStar AI assistant as an example. In the Connected state, full intelligence is available, including climate control, basic vehicle status, cloud-based general knowledge, personal calendar context, and proactive cross-domain actions. Offline, core local functions remain available while cloud-dependent requests are limited: climate control and basic vehicle status stay available, while cloud-based general knowledge, personal calendar context, and proactive cross-domain actions are limited. In the Restricted state, conversation is available but selected vehicle-control permissions are restricted: basic vehicle status, cloud-based general knowledge, and personal calendar context stay available, while climate control and proactive cross-domain actions are limited. This is an illustrative future architecture. The brief would define four experience requirements: graceful degradation, local control redundancy, transparent capability boundaries, and explicit authority management. A mature vehicle AI should remain useful when its most advanced intelligence is unavailable."
+        }
+      ]
+    },
+    {
+      "h": "Standards watch: continuous lifecycle safety evidence",
+      "tags": [],
+      "items": [
+        {
+          "t": "An important existing development the brief keeps on the radar is UNECE's adoption, earlier this year, of a global regulatory framework for fully autonomous driving systems. It emphasizes safety management systems, documented safety evidence, credible testing, and continuous in-service monitoring, and is intended to establish more consistent regulatory expectations across participating markets, although actual approvals and deployment permissions remain jurisdiction-dependent. Frameworks listed as relevant to future UX programs are SAE J3016, ISO 26262, ISO 21448 SOTIF, ISO/PAS 8800, ISO 24089, UNECE R156, and ISO/SAE 21434. The most important direction is movement toward continuous lifecycle safety evidence, rather than treating vehicle launch as the end of validation, with traceability between customer-facing behaviors, hardware dependencies, software changes, safety requirements, and human-factors validation.",
+          "s": [
+            "unece"
+          ]
+        }
+      ]
+    },
+    {
+      "h": "Design concept in the brief: The Vehicle Capability Passport",
+      "tags": [
+        "Tesla",
+        "Rivian"
+      ],
+      "items": [
+        {
+          "t": "The brief proposes a Vehicle Capability Passport that connects five layers of vehicle intelligence: physical capability (sensors, compute, actuators); software capability (installed functions and software version); validated capability (safety evidence and operating domain); commercial entitlement (ownership, subscription, and region); and current availability (conditions, connectivity, and permissions). Those layers determine the actual customer experience. Its interactive example is an Advanced Highway Assist feature that is available only when required hardware is installed, compatible software is installed, the capability is validated and approved, the customer entitlement is active, and current operating conditions are supported. Existing Tesla and Rivian OTA benchmarking could classify updates according to whether they introduce new physical dependencies, unlock existing hardware, expand validated capability, improve usability, or change service availability."
+        }
+      ]
+    }
+  ],
+  "before": [
+    {
+      "t": "UNECE's global regulatory framework for fully autonomous driving systems was adopted earlier this year (the brief dates the framework June 24).",
+      "s": [
+        "unece"
+      ],
+      "tags": []
+    },
+    {
+      "t": "Lucid introduced Air UX 3.0 in September; the brief uses that announcement as this week's hardware-upgrade benchmark.",
+      "s": [
+        "lucid_ux"
+      ],
+      "tags": [
+        "Lucid"
+      ]
+    },
+    {
+      "t": "Last week's briefing covered Waymo's freeway-operation suspension and Aptiv's PRISM announcement, both of which this brief revisits.",
+      "s": [
+        "reuters_waymo"
+      ],
+      "tags": [
+        "Waymo",
+        "Aptiv"
+      ]
+    }
+  ],
+  "analysis": [
+    "Hardware capability is not the same as software capability. Software capability is not the same as validated capability. And validated capability is not the same as customer availability.",
+    "The most successful software-defined vehicles will need to manage all four, alongside commercial entitlements and customer expectations.",
+    "For 2029–2035 SDV strategy, the brief particularly emphasizes hardware longevity, intelligent capability management, and lifecycle human-factors validation.",
+    "Its closing question is: instead of asking how many features our future vehicle will have, can we define how intelligently, reliably, and transparently its capabilities will evolve throughout ten years of ownership?"
+  ]
+}

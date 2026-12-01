@@ -1,0 +1,52 @@
+{
+  "date": "2026-11-30",
+  "window": "Nov 24 – Nov 30, 2026",
+  "title": "Automotive UX Weekly Brief",
+  "source": "chatgpt",
+  "source_label": "ChatGPT · Automotive UX Weekly Brief",
+  "lead": "The next automotive competition is about affordable intelligence and dependable automation. Lucid, Nuro, and Uber have begun fully driverless testing of Lucid Gravity robotaxis, a significant milestone toward commercial operations in early 2027 and an alternative to Tesla's vertically integrated approach; Waymo recalled nearly 4,500 autonomous vehicles after further construction-zone incidents; Mobileye faces a changing ADAS landscape as affordable hands-free driving becomes a mass-market battleground; and NHTSA announced human-factors research on driver posture and intervention readiness. The brief's connecting theme is that the industry needs to distinguish what a vehicle is technically capable of doing, what it has been validated to do, and what customers can reliably experience.",
+  "src": {
+    "verge_lucid": [
+      "The Verge, Nov 24",
+      "https://www.theverge.com/transportation/1040676/uber-nuro-lucid-driverless-robotaxi-testing-bay-area"
+    ],
+    "reuters_waymo": [
+      "Reuters, Nov 24",
+      "https://www.reuters.com/legal/litigation/waymo-says-recall-prompted-by-11-new-incidents-robotaxis-entering-closed-freeway-2026-11-24/"
+    ],
+    "axios_mobileye": [
+      "Axios, Nov 25",
+      "https://www.axios.com/2026/11/25/mobileye-faces-new-competition-as-cars-get-smarter"
+    ],
+    "reuters_aeb": [
+      "Reuters, Nov 24",
+      "https://www.reuters.com/world/us-proposes-give-automakers-until-2031-install-automatic-emergency-braking-2026-11-24/"
+    ],
+    "casrai_nhtsa": [
+      "CASRAI, Nov 25",
+      "https://casrai.org/news/nhtsa-human-factors-research-study-driver-posture-l2-automation-2026-23966"
+    ],
+    "lucid_ux": [
+      "Lucid Group",
+      "https://ir.lucidmotors.com/news-releases/news-release-details/c-o-r-r-e-c-t-i-o-n-lucid-group-0/"
+    ],
+    "unece": [
+      "UNECE",
+      "https://unece.org/media/Transport/Vehicle-Regulations/press/414913"
+    ]
+  },
+  "audio": {
+    "summary": {
+      "file": "summary.mp3",
+      "duration_s": 208.824,
+      "label": "3:28",
+      "title": "3-min summary"
+    },
+    "deep": {
+      "file": "deep-dive.mp3",
+      "duration_s": 1222.848,
+      "label": "20:22",
+      "title": "Deep dive"
+    }
+  }
+}
