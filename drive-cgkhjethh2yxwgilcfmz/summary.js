@@ -55,9 +55,8 @@
     return `<div class="glowbot glow-indigo su-top">
       <section class="dr-card">
         ${D.cardHd(I.chat, 'var(--acc)', 'Your time with Grok Bot', '')}
-        <div class="su-hero"><span class="su-big">${H(lei.total_hours)}</span><span class="su-unit">hours</span>${lei.rule ? '<span class="su-est">est.</span>' : ''}</div>
+        <div class="su-hero"><span class="su-big">${H(lei.total_hours)}</span><span class="su-unit">hours</span><span class="su-est">est.</span></div>
         <div class="su-meta">${first ? `Since ${longD(first)} · ` : ''}${days.length} active day${days.length === 1 ? '' : 's'}${lei.messages && lei.messages.sessions ? ` · ${N(lei.messages.sessions)} sessions` : ''}</div>
-        ${lei.rule ? `<p class="su-rule">${e(lei.rule)}</p>` : ''}
       </section>
       <div class="su-tiles">
         <div class="su-tile"><span class="k">Bot hours</span><span class="v">${H(comb)} h</span></div>
