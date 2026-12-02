@@ -646,3 +646,47 @@ div.empty,.rp-empty,.dr-empty,.su-empty{background:var(--card);border-radius:var
   #app .ecap .ei.eff{gap:4px}
   #app .ecap .ei.eff .eff-chip{padding:1px 6px}
 }
+
+/* v151: per-item done / flag on blockers, open questions, improvements and new ideas.
+   44px tap targets, tracker chips/cards, v147 type (body 15/400, labels 15/400 #9aa1ab).
+   Does not change the tab bar, .card-edge, --switch-gap, or v142 section titles. */
+.dr-ifilter{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:2px 2px 0}
+.dr-fchip{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  min-height:var(--tap,44px);padding:0 14px;border:0;border-radius:var(--r-pill);
+  background:var(--card3);color:var(--tx);
+  font:inherit;font-size:var(--fs-body);font-weight:400;
+  -webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.dr-fchip .dr-ico{width:18px;height:18px;flex:none}
+.dr-fchip.on{background:var(--amb-soft);color:var(--amb)}
+.dr-fchip.on .dr-ico{color:var(--amb)}
+.dr-syncnote{flex:1 1 160px;margin:0;font-size:var(--t-lab,15px);font-weight:400;color:var(--t-lab-c,#9aa1ab);line-height:1.35}
+.dr-flagempty{margin:8px 2px 0;padding:18px 12px;background:var(--card);border-radius:var(--r-lg);
+  color:var(--t-lab-c,#9aa1ab);font-size:var(--fs-body);font-weight:400;line-height:1.45;text-align:center}
+.dr-irow{display:flex;align-items:flex-start;gap:8px;margin:0;padding:2px 0}
+.dr-card.dr-issues .dr-irow + .dr-irow,
+.dr-card .dr-irow + .dr-irow{border-top:1px solid var(--line)}
+.dr-irow .dr-badge.sm{margin-top:10px;flex:none}
+.dr-itxt{flex:1;min-width:0;padding:12px 0;font-size:var(--fs-body);font-weight:400;line-height:1.45;color:var(--tx)}
+.dr-irow.done .dr-itxt{text-decoration:line-through;opacity:.55;color:var(--t-lab-c,#9aa1ab)}
+.dr-irow.flagged{box-shadow:inset 3px 0 0 var(--amb);padding-left:8px;margin-left:-8px}
+.dr-irow.flagged .dr-itxt{color:var(--tx)}
+.dr-irow.flagged.done .dr-itxt{color:var(--t-lab-c,#9aa1ab)}
+.dr-iact{display:flex;flex:none;align-items:flex-start;margin:0 -4px 0 0}
+.dr-iact button{
+  width:var(--tap,44px);height:var(--tap,44px);padding:0;border:0;border-radius:50%;
+  background:transparent;color:var(--t-lab-c,#9aa1ab);
+  display:inline-flex;align-items:center;justify-content:center;position:relative;
+  -webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.dr-iact button svg{width:20px;height:20px;display:block;pointer-events:none}
+.dr-iact button .on{display:none;pointer-events:none}
+.dr-iact button[aria-pressed="true"] > svg:first-child{display:none}
+.dr-iact button[aria-pressed="true"] .on{display:block}
+.dr-donebtn[aria-pressed="true"]{color:var(--grn)}
+.dr-flagbtn[aria-pressed="true"]{color:var(--amb)}
+.dr-iact button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.dr-fchip:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+@media (max-width:374px){
+  .dr-itxt{padding:10px 0}
+  .dr-irow .dr-badge.sm{margin-top:8px}
+}

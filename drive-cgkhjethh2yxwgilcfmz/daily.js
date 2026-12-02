@@ -19,7 +19,11 @@
     sparkle: '<path d="M12 3.5l1.9 5.1 5.1 1.9-5.1 1.9L12 17.5l-1.9-5.1L5 10.5l5.1-1.9z"/><path d="M18.5 16v4M16.5 18h4"/>',
     request: '<path d="M4 5h16v11H9.5L5 20v-4H4z"/><path d="M8 9.5h8M8 12.5h5"/>',
     team: '<circle cx="9" cy="8.5" r="3"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0"/><circle cx="17" cy="9.5" r="2.4"/><path d="M15.8 14.2A4.5 4.5 0 0 1 21 18.5"/>',
-    audio: '<path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z"/><path d="M15.5 9.5a3.5 3.5 0 0 1 0 5"/>'
+    audio: '<path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z"/><path d="M15.5 9.5a3.5 3.5 0 0 1 0 5"/>',
+    flag: '<path d="M5 20.5V4h10.5l-1.35 4.2L16.5 12.5H5"/>',
+    flagOn: '<path d="M5 20.5V4h10.5l-1.35 4.2L16.5 12.5H5" fill="currentColor"/>',
+    checkOff: '<circle cx="12" cy="12" r="7.25"/>',
+    checkOn: '<circle cx="12" cy="12" r="7.25"/><path d="m8.2 12.2 2.5 2.5 5.1-5.2"/>'
   };
   // Per-bot glyph + color (original palette families; never teal). Matched by name; unknown bots get the generic robot.
   const BOTS = [
@@ -32,6 +36,225 @@
   ];
   const GENERIC = { c: 'var(--mut)', g: '<rect x="5" y="8.5" width="14" height="10.5" rx="3"/><path d="M12 4.5v4M9.5 13.2v.6M14.5 13.2v.6"/>' };
   const botStyle = name => BOTS.find(b => b.re.test(name || '')) || GENERIC;
+
+  /* v151: per-item done / flag. Id = sha256(date|section|normalized text) hex[:16],
+     so a nightly rebuild with the same wording keeps the mark. State lives on the
+     droplet behind the Control device token, with localStorage as an offline cache. */
+  const MARKS_LS = 'ht_daily_marks';
+  const MARKS_API = 'https://146-190-255-1.sslip.io/api/daily';
+  DAILY.flaggedOnly = localStorage.getItem('ht_daily_flagged') === '1';
+  DAILY.marks = {};
+  try { DAILY.marks = JSON.parse(localStorage.getItem(MARKS_LS) || '{}') || {}; } catch (x) { DAILY.marks = {}; }
+  function normText(t) {
+    return String(t == null ? '' : t).normalize('NFC').replace(/[ \t\n\r\f\v]+/g, ' ').trim();
+  }
+  function htSha256hex(str) {
+    const enc = new TextEncoder().encode(str);
+    function rotr(x, n) { return (x >>> n) | (x << (32 - n)); }
+    const K = [
+      0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+      0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+      0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+      0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+      0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+      0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+      0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+      0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2
+    ];
+    const len = enc.length, bit = len * 8, pad = ((len + 9 + 63) >> 6) << 6;
+    const buf = new Uint8Array(pad); buf.set(enc); buf[len] = 0x80;
+    const view = new DataView(buf.buffer); view.setUint32(pad - 4, bit, false);
+    let h0 = 0x6a09e667, h1 = 0xbb67ae85, h2 = 0x3c6ef372, h3 = 0xa54ff53a;
+    let h4 = 0x510e527f, h5 = 0x9b05688c, h6 = 0x1f83d9ab, h7 = 0x5be0cd19;
+    const w = new Uint32Array(64);
+    for (let i = 0; i < pad; i += 64) {
+      for (let j = 0; j < 16; j++) w[j] = view.getUint32(i + j * 4, false);
+      for (let j = 16; j < 64; j++) {
+        const s0 = rotr(w[j - 15], 7) ^ rotr(w[j - 15], 18) ^ (w[j - 15] >>> 3);
+        const s1 = rotr(w[j - 2], 17) ^ rotr(w[j - 2], 19) ^ (w[j - 2] >>> 10);
+        w[j] = (w[j - 16] + s0 + w[j - 7] + s1) >>> 0;
+      }
+      let a = h0, b = h1, c = h2, d = h3, e = h4, f = h5, g = h6, h = h7;
+      for (let j = 0; j < 64; j++) {
+        const S1 = rotr(e, 6) ^ rotr(e, 11) ^ rotr(e, 25);
+        const ch = (e & f) ^ (~e & g);
+        const t1 = (h + S1 + ch + K[j] + w[j]) >>> 0;
+        const S0 = rotr(a, 2) ^ rotr(a, 13) ^ rotr(a, 22);
+        const maj = (a & b) ^ (a & c) ^ (b & c);
+        const t2 = (S0 + maj) >>> 0;
+        h = g; g = f; f = e; e = (d + t1) >>> 0; d = c; c = b; b = a; a = (t1 + t2) >>> 0;
+      }
+      h0 = (h0 + a) >>> 0; h1 = (h1 + b) >>> 0; h2 = (h2 + c) >>> 0; h3 = (h3 + d) >>> 0;
+      h4 = (h4 + e) >>> 0; h5 = (h5 + f) >>> 0; h6 = (h6 + g) >>> 0; h7 = (h7 + h) >>> 0;
+    }
+    return [h0, h1, h2, h3, h4, h5, h6, h7].map(x => ('00000000' + x.toString(16)).slice(-8)).join('');
+  }
+  function itemId(date, section, text) {
+    return htSha256hex(`${date}|${section}|${normText(text)}`).slice(0, 16);
+  }
+  const markOf = id => DAILY.marks[id] || { done: false, flagged: false, updated: 0 };
+  const saveMarks = () => { try { localStorage.setItem(MARKS_LS, JSON.stringify(DAILY.marks)); } catch (x) {} };
+  const ctlTok = () => { try { return localStorage.getItem('ht_control_token') || ''; } catch (x) { return ''; } };
+  let _syncTimer = 0, _syncing = false, _syncAgain = false;
+  function stashMark(id, patch) {
+    const cur = markOf(id);
+    DAILY.marks[id] = {
+      done: 'done' in patch ? !!patch.done : !!cur.done,
+      flagged: 'flagged' in patch ? !!patch.flagged : !!cur.flagged,
+      updated: Date.now()
+    };
+    saveMarks();
+    return DAILY.marks[id];
+  }
+  function applyRow(id) {
+    const st = markOf(id);
+    document.querySelectorAll(`.dr-irow[data-id="${id}"]`).forEach(row => {
+      row.classList.toggle('done', !!st.done);
+      row.classList.toggle('flagged', !!st.flagged);
+      const d = row.querySelector('.dr-donebtn'), f = row.querySelector('.dr-flagbtn');
+      if (d) d.setAttribute('aria-pressed', st.done ? 'true' : 'false');
+      if (f) f.setAttribute('aria-pressed', st.flagged ? 'true' : 'false');
+    });
+  }
+  function dayActionItems(r) {
+    const s = r.suggestions || {};
+    return [
+      ...L(r.blockers).map(t => [r.date, 'blockers', t]),
+      ...L(r.open_questions).map(t => [r.date, 'open_questions', t]),
+      ...L(s.improvements).map(t => [r.date, 'improvements', t]),
+      ...L(s.ideas).map(t => [r.date, 'ideas', t])
+    ];
+  }
+  function countFlagged(r) {
+    return dayActionItems(r).filter(([d, sec, t]) => markOf(itemId(d, sec, t)).flagged).length;
+  }
+  function applyFilterDom() {
+    const on = !!DAILY.flaggedOnly;
+    const wrap = document.querySelector('#main .dr-wrap');
+    if (!wrap) return;
+    wrap.classList.toggle('dr-flagview', on);
+    wrap.querySelectorAll('.dr-irow').forEach(row => {
+      const hide = on && !row.classList.contains('flagged');
+      row.hidden = hide;
+    });
+    wrap.querySelectorAll('.dr-card').forEach(card => {
+      if (!card.querySelector('.dr-irow')) return;
+      const vis = [...card.querySelectorAll('.dr-irow')].some(x => !x.hidden);
+      card.hidden = on && !vis;
+      const subHeads = card.querySelectorAll('.dr-sub');
+      subHeads.forEach(h => {
+        let n = h.nextElementSibling, any = false;
+        while (n && !n.classList.contains('dr-sub')) {
+          if (n.classList.contains('dr-irow') && !n.hidden) any = true;
+          n = n.nextElementSibling;
+        }
+        h.hidden = on && !any;
+      });
+    });
+    wrap.querySelectorAll('.dr-secblock').forEach(block => {
+      const card = block.querySelector('.dr-card');
+      block.hidden = !!(on && card && card.hidden);
+    });
+    wrap.querySelectorAll('.dr-plain').forEach(el => { el.hidden = on; });
+    let empty = wrap.querySelector('.dr-flagempty');
+    const any = [...wrap.querySelectorAll('.dr-irow')].some(x => !x.hidden);
+    if (on && !any) {
+      if (!empty) {
+        empty = document.createElement('div');
+        empty.className = 'dr-flagempty';
+        empty.textContent = 'No flagged items on this day.';
+        const bar = wrap.querySelector('.dr-ifilter');
+        if (bar && bar.nextSibling) wrap.insertBefore(empty, bar.nextSibling);
+        else wrap.appendChild(empty);
+      }
+      empty.hidden = false;
+    } else if (empty) empty.hidden = true;
+    const chip = wrap.querySelector('.dr-fchip');
+    if (chip) {
+      chip.classList.toggle('on', on);
+      chip.setAttribute('aria-pressed', on ? 'true' : 'false');
+      const n = wrap.querySelectorAll('.dr-irow.flagged').length;
+      const lab = chip.querySelector('.dr-fchip-l');
+      if (lab) lab.textContent = n ? `Flagged · ${n}` : 'Flagged';
+    }
+  }
+  function applyAllRows() {
+    document.querySelectorAll('.dr-irow[data-id]').forEach(row => applyRow(row.dataset.id));
+    applyFilterDom();
+  }
+  async function syncMarks() {
+    const tok = ctlTok();
+    if (!tok) return;
+    if (_syncing) { _syncAgain = true; return; }
+    _syncing = true;
+    try {
+      const res = await fetch(MARKS_API + '/marks', {
+        method: 'POST',
+        headers: { Authorization: 'Bearer ' + tok, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ marks: DAILY.marks }),
+        cache: 'no-store'
+      });
+      if (res.status === 401 || !res.ok) return;
+      const data = await res.json();
+      if (data && data.ok && data.marks && typeof data.marks === 'object') {
+        /* Last-write-wins vs any toggles that happened after this request was sent.
+           Also keeps optimistic local marks if a flaky response comes back empty. */
+        const merged = Object.assign({}, data.marks);
+        Object.keys(DAILY.marks).forEach(id => {
+          const loc = DAILY.marks[id], srv = merged[id];
+          if (!srv || (loc.updated || 0) > (srv.updated || 0)) merged[id] = loc;
+        });
+        DAILY.marks = merged;
+        saveMarks();
+        applyAllRows();
+      }
+    } catch (x) {
+      /* offline: local cache already has the optimistic state */
+    } finally {
+      _syncing = false;
+      if (_syncAgain) { _syncAgain = false; syncMarks(); }
+    }
+  }
+  function scheduleSync() {
+    clearTimeout(_syncTimer);
+    _syncTimer = setTimeout(syncMarks, 250);
+  }
+  function toggleMark(id, field) {
+    if (!id) return;
+    const cur = markOf(id);
+    stashMark(id, { [field]: !cur[field] });
+    applyRow(id);
+    applyFilterDom();
+    scheduleSync();
+  }
+  function flagBar(r) {
+    const n = countFlagged(r);
+    const on = !!DAILY.flaggedOnly;
+    const tok = ctlTok();
+    return `<div class="dr-ifilter">
+      <button type="button" class="dr-fchip${on ? ' on' : ''}" aria-pressed="${on ? 'true' : 'false'}">${svg(ICO.flag, 'dr-ico')}<span class="dr-fchip-l">${n ? `Flagged · ${n}` : 'Flagged'}</span></button>
+      ${tok ? '' : '<span class="dr-syncnote">Saved on this device. Enable Control to sync across phones.</span>'}
+    </div>`;
+  }
+  function itemRow(date, section, text, ico, color) {
+    const id = itemId(date, section, text);
+    const st = markOf(id);
+    const cls = `dr-irow${st.done ? ' done' : ''}${st.flagged ? ' flagged' : ''}`;
+    const left = ico ? badge(ico, color, 'sm') : '';
+    return `<div class="${cls}" data-id="${e(id)}" data-sec="${e(section)}">
+      ${left}<span class="dr-itxt">${e(text)}</span>
+      <div class="dr-iact">
+        <button type="button" class="dr-donebtn" data-id="${e(id)}" data-field="done" aria-pressed="${st.done ? 'true' : 'false'}" aria-label="Mark as done">${svg(ICO.checkOff)}<span class="on">${svg(ICO.checkOn)}</span></button>
+        <button type="button" class="dr-flagbtn" data-id="${e(id)}" data-field="flagged" aria-pressed="${st.flagged ? 'true' : 'false'}" aria-label="Flag">${svg(ICO.flag)}<span class="on">${svg(ICO.flagOn)}</span></button>
+      </div>
+    </div>`;
+  }
+  DAILY.normText = normText;
+  DAILY.itemId = itemId;
+  DAILY.sha256 = htSha256hex;
+  DAILY.syncMarks = syncMarks;
+  DAILY.toggleMark = toggleMark;
+
 
   function reports() {
     const r = (typeof S !== 'undefined' && S.meta && Array.isArray(S.meta.daily_reports)) ? S.meta.daily_reports : [];
@@ -120,36 +343,36 @@
   const secHd = (t, note) => `<div class="rp-sec dr-sec"><b>${t}</b>${note ? `<span class="dr-labnote">${note}</span>` : ''}</div>`;
   function issues(r) {
     const b = L(r.blockers), q = L(r.open_questions);
-    const card = (arr, ico, color) => `<section class="dr-card dr-issues">${arr.map(x =>
-      `<div class="dr-row">${badge(ico, color, 'sm')}<span>${e(x)}</span></div>`).join('')}</section>`;
-    return (b.length ? secHd(b.length > 1 ? `Blockers · ${b.length}` : 'Blocker') + card(b, 'blocker', 'var(--red)') : '') +
-      (q.length ? secHd(`Open question${q.length > 1 ? 's' : ''} for you`) + card(q, 'question', 'var(--amb)') : '');
+    const card = (arr, sec, ico, color) => `<section class="dr-card dr-issues">${arr.map(x =>
+      itemRow(r.date, sec, x, ico, color)).join('')}</section>`;
+    return (b.length ? `<div class="dr-secblock">${secHd(b.length > 1 ? `Blockers · ${b.length}` : 'Blocker')}${card(b, 'blockers', 'blocker', 'var(--red)')}</div>` : '') +
+      (q.length ? `<div class="dr-secblock">${secHd(`Open question${q.length > 1 ? 's' : ''} for you`)}${card(q, 'open_questions', 'question', 'var(--amb)')}</div>` : '');
   }
   function suggestions(r) {
-    const s = r.suggestions || {}, im = L(s.improvements), id = L(s.ideas);
-    if (!im.length && !id.length) return '';
-    return secHd('Improvements &amp; Suggestions') + `<section class="dr-card">
-      ${im.length ? `<div class="dr-sub">Improvements</div>${items(im)}` : ''}
-      ${id.length ? `<div class="dr-sub">New ideas</div>${items(id)}` : ''}
-    </section>`;
+    const s = r.suggestions || {}, im = L(s.improvements), idd = L(s.ideas);
+    if (!im.length && !idd.length) return '';
+    return `<div class="dr-secblock">${secHd('Improvements &amp; Suggestions')}<section class="dr-card">
+      ${im.length ? `<div class="dr-sub">Improvements</div>${im.map(x => itemRow(r.date, 'improvements', x)).join('')}` : ''}
+      ${idd.length ? `<div class="dr-sub">New ideas</div>${idd.map(x => itemRow(r.date, 'ideas', x)).join('')}` : ''}
+    </section></div>`;
   }
   function team(r) {
     const t = (r.team || []).filter(x => x && x.bot);
     if (!t.length) return '';
-    return secHd('Team') + t.map(x => {
+    return `<div class="dr-plain">` + secHd('Team') + t.map(x => {
       const st = botStyle(x.bot), done = L(x.done);
       return `<section class="dr-card">
         ${cardHd(st.g, st.c, e(x.bot), typeof x.hours === 'number' ? `${hrs(x.hours)} h` : '', 'bot')}
         ${done.length ? items(done, 'dr-done') : ''}
       </section>`;
-    }).join('');
+    }).join('') + `</div>`;
   }
   function requests(r) {
     const q = L(r.requested);
     if (!q.length) return '';
-    return secHd('My Requests', 'Not in audio') + `<section class="dr-card">
+    return `<div class="dr-plain">` + secHd('My Requests', 'Not in audio') + `<section class="dr-card">
       <ol class="dr-ol">${q.map(x => `<li>${e(x)}</li>`).join('')}</ol>
-    </section>`;
+    </section></div>`;
   }
 
   window.DR = { e, svg, ICO, botStyle, badge, cardHd, lab };   // shared with summary.js
@@ -185,8 +408,10 @@
     }
     if (DAILY.archive) { stopDailyAudio(); main.innerHTML = `<div class="dr-wrap">${archive(reps)}</div>`; return; }
     const r = reps[cur(reps)];
-    main.innerHTML = `<div class="dr-wrap"><div class="glowbot glow-indigo">${playerHtml(r)}${overview(r)}</div>${issues(r)}${suggestions(r)}${team(r)}${requests(r)}</div>`;
+    main.innerHTML = `<div class="dr-wrap"><div class="glowbot glow-indigo">${playerHtml(r)}${overview(r)}</div>${flagBar(r)}${issues(r)}${suggestions(r)}${team(r)}${requests(r)}</div>`;
     bindDailyPlayer(main, r);
+    applyAllRows();
+    scheduleSync();
     if (window.syncPCard) syncPCard();   // v123: date row + briefing + Overview = one slate glow card
   };
   window.setDailyTitle = function () {
@@ -205,6 +430,20 @@
   };
   window.handleDailyClick = function (ev) {
     if (isSum()) { if (window.handleSummaryClick) handleSummaryClick(ev); return; }
+    const btn = ev.target.closest('.dr-donebtn, .dr-flagbtn');
+    if (btn) {
+      ev.preventDefault(); ev.stopPropagation();
+      toggleMark(btn.dataset.id, btn.dataset.field);
+      return;
+    }
+    const chip = ev.target.closest('.dr-fchip');
+    if (chip) {
+      ev.preventDefault();
+      DAILY.flaggedOnly = !DAILY.flaggedOnly;
+      try { localStorage.setItem('ht_daily_flagged', DAILY.flaggedOnly ? '1' : '0'); } catch (x) {}
+      applyFilterDom();
+      return;
+    }
     const row = ev.target.closest('.dr-arow');
     if (row) { stopDailyAudio(); DAILY.date = row.dataset.date; DAILY.archive = false; renderDaily(); window.scrollTo(0, 0); }
   };
