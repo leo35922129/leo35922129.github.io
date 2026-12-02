@@ -1013,18 +1013,20 @@ a.rp-src{
 .efl-tips li:before{content:"";position:absolute;left:2px;top:.6em;width:6px;height:6px;border-radius:50%;background:var(--grn)}
 .efl-foot{margin-top:12px;font-size:var(--fs-xs)}
 
-/* v160: desktop/wide shell. Phone layout (< 600px) is unchanged, including the v134 tab bar.
-   At >= 600px the app is a framed, phone-width column; position:fixed descendants (tab bar,
-   toasts) attach to #app via transform, so they stay in the column. #sheet / #lock stay
-   viewport-fixed and are centered over the column. trips.css is not edited. */
-@media (min-width: 600px) {
-  :root { --app-col: 430px; --app-frame-r: 24px; --app-frame-pad: 16px; }
-  html, body {
+/* v161: framed desktop shell only on real desktop/pointer devices.
+   Phone, iPad, any touch device, mobile Safari/Chrome tabs, and Home Screen /
+   standalone PWAs stay full-bleed — including wide viewports such as the
+   iPhone Duo (~669px). The v160 transform/overflow on #app is inside this
+   gate only, so position:fixed (tab bar, toasts) stays pinned to the true
+   viewport on mobile. color-scheme: dark is kept from v160. */
+@media (min-width: 600px) and (hover: hover) and (pointer: fine) {
+  html.ht-desktop { --app-col: 430px; --app-frame-r: 24px; --app-frame-pad: 16px; }
+  html.ht-desktop, html.ht-desktop body {
     background-color: #050608;
     background-image: radial-gradient(ellipse 80% 55% at 50% 18%, #14181f 0%, #050608 72%);
     background-attachment: fixed;
   }
-  #app {
+  html.ht-desktop #app {
     width: var(--app-col);
     max-width: calc(100vw - 48px);
     height: calc(100dvh - (var(--app-frame-pad) * 2));
@@ -1041,36 +1043,36 @@ a.rp-src{
     -webkit-overflow-scrolling: touch;
   }
   /* Tab bar: same width as the column, centered, normal item spacing. Safe-area padding kept. */
-  .tabbar {
+  html.ht-desktop .tabbar {
     left: 0;
     right: 0;
     width: auto;
     bottom: 0;
     border-radius: 0 0 var(--app-frame-r) var(--app-frame-r);
   }
-  header {
+  html.ht-desktop header {
     border-radius: var(--app-frame-r) var(--app-frame-r) 0 0;
   }
   /* Sheets live outside #app: full-viewport scrim, body aligned to the column. */
-  #sheet.sheet { justify-content: center; }
-  #sheet .sheetbody {
+  html.ht-desktop #sheet.sheet { justify-content: center; }
+  html.ht-desktop #sheet .sheetbody {
     width: 100%;
     max-width: var(--app-col);
     margin: 0 auto;
     border-radius: var(--r-lg) var(--r-lg) 0 0;
   }
-  .ctl-overlay { justify-content: center; }
+  html.ht-desktop .ctl-overlay { justify-content: center; }
   /* Viewport is wide so the min-width:700px type bumps would apply; the column is phone-width, so keep phone typography. */
-  .stat .v{font-size:var(--fs-num)}.stat .v small{font-size:var(--fs-cap)}
-  .stat{min-height:130px;padding:16px 2px 14px}
-  .stat .k{font-size:13.5px;gap:1px;letter-spacing:-.08em}
-  .stat .k .ico{width:20px;height:20px}
-  .stat .k .dbadge{width:20px;height:20px;font-size:var(--fs-xs)}
-  .tg b{font-size:13.5px}
-  .tg .batico{width:10px;height:16px}
-  .stn-badge{font-size:var(--fs-xs);padding:3px 8px}
-  .stn-name{font-size:var(--fs-body)}
-  .stn-meta{font-size:var(--fs-xs)}
-  .cost .row{font-size:var(--fs-sub)}
+  html.ht-desktop .stat .v{font-size:var(--fs-num)}
+  html.ht-desktop .stat .v small{font-size:var(--fs-cap)}
+  html.ht-desktop .stat{min-height:130px;padding:16px 2px 14px}
+  html.ht-desktop .stat .k{font-size:13.5px;gap:1px;letter-spacing:-.08em}
+  html.ht-desktop .stat .k .ico{width:20px;height:20px}
+  html.ht-desktop .stat .k .dbadge{width:20px;height:20px;font-size:var(--fs-xs)}
+  html.ht-desktop .tg b{font-size:13.5px}
+  html.ht-desktop .tg .batico{width:10px;height:16px}
+  html.ht-desktop .stn-badge{font-size:var(--fs-xs);padding:3px 8px}
+  html.ht-desktop .stn-name{font-size:var(--fs-body)}
+  html.ht-desktop .stn-meta{font-size:var(--fs-xs)}
+  html.ht-desktop .cost .row{font-size:var(--fs-sub)}
 }
-

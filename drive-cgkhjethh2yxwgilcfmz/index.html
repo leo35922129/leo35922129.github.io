@@ -14,12 +14,55 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="icon-192.png">
+<script>
+/* v161: opt in to the framed desktop shell only on real desktop pointers.
+   Runs before CSS so the first paint is already correct. Touch devices,
+   standalone/fullscreen PWAs, and narrow windows stay full-bleed. */
+(function(){
+  function standalone(){
+    try{
+      if(window.navigator.standalone===true) return true;
+      if(!window.matchMedia) return false;
+      return matchMedia('(display-mode: standalone)').matches
+          || matchMedia('(display-mode: fullscreen)').matches
+          || matchMedia('(display-mode: minimal-ui)').matches;
+    }catch(e){ return false; }
+  }
+  function finePointer(){
+    try{ return !!(window.matchMedia && matchMedia('(hover: hover) and (pointer: fine)').matches); }
+    catch(e){ return false; }
+  }
+  function touch(){
+    try{ return ((navigator.maxTouchPoints||0)>0) || ('ontouchstart' in window); }
+    catch(e){ return false; }
+  }
+  function sync(){
+    var de=document.documentElement;
+    var s=standalone(), t=touch(), f=finePointer();
+    var wide=(window.innerWidth||de.clientWidth||0)>=600;
+    de.classList.toggle('ht-standalone', s);
+    de.classList.toggle('ht-touch', t);
+    de.classList.toggle('ht-desktop', !!(wide && f && !s && !t));
+  }
+  sync();
+  window.addEventListener('resize', sync, {passive:true});
+  if(window.matchMedia){
+    try{
+      ['(hover: hover) and (pointer: fine)','(display-mode: standalone)','(display-mode: fullscreen)','(display-mode: minimal-ui)'].forEach(function(q){
+        var mq=matchMedia(q);
+        if(mq.addEventListener) mq.addEventListener('change', sync);
+        else if(mq.addListener) mq.addListener(sync);
+      });
+    }catch(e){}
+  }
+})();
+</script>
 <link rel="stylesheet" href="maplibre-gl.css">
-<link rel="stylesheet" href="style.css?v=160">
-<link rel="stylesheet" href="control.css?v=160">
-<link rel="stylesheet" href="daily.css?v=160">
-<link rel="stylesheet" href="trips.css?v=160">
-<link rel="stylesheet" href="lightshow.css?v=160">
+<link rel="stylesheet" href="style.css?v=161">
+<link rel="stylesheet" href="control.css?v=161">
+<link rel="stylesheet" href="daily.css?v=161">
+<link rel="stylesheet" href="trips.css?v=161">
+<link rel="stylesheet" href="lightshow.css?v=161">
 <title>Happy Truck · Drives</title>
 </head>
 <body>
@@ -128,12 +171,12 @@
 </div>
 <div id="sheet" class="sheet hidden"><div class="sheetbody" id="sheetbody"></div></div>
 <script src="maplibre-gl.js"></script>
-<script src="app.js?v=160"></script>
-<script src="report.js?v=160"></script>
-<script src="control.js?v=160"></script>
-<script src="daily.js?v=160"></script>
-<script src="summary.js?v=160"></script>
-<script src="trips.js?v=160"></script>
-<script src="lightshow.js?v=160"></script>
+<script src="app.js?v=161"></script>
+<script src="report.js?v=161"></script>
+<script src="control.js?v=161"></script>
+<script src="daily.js?v=161"></script>
+<script src="summary.js?v=161"></script>
+<script src="trips.js?v=161"></script>
+<script src="lightshow.js?v=161"></script>
 </body>
 </html>
