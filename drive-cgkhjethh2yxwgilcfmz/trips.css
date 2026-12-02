@@ -603,3 +603,25 @@
 #sheet.auto-sheet .auto-del,
 #sheet.auto-sheet .auto-addtrig,
 #sheet.auto-sheet .auto-chip{font-weight:500}
+
+/* v157: Add New Automation + Smart Comfort card typography matches the Daily briefing
+   card on Report > Team Daily Reports. Values are the computed styles measured at 390px.
+   Scoped to these elements only; other automation cards and v142 titles are unchanged. */
+#app.mode-auto #main .auto-add,
+#app.mode-auto #main .auto-card[data-id="smart-comfort"] .auto-name{
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display",Segoe UI,Roboto,Helvetica,sans-serif;
+  font-size:20px;font-weight:500;font-style:normal;color:rgb(233,237,242);
+  line-height:24px;letter-spacing:-0.4px;
+}
+#app.mode-auto #main .auto-card[data-id="smart-comfort"] .auto-preview,
+#app.mode-auto #main .auto-card[data-id="smart-comfort"] .auto-act{
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display",Segoe UI,Roboto,Helvetica,sans-serif;
+  font-size:15px;font-weight:400;font-style:normal;color:rgb(154,161,171);
+  line-height:21.75px;letter-spacing:normal;
+}
+#app.mode-auto #main .auto-card[data-id="smart-comfort"] .auto-lab,
+#app.mode-auto #main .auto-card[data-id="smart-comfort"] .auto-meta{
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display",Segoe UI,Roboto,Helvetica,sans-serif;
+  font-size:13px;font-weight:400;font-style:normal;color:rgb(154,161,171);
+  line-height:17.55px;letter-spacing:-0.13px;text-transform:none;
+}
