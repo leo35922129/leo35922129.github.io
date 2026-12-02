@@ -4,16 +4,27 @@ const CONTROL = {
   view: 'home',          // home | software | software-detail
   detail: null,
   notes: null,
-  waking: false,
-  wakeLabel: 'Waking truck…',
+  waking: false,         // kept only so leftover overlays can be cleared; no modal
+  wakeLabel: '',
   confirm: null,         // {id, title, word, go, body, cmd}
   st: null,
-  busy: false,
+  busy: false,           // no longer blocks taps; drain uses drainRunning
   result: null,          // {ok, text}
   enablePrompt: false,
   enableError: '',
-  enableBusy: false
+  enableBusy: false,
+  // v150: non-blocking wake + command queue
+  wake: {phase: 'idle', detail: '', startedAt: 0},  // idle | waking | awake | sent | failed
+  queue: [],
+  opt: {},
+  debounce: {},
+  drainRunning: false,
+  pinGate: false,
+  qid: 1
 };
+const CTL_CMD_TIMEOUT_MS = 60000;
+const CTL_DEBOUNCE_MS = 1200;
+const CTL_SENT_HOLD_MS = 4000;
 window.CONTROL = CONTROL;
 const CTL_API = 'https://146-190-255-1.sslip.io/control';
 const CTL_TOKEN_KEY = 'ht_control_token';
@@ -101,8 +112,9 @@ function renderControl(){
 }
 
 function paintControlHome(main){
-  const st = CONTROL.st || {};
-  const fresh = ctlIsFresh(st);
+  const raw = CONTROL.st || {};
+  const st = ctlView(raw);
+  const fresh = ctlIsFresh(raw);
   const driving = fresh && st.gear && st.gear !== 'P' && st.gear !== 'N';
   /* v115: Parked/Driving pill removed from the hero row (Lei). Motion state still shows on the Location card. */
   const batLv = st.battery_pct == null ? '' : (+st.battery_pct >= 50 ? 'lv-ok' : +st.battery_pct >= 20 ? 'lv-mid' : 'lv-low');
@@ -161,7 +173,7 @@ function paintControlHome(main){
       <div id="ctl-loc-slot"></div>
     </section>
 
-    <div class="ctl-sec">Quick controls</div>
+    <div class="ctl-secrow"><div class="ctl-sec">Quick controls</div>${ctlWakePill()}</div>
     ${ctlEnableBlock()}
     ${CONTROL.result ? `<p class="ctl-result${CONTROL.result.ok ? ' ok' : ' err'}">${ctlEsc(CONTROL.result.text)}</p>` : ''}
     <div class="ctl-grid">
@@ -194,7 +206,7 @@ function paintControlHome(main){
 
   `;
   mountCtlLoc();
-  if (CONTROL.waking) paintWake();
+  clearWake();
   if (CONTROL.confirm) paintConfirm();
   if (typeof S !== 'undefined' && S.mode === 'control' && ctlReady() && !CONTROL._statusOnce && !CONTROL.busy && !CONTROL.refreshing) {
     CONTROL._statusOnce = true;
@@ -227,42 +239,47 @@ function ctlRevealEnable(){
 
 function heatLabel(n){ return n ? ['Off','Low','Med','High'][n] || String(n) : 'Off'; }
 function ctlReady(){ return !!ctlToken(); }
-function ctlCmdDisabled(){ return CONTROL.busy || !ctlReady(); }
+function ctlCmdDisabled(){ return !ctlReady(); }
 function ctlDis(){ return ctlCmdDisabled() ? ' disabled' : ''; }
-function btn(id, name, st, icon, on){
-  return `<button type="button" class="ctl-btn${on?' on':''}" data-act="${id}"${ctlDis()}><span class="ic">${icon}</span><span class="nm">${name}</span><span class="st">${ctlEsc(dash(st))}</span></button>`;
+function btn(id, name, st, icon, on, key){
+  const k = key || id;
+  return `<button type="button" class="ctl-btn${on?' on':''}${ctlQState(k)?' pending':''}" data-act="${id}"${ctlDis()}><span class="ic">${icon}</span><span class="nm">${name}${ctlQMark(k)}</span><span class="st">${ctlEsc(dash(st))}</span></button>`;
 }
 function rbtn(id, name, st, icon){
-  return `<button type="button" class="ctl-rbtn" data-act="${id}"${ctlDis()}><span class="ic">${icon}</span><span><div class="nm">${name}</div><div class="st">${ctlEsc(st)}</div></span></button>`;
+  const q = ctlQMark(id);
+  return `<button type="button" class="ctl-rbtn${ctlQState(id)?' pending':''}" data-act="${id}"${ctlDis()}><span class="ic">${icon}</span><span><div class="nm">${name}${q}</div><div class="st">${ctlEsc(st)}</div></span></button>`;
 }
 function wideClimate(st){
+  const v = ctlView(st);
   const fresh = ctlIsFresh(st);
-  const onoff = st.climate_on == null ? '—' : ((fresh ? '' : 'Last known · ') + (st.climate_on ? 'On' : 'Off'));
-  return `<div class="ctl-btn wide ${fresh && st.climate_on?'on':''}">
+  const pending = !!(CONTROL.opt && CONTROL.opt.temp_f != null) || ctlQState('temp') || ctlQState('climate');
+  const onoff = v.climate_on == null ? '—' : (((fresh && !pending) ? '' : (pending ? '' : 'Last known · ')) + (v.climate_on ? 'On' : 'Off'));
+  return `<div class="ctl-btn wide ${v.climate_on?'on':''}${ctlQState('temp')||ctlQState('climate')?' pending':''}">
     <span class="ic">${ICONS.climate}</span>
-    <div class="grow"><div class="nm">Climate</div><div class="st">${onoff} · cabin ${st.cabin_f == null ? '—' : st.cabin_f + '°F'}</div></div>
+    <div class="grow"><div class="nm">Climate${ctlQMark('temp') || ctlQMark('climate')}</div><div class="st">${onoff} · cabin ${v.cabin_f == null ? '—' : v.cabin_f + '°F'}</div></div>
     <div class="ctl-actions">
       <div class="ctl-step">
         <button type="button" data-act="temp-down" aria-label="Lower temperature"${ctlDis()}>−</button>
-        <span class="v">${ctlSetpointF(st) == null ? '—' : ctlSetpointF(st) + '°F'}</span>
+        <span class="v">${ctlSetpointF(v) == null ? '—' : ctlSetpointF(v) + '°F'}</span>
         <button type="button" data-act="temp-up" aria-label="Raise temperature"${ctlDis()}>+</button>
       </div>
-      <button type="button" class="ctl-mini" data-act="climate"${ctlDis()}>${st.climate_on?'Turn off':'Turn on'}</button>
+      <button type="button" class="ctl-mini" data-act="climate"${ctlDis()}>${v.climate_on?'Turn off':'Turn on'}</button>
     </div>
   </div>`;
 }
 function wideCharge(st){
-  const stline = st.plugged_in == null && !st.charging_state ? '—' : ((st.plugged_in ? ctlEsc(st.charging_state || 'Plugged in') : 'Unplugged') + ' · limit ' + (st.charge_limit_pct == null ? '—' : st.charge_limit_pct + '%'));
-  return `<div class="ctl-btn wide">
+  const v = ctlView(st);
+  const stline = v.plugged_in == null && !v.charging_state ? '—' : ((v.plugged_in ? ctlEsc(v.charging_state || 'Plugged in') : 'Unplugged') + ' · limit ' + (v.charge_limit_pct == null ? '—' : v.charge_limit_pct + '%'));
+  return `<div class="ctl-btn wide${ctlQState('limit')||ctlQState('charge')?' pending':''}">
     <span class="ic">${ICONS.bolt}</span>
-    <div class="grow"><div class="nm">Charging</div><div class="st">${stline}</div></div>
+    <div class="grow"><div class="nm">Charging${ctlQMark('limit') || ctlQMark('charge')}</div><div class="st">${stline}</div></div>
     <div class="ctl-actions">
       <div class="ctl-step">
         <button type="button" data-act="limit-down" aria-label="Lower charge limit"${ctlDis()}>−</button>
-        <span class="v">${st.charge_limit_pct == null ? '—' : st.charge_limit_pct + '%'}</span>
+        <span class="v">${v.charge_limit_pct == null ? '—' : v.charge_limit_pct + '%'}</span>
         <button type="button" data-act="limit-up" aria-label="Raise charge limit"${ctlDis()}>+</button>
       </div>
-      <button type="button" class="ctl-mini" data-act="charge-toggle"${ctlDis()}>${(st.charging_state||'').toLowerCase()==='charging'?'Stop':'Start'}</button>
+      <button type="button" class="ctl-mini" data-act="charge-toggle"${ctlDis()}>${(v.charging_state||'').toLowerCase()==='charging'?'Stop':'Start'}</button>
     </div>
   </div>`;
 }
@@ -355,14 +372,14 @@ function notesBlock(version){
   </section>`;
 }
 
-function paintWake(){
-  const wrap = document.createElement('div');
-  wrap.className = 'ctl-overlay mid';
-  wrap.id = 'ctl-wake';
-  wrap.innerHTML = `<div class="ctl-wake"><div class="ctl-spin"></div><h3>${ctlEsc(CONTROL.wakeLabel)}</h3><p>This can take 10 to 30 seconds. Then the command is sent and status is refreshed.</p></div>`;
-  document.body.appendChild(wrap);
+function paintWake(){ /* v150: the blocking overlay is gone. */ }
+function clearWake(){
+  document.querySelectorAll('#ctl-wake, .ctl-overlay.mid').forEach(el => {
+    if (el.classList.contains('ctl-overlay') && el.querySelector('.ctl-wake, .ctl-spin')) el.remove();
+  });
+  const leftover = document.getElementById('ctl-wake');
+  if (leftover) leftover.remove();
 }
-function clearWake(){ const el = document.getElementById('ctl-wake'); if (el) el.remove(); }
 
 function paintConfirm(){
   const c = CONTROL.confirm;
@@ -391,8 +408,9 @@ function paintConfirm(){
   pin.addEventListener('keydown', ev => { if (ev.key === 'Enter' && !go.disabled) { ev.preventDefault(); go.click(); } });
   setTimeout(() => pin.focus(), 50);
 }
-function closeConfirm(){
+function closeConfirm(opts){
   CONTROL.confirm = null;
+  if (!(opts && opts.keepGate)) CONTROL.pinGate = false;
   const sheet = document.getElementById('sheet');
   if (sheet) { sheet.classList.add('hidden'); sheet.classList.remove('ctl-sheet'); }
 }
@@ -437,7 +455,15 @@ function handleControlClick(e){
     return false;
   }
   if (act === 'wake-refresh') {
-    void refreshStatus({wake: true, fromUser: true});
+    void enqueueWakeRefresh();
+    return false;
+  }
+  if (act === 'wake-retry') {
+    void retryWake();
+    return false;
+  }
+  if (act === 'queue-retry') {
+    void retryQueued(actEl.dataset.key);
     return false;
   }
   if (act === 'open-software') { CONTROL.view = 'software'; CONTROL.detail = null; renderControl(); return false; }
@@ -449,11 +475,14 @@ function handleControlClick(e){
     return false;
   }
   if (RISK[act]) {
+    if (CONTROL.pinGate && CONTROL.confirm) return false;
+    CONTROL.pinGate = true;
     CONTROL.confirm = Object.assign({id: act}, RISK[act]);
     paintConfirm();
     return false;
   }
-  void runSafeCommand(act);
+  if (CONTROL.pinGate) return false;  // don't queue past an open PIN approval
+  void enqueueSafe(act);
   return false;
 }
 
@@ -589,16 +618,62 @@ function ctlClimateLabel(st, fresh){
   return fresh ? val : ('Last known · ' + val);
 }
 function ctlSetpointF(st){
-  if (!st || st.set_temp_f == null || st.set_temp_f === '') return null;
-  const n = Number(st.set_temp_f);
+  /* Read only the state object. Callers that want the on-screen (optimistic) value pass ctlView(st). */
+  const raw = (st || {}).set_temp_f;
+  if (raw == null || raw === '') return null;
+  const n = Number(raw);
   if (!Number.isFinite(n)) return null;
   return Math.round(n);
+}
+function ctlView(st){
+  const o = CONTROL.opt || {};
+  const v = Object.assign({}, st || {});
+  if (o.temp_f != null) v.set_temp_f = o.temp_f;
+  if (o.limit != null) v.charge_limit_pct = o.limit;
+  if (o.climate_on != null) v.climate_on = o.climate_on;
+  if (o.sentry != null) v.sentry = o.sentry;
+  if (o.steering_heat != null) v.steering_heat = o.steering_heat;
+  if (o.seat_heater_left != null) v.seat_heater_left = o.seat_heater_left;
+  if (o.seat_heater_right != null) v.seat_heater_right = o.seat_heater_right;
+  if (o.charge_port_open != null) v.charge_port_open = o.charge_port_open;
+  if (o.locked != null) v.locked = o.locked;
+  if (o.charging_state != null) v.charging_state = o.charging_state;
+  return v;
+}
+function ctlQState(key){
+  if (CONTROL.debounce && CONTROL.debounce[key]) return 'queued';
+  const q = (CONTROL.queue || []).find(x => x.key === key && x.status !== 'sent');
+  return q ? q.status : '';
+}
+function ctlQMark(key){
+  const s = ctlQState(key);
+  if (!s) return '';
+  if (s === 'failed') {
+    return `<span class="ctl-q fail">Failed <button type="button" class="ctl-q-retry" data-act="queue-retry" data-key="${ctlEsc(key)}">Retry</button></span>`;
+  }
+  if (s === 'sending') return `<span class="ctl-q send"><i class="ctl-spin-sm" aria-hidden="true"></i>Sending</span>`;
+  return `<span class="ctl-q">Queued</span>`;
+}
+function ctlWakePill(){
+  const w = CONTROL.wake || {};
+  if (!w.phase || w.phase === 'idle') return '';
+  if (w.phase === 'waking') {
+    return `<div class="ctl-wake-pill waking" role="status"><i class="ctl-spin-sm" aria-hidden="true"></i><span>Waking</span></div>`;
+  }
+  if (w.phase === 'awake') {
+    return `<div class="ctl-wake-pill ok" role="status">Awake</div>`;
+  }
+  if (w.phase === 'sent') {
+    return `<div class="ctl-wake-pill ok" role="status">Sent</div>`;
+  }
+  const err = w.detail ? ctlEsc(w.detail) : 'Wake failed';
+  return `<div class="ctl-wake-pill fail" role="status" title="${err}"><span>Failed</span><button type="button" data-act="wake-retry">Retry</button></div>`;
 }
 function ctlRefreshRow(fresh, fullLabel){
   const st = CONTROL.st || {};
   const short = st.last_seen_ts || st.last_seen_et ? ((fresh ? 'Live ' : 'Seen ') + ctlClock(st)) : '';
-  const busy = CONTROL.busy || CONTROL.refreshing;
-  const updating = CONTROL.refreshing && !CONTROL.waking;
+  const busy = CONTROL.refreshing;
+  const updating = CONTROL.refreshing;
   return `<div class="ctl-refresh">
     <button type="button" class="ctl-refresh-btn" data-act="refresh-status"${busy?' disabled':''}>${updating ? 'Updating…' : 'Refresh'}</button>
     <button type="button" class="ctl-wake-refresh" data-act="wake-refresh"${busy?' disabled':''}>Wake &amp; refresh</button>
@@ -607,6 +682,8 @@ function ctlRefreshRow(fresh, fullLabel){
 }
 function applyLiveState(snap, source){
   if (!snap) return false;
+  /* When the in-browser mock is on, ignore in-flight real status so it cannot overwrite the sim. */
+  if (CONTROL.mock && CONTROL.mock.enabled && source !== 'mock' && source !== 'vehicle_data') return false;
   const body = (snap.state && typeof snap.state === 'object' && (snap.state.battery != null || snap.state.battery_pct != null || snap.state.climate_on != null || snap.state.present || snap.state.last_seen_ts)) ? snap.state : snap;
   if (body.present === false && body.battery_pct == null && body.battery == null && body.climate_on == null && body.last_seen_ts == null) return false;
   const st = CONTROL.st || (CONTROL.st = {});
@@ -680,25 +757,8 @@ async function refreshStatus(opts){
   const wake = !!(opts && opts.wake);
   const fromUser = !!(opts && opts.fromUser);
   if (wake) {
-    if (CONTROL.busy) return;
     if (!ctlReady()) { CONTROL.enablePrompt = true; renderControl(); return; }
-    CONTROL.busy = true;
-    CONTROL.result = {ok: true, text: 'Sent — confirming…'};
-    showWakeThen('Waking truck…');
-    try {
-      const res = await sendCommand({cmd: 'wake'});
-      const st = CONTROL.st || {};
-      if (res.ok && res.confirmed) setCtlResult(true, 'Confirmed');
-      else if (res.ok) setCtlResult(true, 'Sent, but not yet confirmed.');
-      else setCtlResult(false, res.error || 'Wake failed');
-    } catch (e) {
-      setCtlResult(false, 'Could not reach the command service.');
-    } finally {
-      CONTROL.busy = false;
-      CONTROL.waking = false;
-      clearWake();
-      renderControl();
-    }
+    void enqueueWakeRefresh();
     return;
   }
   if (CONTROL.busy || CONTROL.refreshing) return;
@@ -784,16 +844,29 @@ function buildSafePayload(act){
   return {error: 'That control is not available in this version.'};
 }
 
-async function ctlApi(path, body, token){
+async function ctlApi(path, body, token, timeoutMs){
   const headers = {'Content-Type': 'application/json'};
   if (token) headers.Authorization = 'Bearer ' + token;
-  const r = await fetch(CTL_API + path, {
-    method: 'POST',
-    headers,
-    body: JSON.stringify(body || {})
-  });
-  const data = await r.json().catch(() => ({}));
-  return {status: r.status, data};
+  const ms = timeoutMs == null ? (CONTROL.cmdTimeoutMs || CTL_CMD_TIMEOUT_MS) : timeoutMs;
+  const ac = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+  let timer = null;
+  if (ac) timer = setTimeout(() => ac.abort(), ms);
+  try {
+    const r = await fetch(CTL_API + path, {
+      method: 'POST',
+      headers,
+      body: JSON.stringify(body || {}),
+      cache: 'no-store',
+      signal: ac ? ac.signal : undefined
+    });
+    const data = await r.json().catch(() => ({}));
+    return {status: r.status, data};
+  } catch (e) {
+    if (ac && ac.signal.aborted) return {status: 0, data: {ok: false, error: 'timeout'}, timeout: true};
+    throw e;
+  } finally {
+    if (timer) clearTimeout(timer);
+  }
 }
 
 async function sendCommand(payload){
@@ -812,6 +885,7 @@ async function sendCommand(payload){
     token = ctlToken();
     if (token) res = await ctlApi('/command', payload, token);
   }
+  if (res.timeout) return {ok: false, error: 'The truck did not respond in time.', timeout: true};
   const d = res.data || {};
   if (res.status === 401) {
     clearCtlToken();
@@ -830,63 +904,276 @@ async function sendCommand(payload){
   return {ok: false, error: d.error || d.detail || 'Command failed', applied, confirmed, disagree};
 }
 
-async function runSafeCommand(act){
-  if (CONTROL.busy) return;
-  const payload = buildSafePayload(act);
-  if (payload.error) { setCtlResult(false, payload.error); renderControl(); return; }
-  CONTROL.busy = true;
-  CONTROL.result = {ok: true, text: 'Sent — confirming…'};
-  showWakeThen('Waking truck…');
-  renderControl();
-  try {
-    const res = await sendCommand(payload);
-    if (!res.ok) setCtlResult(false, res.error || 'Command failed');
-    else if (res.disagree) setCtlResult(false, res.disagree);
-    else if (res.confirmed) setCtlResult(true, 'Confirmed');
-    else setCtlResult(true, 'Sent, but not yet confirmed.');
-  } catch (e) {
-    setCtlResult(false, 'Could not reach the command service.');
-  } finally {
-    CONTROL.busy = false;
-    CONTROL.waking = false;
-    clearWake();
-    renderControl();
+
+function ctlIsOnline(st){
+  const v = String((st || CONTROL.st || {}).vehicle_state || '').toLowerCase();
+  return v === 'online';
+}
+function ctlCoalesceKey(act){
+  if (act === 'temp-up' || act === 'temp-down') return 'temp';
+  if (act === 'limit-up' || act === 'limit-down') return 'limit';
+  if (act === 'charge-toggle') return 'charge';
+  return act;
+}
+function ctlOptKeyForAct(act){
+  return ({'temp-up':'temp_f','temp-down':'temp_f',climate:'climate_on','limit-up':'limit','limit-down':'limit','charge-toggle':'charging_state',sentry:'sentry',wheel:'steering_heat','seat-l':'seat_heater_left','seat-r':'seat_heater_right',port:'charge_port_open',lock:'locked'})[act];
+}
+function ctlClearOptForPayload(payload){
+  if (!payload || !CONTROL.opt) return;
+  const cmd = payload.cmd;
+  if (cmd === 'climate-set-temp') delete CONTROL.opt.temp_f;
+  if (cmd === 'climate-on' || cmd === 'climate-off') delete CONTROL.opt.climate_on;
+  if (cmd === 'charging-set-limit') delete CONTROL.opt.limit;
+  if (cmd === 'charging-start' || cmd === 'charging-stop') delete CONTROL.opt.charging_state;
+  if (cmd === 'sentry-on' || cmd === 'sentry-off') delete CONTROL.opt.sentry;
+  if (cmd === 'steering-wheel-heater') delete CONTROL.opt.steering_heat;
+  if (cmd === 'seat-heater' && payload.seat === 'front-left') delete CONTROL.opt.seat_heater_left;
+  if (cmd === 'seat-heater' && payload.seat === 'front-right') delete CONTROL.opt.seat_heater_right;
+  if (cmd === 'charge-port-open' || cmd === 'charge-port-close') delete CONTROL.opt.charge_port_open;
+  if (cmd === 'lock' || cmd === 'unlock' || cmd === 'door-unlock') delete CONTROL.opt.locked;
+}
+function ctlSetWake(phase, detail){
+  CONTROL.wake = {phase: phase, detail: detail || '', startedAt: phase === 'waking' ? Date.now() : (CONTROL.wake && CONTROL.wake.startedAt) || Date.now()};
+  if (CONTROL._sentHold) { clearTimeout(CONTROL._sentHold); CONTROL._sentHold = null; }
+  if (phase === 'sent' || phase === 'awake') {
+    CONTROL._sentHold = setTimeout(() => {
+      if (CONTROL.wake && (CONTROL.wake.phase === 'sent' || CONTROL.wake.phase === 'awake') && !CONTROL.drainRunning && !(CONTROL.queue || []).some(q => q.status === 'queued' || q.status === 'sending')) {
+        CONTROL.wake.phase = 'idle';
+        if (typeof S !== 'undefined' && S.mode === 'control' && CONTROL.view === 'home') renderControl();
+      }
+    }, CTL_SENT_HOLD_MS);
+  }
+}
+function ctlFindQueued(key){
+  return (CONTROL.queue || []).find(q => q.key === key && q.status === 'queued');
+}
+function enqueueItem(item){
+  if (!CONTROL.queue) CONTROL.queue = [];
+  const existing = ctlFindQueued(item.key);
+  if (existing) {
+    existing.payload = item.payload;
+    existing.act = item.act;
+    existing.error = '';
+    return existing;
+  }
+  item.qid = CONTROL.qid++;
+  item.status = 'queued';
+  item.error = '';
+  CONTROL.queue.push(item);
+  return item;
+}
+function flushDebounced(key){
+  const d = CONTROL.debounce && CONTROL.debounce[key];
+  if (!d) return;
+  clearTimeout(d.timer);
+  delete CONTROL.debounce[key];
+  const truck = CONTROL.st || {};
+  if (key === 'temp') {
+    const t = CONTROL.opt.temp_f;
+    if (t == null) return;
+    if (ctlSetpointF(truck) === t) { delete CONTROL.opt.temp_f; return; }
+    enqueueItem({key: 'temp', act: 'temp-up', payload: {cmd: 'climate-set-temp', temp_f: t}});
+  } else if (key === 'limit') {
+    const n = CONTROL.opt.limit;
+    if (n == null) return;
+    if (Number(truck.charge_limit_pct) === Number(n)) { delete CONTROL.opt.limit; return; }
+    enqueueItem({key: 'limit', act: 'limit-up', payload: {cmd: 'charging-set-limit', percent: n}});
   }
 }
 
+function enqueueSafe(act){
+  if (!ctlReady()) { CONTROL.enablePrompt = true; renderControl(); return; }
+  if (CONTROL.pinGate) return;
+  const key = ctlCoalesceKey(act);
+  const st = ctlView(CONTROL.st || {});
+
+  if (act === 'temp-up' || act === 'temp-down') {
+    const cur = ctlSetpointF(st);
+    if (cur == null) { setCtlResult(false, 'Set temperature is not available yet.'); renderControl(); return; }
+    const nxt = cur + (act === 'temp-up' ? 1 : -1);
+    if (nxt < 59 || nxt > 82) { setCtlResult(false, 'Temperature must stay between 59 and 82°F.'); renderControl(); return; }
+    CONTROL.opt.temp_f = nxt;
+    if (CONTROL.debounce[key] && CONTROL.debounce[key].timer) clearTimeout(CONTROL.debounce[key].timer);
+    CONTROL.debounce[key] = {timer: setTimeout(() => { flushDebounced(key); void drainQueue(); }, CTL_DEBOUNCE_MS)};
+    renderControl();
+    return;
+  }
+  if (act === 'limit-up' || act === 'limit-down') {
+    if (st.charge_limit_pct == null) { setCtlResult(false, 'Charge limit is not available yet.'); renderControl(); return; }
+    const nxt = Number(st.charge_limit_pct) + (act === 'limit-up' ? 1 : -1);
+    if (nxt < 50 || nxt > 100) { setCtlResult(false, 'Charge limit must stay between 50 and 100%.'); renderControl(); return; }
+    CONTROL.opt.limit = nxt;
+    if (CONTROL.debounce[key] && CONTROL.debounce[key].timer) clearTimeout(CONTROL.debounce[key].timer);
+    CONTROL.debounce[key] = {timer: setTimeout(() => { flushDebounced(key); void drainQueue(); }, CTL_DEBOUNCE_MS)};
+    renderControl();
+    return;
+  }
+
+  /* Commit outstanding stepper taps first so they stay ahead of this command. */
+  if (key !== 'temp' && CONTROL.debounce && CONTROL.debounce.temp) flushDebounced('temp');
+  if (key !== 'limit' && CONTROL.debounce && CONTROL.debounce.limit) flushDebounced('limit');
+
+  const payload = buildSafePayload(act);
+  if (payload.error) { setCtlResult(false, payload.error); renderControl(); return; }
+
+  // Optimistic toggles; drop the command if the final state matches the truck.
+  if (act === 'climate') CONTROL.opt.climate_on = !st.climate_on;
+  if (act === 'sentry') CONTROL.opt.sentry = !st.sentry;
+  if (act === 'wheel') CONTROL.opt.steering_heat = !st.steering_heat;
+  if (act === 'seat-l') CONTROL.opt.seat_heater_left = (Number(st.seat_heater_left)||0) >= 3 ? 0 : (Number(st.seat_heater_left)||0) + 1;
+  if (act === 'seat-r') CONTROL.opt.seat_heater_right = (Number(st.seat_heater_right)||0) >= 3 ? 0 : (Number(st.seat_heater_right)||0) + 1;
+  if (act === 'port') CONTROL.opt.charge_port_open = !st.charge_port_open;
+  if (act === 'lock') CONTROL.opt.locked = true;
+  if (act === 'charge-toggle') {
+    const ch = String(st.charging_state || '').toLowerCase();
+    CONTROL.opt.charging_state = ch === 'charging' ? 'Stopped' : 'Charging';
+  }
+
+  const truck = CONTROL.st || {};
+  const sameClimate = act === 'climate' && CONTROL.opt.climate_on === !!truck.climate_on;
+  const sameSentry = act === 'sentry' && CONTROL.opt.sentry === !!truck.sentry;
+  const sameWheel = act === 'wheel' && CONTROL.opt.steering_heat === !!truck.steering_heat;
+  const samePort = act === 'port' && CONTROL.opt.charge_port_open === !!truck.charge_port_open;
+  const sameCharge = act === 'charge-toggle' && String(CONTROL.opt.charging_state||'').toLowerCase() === String(truck.charging_state||'').toLowerCase();
+  if (sameClimate || sameSentry || sameWheel || samePort || sameCharge) {
+    const existing = ctlFindQueued(key);
+    if (existing) CONTROL.queue = CONTROL.queue.filter(q => q !== existing);
+    ctlClearOptForPayload(payload);
+    renderControl();
+    return;
+  }
+
+  enqueueItem({key: key, act: act, payload: payload});
+  renderControl();
+  void drainQueue();
+}
+
+async function doWake(){
+  if (ctlIsOnline(CONTROL.st) && CONTROL.wake.phase !== 'failed') {
+    ctlSetWake('awake');
+    return true;
+  }
+  ctlSetWake('waking');
+  CONTROL.waking = false;
+  clearWake();
+  if (typeof S !== 'undefined' && S.mode === 'control' && CONTROL.view === 'home') renderControl();
+  try {
+    const res = await sendCommand({cmd: 'wake'});
+    if (res && res.ok) {
+      if (res.data && res.data.state) applyCommandState(res.data.state);
+      if (CONTROL.st) CONTROL.st.vehicle_state = 'online';
+      ctlSetWake('awake');
+      renderControl();
+      return true;
+    }
+    const why = (res && res.error) || 'Wake failed';
+    ctlSetWake('failed', why);
+    setCtlResult(false, why);
+    renderControl();
+    return false;
+  } catch (e) {
+    ctlSetWake('failed', 'Could not reach the command service.');
+    setCtlResult(false, 'Could not reach the command service.');
+    renderControl();
+    return false;
+  }
+}
+
+async function drainQueue(){
+  if (CONTROL.drainRunning) return;
+  CONTROL.drainRunning = true;
+  try {
+    while (true) {
+      if (CONTROL.pinGate) break;
+      const next = (CONTROL.queue || []).find(q => q.status === 'queued');
+      if (!next) break;
+      if (!ctlIsOnline(CONTROL.st)) {
+        const ok = await doWake();
+        if (!ok) break;
+      }
+      // If the user kept tapping during wake, flush steppers now so we send the final value.
+      if (CONTROL.debounce && CONTROL.debounce.temp) flushDebounced('temp');
+      if (CONTROL.debounce && CONTROL.debounce.limit) flushDebounced('limit');
+      const job = (CONTROL.queue || []).find(q => q.status === 'queued');
+      if (!job) break;
+      if (CONTROL.pinGate) break;
+      job.status = 'sending';
+      renderControl();
+      try {
+        const res = await sendCommand(job.payload);
+        if (job.payload && job.payload.pin) job.payload.pin = '';
+        if (!res.ok) {
+          job.status = 'failed';
+          job.error = res.error || 'Command failed';
+          setCtlResult(false, job.error);
+        } else if (res.disagree) {
+          job.status = 'failed';
+          job.error = res.disagree;
+          setCtlResult(false, res.disagree);
+        } else {
+          job.status = 'sent';
+          ctlClearOptForPayload(job.payload);
+          ctlSetWake('sent');
+          setCtlResult(true, res.confirmed ? 'Confirmed' : 'Sent, but not yet confirmed.');
+        }
+      } catch (e) {
+        if (job.payload && job.payload.pin) job.payload.pin = '';
+        job.status = 'failed';
+        job.error = 'Could not reach the command service.';
+        setCtlResult(false, job.error);
+      }
+      renderControl();
+    }
+  } finally {
+    CONTROL.drainRunning = false;
+    CONTROL.busy = false;
+    CONTROL.waking = false;
+    clearWake();
+    if (!CONTROL.pinGate && !(CONTROL.wake && CONTROL.wake.phase === 'failed') && (CONTROL.queue || []).some(q => q.status === 'queued')) void drainQueue();
+  }
+}
+
+async function retryWake(){
+  ctlSetWake('waking');
+  renderControl();
+  const ok = await doWake();
+  if (ok) {
+    (CONTROL.queue || []).forEach(q => { if (q.status === 'failed' && !q.risky) q.status = 'queued'; });
+    void drainQueue();
+  }
+}
+async function retryQueued(key){
+  const q = (CONTROL.queue || []).find(x => x.key === key && x.status === 'failed');
+  if (q) q.status = 'queued';
+  renderControl();
+  void drainQueue();
+}
+async function enqueueWakeRefresh(){
+  if (!ctlReady()) { CONTROL.enablePrompt = true; renderControl(); return; }
+  enqueueItem({key: 'wake', act: 'wake', payload: {cmd: 'wake'}});
+  renderControl();
+  void drainQueue();
+}
+
+async function runSafeCommand(act){ return enqueueSafe(act); }
+
 async function submitRiskyCommand(){
   const c = CONTROL.confirm;
-  if (!c || CONTROL.busy) return;
+  if (!c) return;
   const pinEl = document.getElementById('ctlpin');
   const pin = (pinEl && pinEl.value || '');
   if (!/^\d{8}$/.test(pin)) return;
   const payload = {cmd: c.cmd, pin: pin};   // v144: PIN only; the server no longer needs the typed word
   if (pinEl) pinEl.value = '';
-  closeConfirm();
-  CONTROL.busy = true;
-  CONTROL.result = {ok: true, text: 'Sent — confirming…'};
-  showWakeThen('Waking truck…');
+  closeConfirm({keepGate: false});
+  enqueueItem({key: c.id || c.cmd, act: c.id, payload: payload, risky: true});
   renderControl();
-  try {
-    const res = await sendCommand(payload);
-    if (!res.ok) setCtlResult(false, res.error || 'Command failed');
-    else if (res.disagree) setCtlResult(false, res.disagree);
-    else if (res.confirmed) setCtlResult(true, 'Confirmed');
-    else setCtlResult(true, 'Sent, but not yet confirmed.');
-  } catch (e) {
-    setCtlResult(false, 'Could not reach the command service.');
-  } finally {
-    CONTROL.busy = false;
-    CONTROL.waking = false;
-    clearWake();
-    renderControl();
-  }
+  void drainQueue();
 }
 
 function showWakeThen(label){
-  CONTROL.waking = true;
-  CONTROL.wakeLabel = label;
-  paintWake();
+  // v150: no modal. Kept so any leftover caller is a no-op besides the pill.
+  ctlSetWake('waking', label);
 }
 
 function ctlBack(){
@@ -1113,3 +1400,107 @@ function paintCtlMap(d){
   }
   CTLLOC.marker.getElement().classList.toggle('live', ctlLocLive(d));
 }
+
+/* v150 test hook: intercept /control fetch only. Production never enables this. */
+function installCtlMock(opts){
+  const prev = window._ctlFetchReal || window.fetch.bind(window);
+  window._ctlFetchReal = prev;
+  const mock = Object.assign({
+    enabled: true,
+    asleep: true,
+    wakeMs: 400,
+    hangWake: false,
+    failWake: false,
+    failCmd: null,
+    status: {
+      present: true, source: 'cache', vehicle_state: 'asleep',
+      climate_on: true, set_temp_f: 70, cabin_f: 48, locked: true, sentry: true,
+      charge_limit_pct: 83, charging_state: 'Disconnected', plugged_in: false,
+      battery_pct: 61, rated_range_mi: 198, last_seen_ts: Math.floor(Date.now()/1000) - 3600,
+      last_seen_et: '6:31 PM ET'
+    },
+    log: []
+  }, opts || {});
+  if (opts && opts.asleep === false) {
+    mock.asleep = false;
+    mock.status.vehicle_state = 'online';
+  } else if (mock.asleep) {
+    mock.status.vehicle_state = mock.status.vehicle_state || 'asleep';
+  }
+  CONTROL.mock = mock;
+  CONTROL.queue = [];
+  CONTROL.opt = {};
+  CONTROL.debounce = {};
+  CONTROL.pinGate = false;
+  CONTROL.drainRunning = false;
+  CONTROL.busy = false;
+  CONTROL.waking = false;
+  CONTROL.wake = {phase: 'idle', detail: '', startedAt: 0};
+  CONTROL.st = Object.assign({}, mock.status);
+  applyLiveState(mock.status, 'mock');
+  function jsonRes(status, obj, delay){
+    return new Promise((resolve, reject) => {
+      const wait = delay == null ? (mock.cmdMs || 50) : delay;
+      setTimeout(() => {
+        resolve(new Response(JSON.stringify(obj), {status: status, headers: {'Content-Type': 'application/json'}}));
+      }, wait);
+    });
+  }
+  window.fetch = function(url, init){
+    const u = String(url);
+    if (!mock.enabled || u.indexOf('/control') === -1) return prev(url, init);
+    const path = u.split('/control')[1] || '';
+    const method = ((init && init.method) || 'GET').toUpperCase();
+    if (method === 'GET' && path.indexOf('/status') === 0) {
+      return jsonRes(200, Object.assign({}, mock.status), 10);
+    }
+    if (method === 'POST' && path.indexOf('/session') === 0) {
+      return jsonRes(200, {ok: true, token: 'mock-token', expires_in: 3600}, 10);
+    }
+    if (method === 'POST' && path.indexOf('/command') === 0) {
+      let body = {};
+      try { body = JSON.parse((init && init.body) || '{}'); } catch (e) { body = {}; }
+      const rec = {cmd: body.cmd, temp_f: body.temp_f, percent: body.percent, hasPin: !!body.pin};
+      mock.log.push(rec);
+      if (body.cmd === 'wake') {
+        if (mock.hangWake) {
+          return new Promise((resolve, reject) => {
+            const sig = init && init.signal;
+            if (!sig) return; // never resolves, and no abort hook
+            const fail = () => {
+              const err = new Error('timeout');
+              err.name = 'AbortError';
+              reject(err);
+            };
+            if (sig.aborted) { fail(); return; }
+            sig.addEventListener('abort', fail, {once: true});
+          });
+        }
+        if (mock.failWake) return jsonRes(502, {ok: false, cmd: 'wake', error: 'wake timeout'}, mock.wakeMs);
+        mock.asleep = false;
+        mock.status.vehicle_state = 'online';
+        return jsonRes(200, {ok: true, cmd: 'wake', detail: 'woke', confirmed: true, state: Object.assign({}, mock.status, {vehicle_state: 'online'})}, mock.wakeMs);
+      }
+      if (mock.failCmd && (mock.failCmd === body.cmd || mock.failCmd === true)) {
+        return jsonRes(502, {ok: false, cmd: body.cmd, error: 'command failed'}, 40);
+      }
+      mock.asleep = false;
+      mock.status.vehicle_state = 'online';
+      if (body.cmd === 'climate-set-temp' && body.temp_f != null) mock.status.set_temp_f = body.temp_f;
+      if (body.cmd === 'climate-on') mock.status.climate_on = true;
+      if (body.cmd === 'climate-off') mock.status.climate_on = false;
+      if (body.cmd === 'charging-set-limit' && body.percent != null) mock.status.charge_limit_pct = body.percent;
+      if (body.cmd === 'lock') mock.status.locked = true;
+      if (body.cmd === 'unlock' || body.cmd === 'door-unlock') mock.status.locked = false;
+      return jsonRes(200, {ok: true, cmd: body.cmd, detail: 'ok', confirmed: true, state: Object.assign({}, mock.status)}, mock.cmdMs || 40);
+    }
+    return prev(url, init);
+  };
+  return mock;
+}
+function uninstallCtlMock(){
+  if (window._ctlFetchReal) { window.fetch = window._ctlFetchReal; delete window._ctlFetchReal; }
+  if (CONTROL) CONTROL.mock = null;
+}
+window.installCtlMock = installCtlMock;
+window.uninstallCtlMock = uninstallCtlMock;
