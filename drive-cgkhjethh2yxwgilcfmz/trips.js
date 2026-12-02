@@ -257,6 +257,71 @@
   }
   const inTripNow = (d, id) => !!id && matchTrips(d).some(t => tripStopIds(t).has(id));
   function plannedHas(cid) { return inTripNow(T.data, cid); }
+  /* v162: compact savings / trade-off under the Charging tabs.
+     Compares each plan's total charging cost and total trip time (drive + charge) already returned by the server.
+     Dollar savings are green, time savings blue. Cost amounts carry the amber est tag when any involved price is an estimate.
+     Canadian trips use C$; differences that round to $0.00 or 0 min are hidden. Identical plans stay on the existing note. */
+  function planCost(pl) {
+    if (!pl) return { val: null, cur: 'USD', est: true, min: null };
+    const stops = pl.stops || [];
+    const cad = stops.some(s => s.price_cur === 'CAD');
+    let val = null;
+    if (cad) {
+      if (stops.length && stops.every(s => s.cost_local != null || !(s.cost_usd > 0)))
+        val = stops.reduce((a, s) => a + (s.cost_local || 0), 0);
+      else if (pl.cost_usd != null) {
+        const fx = (stops.find(s => s.fx_usd_per_cad) || {}).fx_usd_per_cad;
+        val = fx ? pl.cost_usd / fx : pl.cost_usd;
+      }
+    } else if (pl.cost_usd != null) val = pl.cost_usd;
+    return { val, cur: cad ? 'CAD' : 'USD', est: pl.cost_complete === false || stops.some(s => s.price_real === false), min: pl.total_minutes };
+  }
+  const moneyAmt = (v, cur) => `${cur === 'CAD' ? 'C$' : '$'}${Math.abs(+v).toFixed(2)}`;
+  function saveLine(d) {
+    const plans = d.plan && d.plan.plans, pm = (d.plan && d.plan.plans_meta) || {}, kind = T.plan;
+    if (!plans || !plans.balanced || !plans.cheapest || !plans.fastest) return '';
+    if (![plans.balanced, plans.cheapest, plans.fastest].every(p => p.feasible)) return '';
+    if (pm.same_stops) return '';
+    const B = planCost(plans.balanced), C = planCost(plans.cheapest), F = planCost(plans.fastest);
+    const dCost = (cheap, dear) => (cheap.val != null && dear.val != null) ? Math.round((dear.val - cheap.val) * 100) / 100 : null;
+    const dMin = (fast, slow) => (fast.min != null && slow.min != null) ? Math.round(slow.min - fast.min) : null;
+    const est = (...xs) => xs.some(x => x && x.est) ? '<small class="ftag">est</small>' : '';
+    const $s = (amt, cur, e, labels, verb) => `${verb ? `<span class="d">Saves ${esc(moneyAmt(amt, cur))}</span>` : `<span class="d">${esc(moneyAmt(amt, cur))}</span>`}${e} vs ${esc(labels)}`;
+    const ts = (mins, labels, verb) => `${verb ? `<span class="t">Saves ${esc(fmtMin(mins))}</span>` : `<span class="t">${esc(fmtMin(mins))}</span>`} vs ${esc(labels)}`;
+    const bits = [];
+    if (kind === 'cheapest') {
+      const vsB = dCost(C, B), vsF = dCost(C, F);
+      const showB = vsB != null && vsB >= 0.01, showF = vsF != null && vsF >= 0.01;
+      if (showB && showF && vsB === vsF) bits.push($s(vsB, C.cur, est(C, B, F), 'Balanced and Fastest', true));
+      else {
+        if (showB) bits.push($s(vsB, C.cur, est(C, B), 'Balanced', true));
+        if (showF) bits.push($s(vsF, C.cur, est(C, F), 'Fastest', !bits.length));
+      }
+    } else if (kind === 'fastest') {
+      const vsC = dMin(F, C), vsB = dMin(F, B);
+      const showC = vsC != null && vsC >= 1, showB = vsB != null && vsB >= 1;
+      if (showC && showB && vsC === vsB) bits.push(ts(vsC, 'Cheapest and Balanced', true));
+      else {
+        if (showC) bits.push(ts(vsC, 'Cheapest', true));
+        if (showB) bits.push(ts(vsB, 'Balanced', !bits.length));
+      }
+    } else {
+      /* Balanced: the trade-off. Mentions Fastest/Cheapest only when this plan actually differs from them.
+         Green/blue only for real savings; extra cost or extra time stays muted. */
+      const moreC = dCost(C, B), saveF$ = dCost(B, F), moreF$ = dCost(F, B);
+      const saveCmin = dMin(B, C), moreFmin = dMin(F, B), saveFmin = dMin(B, F);
+      if (moreC != null && moreC >= 0.01) bits.push(`${esc(moneyAmt(moreC, B.cur))} more than Cheapest${est(B, C)}`);
+      else if (dCost(B, C) != null && dCost(B, C) >= 0.01) bits.push($s(dCost(B, C), B.cur, est(B, C), 'Cheapest', true));
+      if (saveF$ != null && saveF$ >= 0.01) bits.push($s(saveF$, B.cur, est(B, F), 'Fastest', !bits.length));
+      else if (moreF$ != null && moreF$ >= 0.01 && (moreC == null || Math.abs(moreF$ - moreC) >= 0.01))
+        bits.push(`${esc(moneyAmt(moreF$, B.cur))} more than Fastest${est(B, F)}`);
+      if (saveCmin != null && saveCmin >= 1) bits.push(ts(saveCmin, 'Cheapest', true));
+      if (saveFmin != null && saveFmin >= 1) bits.push(ts(saveFmin, 'Fastest', true));
+      else if (moreFmin != null && moreFmin >= 1) bits.push(`${esc(fmtMin(moreFmin))} more than Fastest`);
+      else if (moreFmin === 0 && bits.length) bits.push('same time as Fastest');
+    }
+    return bits.length ? `<div class="trp-save">${bits.join(' · ')}</div>` : '';
+  }
   function chargingCard(d) {
     const p = curPlan(d), ch = d.chargers || {};
     const tabs = [['balanced', 'Balanced'], ['cheapest', 'Cheapest'], ['fastest', 'Fastest']].map(([k, l]) => `<button type="button" class="auto-cat${T.plan === k ? ' on' : ''}" data-plan="${k}" aria-pressed="${T.plan === k}">${l}</button>`).join('');
@@ -280,10 +345,12 @@
     const anyNull = Object.values((d.plan && d.plan.plans) || {}).some(pl => (pl.stops || []).some(x => x.usd_per_kwh == null));
     const priceNote = anyEst ? 'Prices marked est are estimates (your billed or posted rate where one exists for that site)' : anyNull ? 'Some prices are unknown' : 'Prices from posted or your billed per-site rates';
     const pm = (d.plan && d.plan.plans_meta) || {};
-    const cmp = [pm.note, T.plan === 'cheapest' ? pm.flat_note : ''].filter(Boolean).join(' ');
+    const save = saveLine(d);
+    const cmp = [pm.note, T.plan === 'cheapest' && !save ? pm.flat_note : ''].filter(Boolean).join(' ');
     return `<div class="trp-sec">Charging on the way</div>
       <div class="auto-cats trp-plans" role="tablist">${tabs}</div>
       ${netf}
+      ${save}
       ${cmp ? `<div class="trp-cmp">${I(P.check, 16)}<span>${esc(cmp)}</span></div>` : ''}
       ${list}${nearHtml}${othHtml}
       <div class="trp-note">${esc(note)} ${esc(priceNote)}; times and battery % are estimates.</div>`;
