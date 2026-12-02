@@ -186,7 +186,9 @@ header{
 .stat.hi-save .v small,.stat.hi-eff .v small{color:rgba(233,237,242,.75)}
 .stat.hi-save{background:var(--saved)}
 .stat.hi-save .k{color:var(--saved-lab)}
-.stat.hi-eff{background:rgba(52,199,89,.14)}   /* v154: was var(--eff) #4b3510 olive; --eff token left for report icons */
+.stat.hi-eff{background:transparent}   /* v155: no comparison */
+.stat.hi-eff.eff-better{background:rgba(52,199,89,.14)}
+.stat.hi-eff.eff-worse{background:var(--eff)}   /* pre-v154 olive #4b3510; --eff token left for report icons */
 .stat.hi-eff .k{color:var(--eff-lab)}
 .stat-foot{display:flex;justify-content:center;align-items:center;min-height:22px;margin-top:6px;flex:none}
 .eff-gap{display:flex;justify-content:center;pointer-events:none}

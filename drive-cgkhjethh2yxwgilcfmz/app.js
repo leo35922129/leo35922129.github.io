@@ -414,6 +414,13 @@ function effChipHtml(rate) {
   if (!rate) return '';
   return `<div class="eff-gap"><span class="eff-chip ${rate.kind}" title="${esc((rate.vs || rate.short) + ' · EPA ' + EPA_WHMI + ' Wh/mi')}">${esc(rate.short)}</span></div>`;
 }
+/* v155: tile tint follows the same rate the chip uses, so they cannot disagree.
+   worse (kind=high, orange ↓) → .eff-worse yellow; better or equal (good/typ) → .eff-better green.
+   No comparison at all (no Wh/mi) → .hi-eff only, same mint as neighboring tiles. */
+function effTileClass(rate) {
+  if (!rate) return 'hi-eff';
+  return 'hi-eff ' + (rate.kind === 'high' ? 'eff-worse' : 'eff-better');
+}
 function effNoteText(whmi, keys, kind) {
   const parts = [];
   const rate = currentEffRate(whmi, keys);
@@ -507,11 +514,12 @@ function renderSummary() {
       { k: `${DBADGE} Saved`, v: val(money(t.save)), cls: 'hi-save' },   // v121: tinted inner tile on the indigo card
     ];
   } else {
+    const effRate = currentEffRate(whmi, keys);
     tiles = [
       { k: `${BOLT_ICO} Energy`, v: kwhVal(en.total), cls: '' },
       { k: `${WHEEL} Driving`, v: kwhVal(en.driving), cls: '' },
       { k: `${PARK_ICO} Parked`, v: en.known ? kwhVal(en.parked) : 'n/a', cls: '' },
-      { k: `${GAUGE_ICO} Efficiency`, v: whmi != null ? val(whmi, 'Wh/mi') : '–', cls: 'hi-eff', mid: energyMode() ? effChipHtml(currentEffRate(whmi, keys)) : '' },
+      { k: `${GAUGE_ICO} Efficiency`, v: whmi != null ? val(whmi, 'Wh/mi') : '–', cls: effTileClass(effRate), mid: effChipHtml(effRate) },
     ];
   }
   $('#summary').innerHTML = tiles.map(x =>

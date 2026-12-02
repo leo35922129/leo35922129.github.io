@@ -486,7 +486,7 @@ div.empty,.rp-empty,.dr-empty,.su-empty{background:var(--card);border-radius:var
    over a dark vertical fade, no outline (only a 3.5% top sheen). Tints are variables:
    .glow-slate  = blue-slate (#2a3d4f -> #0a0f16): Daily briefing + Overview, News players + summary, "Your time with Grok Bot"
    .glow-indigo = indigo/navy (#2c3550 -> #0a0d16): Savings stat tiles; .hi-save = green glow (#1f4a35) on the same navy
-   .glow-teal   = teal-green (#1f4a40 -> #0a1411): Energy stat tiles; .hi-eff = green glass (rgba(52,199,89,.14)) on the same base; v154 */
+   .glow-teal   = teal-green (#1f4a40 -> #0a1411): Energy stat tiles; .hi-eff tint is conditional (v155): .eff-better green, .eff-worse yellow/olive */
 .glow,.glow.dr-card,.glow.rp-player,.glow.rp-lead{
   background:
     radial-gradient(135% 100% at 50% 0%, rgb(var(--g-top) / .95) 0%, rgb(var(--g-top) / .55) 36%, rgb(var(--g-top) / 0) 74%),
@@ -515,7 +515,9 @@ div.empty,.rp-empty,.dr-empty,.su-empty{background:var(--card);border-radius:var
 .statcard .stat{background:rgba(255,255,255,.065);box-shadow:none;border:0;border-radius:var(--r-md)}
 .statcard .stat .k,.statcard .stat .v small{color:var(--g-mut)}
 .statcard .stat.hi-save{background:rgba(107,220,106,.10)}
-.statcard .stat.hi-eff{background:rgba(52,199,89,.14)}   /* v154: green glass, was amber rgba(232,168,48,.10) */
+.statcard .stat.hi-eff{background:rgb(var(--gx-tile) / .05)}   /* v155: no comparison — same mint as neighbors */
+.statcard .stat.hi-eff.eff-better{background:rgba(52,199,89,.14)}
+.statcard .stat.hi-eff.eff-worse{background:rgba(232,168,48,.10)}
 .statcard .stat.hi-save .k{color:var(--saved-lab)}
 .statcard .stat.hi-eff .k{color:var(--eff-lab)}
 .statcard .stat.hi-save .v small,.statcard .stat.hi-eff .v small{color:rgba(233,237,242,.75)}
