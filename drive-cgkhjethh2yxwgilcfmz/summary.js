@@ -216,7 +216,7 @@
   window.handleSummaryClick = function (ev) {
     const b = ev.target.closest('[data-su]');
     if (!b) return;
-    if (b.dataset.su === 'daily') { SUM.daily = true; renderDaily(); window.scrollTo(0, 0); }
+    if (b.dataset.su === 'daily') { SUM.daily = true; renderDaily(); htScrollTo(0, 0); }
     else if (b.dataset.su === 'days') { SUM.showDays = !SUM.showDays; renderDaily(); }
   };
 })();

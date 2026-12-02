@@ -439,7 +439,7 @@
     if (DAILY.archive || isSum()) return;
     const reps = reports(), n = cur(reps) - dir;
     if (n < 0 || n >= reps.length) return;
-    stopDailyAudio(); DAILY.date = reps[n].date; renderDaily(); window.scrollTo(0, 0);
+    stopDailyAudio(); DAILY.date = reps[n].date; renderDaily(); htScrollTo(0, 0);
   };
   window.handleDailyClick = function (ev) {
     if (isSum()) { if (window.handleSummaryClick) handleSummaryClick(ev); return; }
@@ -458,7 +458,7 @@
       return;
     }
     const row = ev.target.closest('.dr-arow');
-    if (row) { stopDailyAudio(); DAILY.date = row.dataset.date; DAILY.archive = false; renderDaily(); window.scrollTo(0, 0); }
+    if (row) { stopDailyAudio(); DAILY.date = row.dataset.date; DAILY.archive = false; renderDaily(); htScrollTo(0, 0); }
   };
   window.setDailyChrome = function () {
     const app = document.getElementById('app'), on = (typeof S !== 'undefined' && S.mode === 'daily');
@@ -471,7 +471,7 @@
     const bk = document.getElementById('dailyback');
     if (bk) {
       bk.classList.toggle('hidden', !sd);
-      if (!bk.dataset.bound) { bk.dataset.bound = '1'; bk.addEventListener('click', () => { if (window.SUMMARY) SUMMARY.daily = false; renderDaily(); window.scrollTo(0, 0); }); }
+      if (!bk.dataset.bound) { bk.dataset.bound = '1'; bk.addEventListener('click', () => { if (window.SUMMARY) SUMMARY.daily = false; renderDaily(); htScrollTo(0, 0); }); }
     }
     const vs = document.getElementById('rviewseg');
     if (vs) {
@@ -481,7 +481,7 @@
         vs.addEventListener('click', ev => {
           const b = ev.target.closest('button[data-rview]'); if (!b || S.mode !== 'daily' || b.dataset.rview === DAILY.view) return;
           stopDailyAudio(); DAILY.view = b.dataset.rview; localStorage.setItem('ht_rview', DAILY.view);
-          if (window.SUMMARY) SUMMARY.daily = false; DAILY.archive = false; renderDaily(); window.scrollTo(0, 0);
+          if (window.SUMMARY) SUMMARY.daily = false; DAILY.archive = false; renderDaily(); htScrollTo(0, 0);
         });
       }
     }
@@ -490,7 +490,7 @@
       a.classList.toggle('on', DAILY.archive);
       if (!a.dataset.bound) {
         a.dataset.bound = '1';
-        a.addEventListener('click', () => { if (S.mode !== 'daily') return; DAILY.archive = !DAILY.archive; renderDaily(); window.scrollTo(0, 0); });
+        a.addEventListener('click', () => { if (S.mode !== 'daily') return; DAILY.archive = !DAILY.archive; renderDaily(); htScrollTo(0, 0); });
       }
     }
     if (typeof placeArchive === 'function') placeArchive();   // v143: the Archive pill moves onto the date row when you switch Summary -> Team Daily Reports (it only moved on a tab change before)

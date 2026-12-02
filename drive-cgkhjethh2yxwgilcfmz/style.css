@@ -1042,29 +1042,53 @@ a.rp-src{
     background-image: radial-gradient(ellipse 80% 55% at 50% 18%, #14181f 0%, #050608 72%);
     background-attachment: fixed;
   }
+  /* v165: the window never scrolls. The card is a fixed-height flex column that scrolls inside itself (#app is the scroller, as
+     before), the header (top tabs) is sticky at the top and the tab bar is sticky at the bottom of the same scroller, so both are
+     pinned at any scroll position and the bar sits in flow after the content (nothing hides behind it). No transform on #app. */
+  html.ht-desktop, html.ht-desktop body { height: 100dvh; min-height: 0; overflow: hidden; }
+  html.ht-desktop body { margin: 0; padding: var(--app-frame-pad) 0; box-sizing: border-box; }
   html.ht-desktop #app {
     width: var(--app-col);
     max-width: calc(100vw - 48px);
     height: calc(100dvh - (var(--app-frame-pad) * 2));
     min-height: 0;
-    margin: var(--app-frame-pad) auto;
+    margin: 0 auto;
     background: #12151a;
     border-radius: var(--app-frame-r);
     border: 1px solid rgba(255,255,255,.08);
     box-shadow: 0 16px 48px rgba(0,0,0,.55), 0 0 0 1px rgba(0,0,0,.45);
-    overflow: auto;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
     overflow-x: hidden;
-    transform: translateZ(0);
+    overscroll-behavior: contain;
     isolation: isolate;
-    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
   }
-  /* Tab bar: same width as the column, centered, normal item spacing. Safe-area padding kept. */
+  html.ht-desktop #app::-webkit-scrollbar { display: none; width: 0; height: 0; }
+  html.ht-desktop #app > * { flex: none; }
+  html.ht-desktop #app > main { flex: 1 0 auto; }
+  /* the >=700px max-width/auto-margin rule would shrink these flex items; the column is already phone-width */
+  html.ht-desktop #app > header, html.ht-desktop #app > main, html.ht-desktop #app > footer { max-width: none; margin-left: 0; margin-right: 0; }
+  /* Tab bar: pinned to the bottom edge of the card, same width, in flow so the content always clears it. */
   html.ht-desktop .tabbar {
-    left: 0;
-    right: 0;
-    width: auto;
+    position: sticky;
+    left: auto;
+    right: auto;
     bottom: 0;
+    width: auto;
+    margin-top: auto;
     border-radius: 0 0 var(--app-frame-r) var(--app-frame-r);
+  }
+  /* The bar takes its own space, so drop the "tab bar clearance" padding that phones need under fixed bars. */
+  html.ht-desktop footer { padding-bottom: 16px; }
+  html.ht-desktop #app main { padding-bottom: 24px; }
+  /* Toast no longer sits inside a transformed card: place it over the card, above the bar. */
+  html.ht-desktop .trp-toast {
+    left: 50%; right: auto; transform: translateX(-50%);
+    width: min(calc(var(--app-col) - 24px), calc(100vw - 72px));
+    bottom: calc(var(--tabbar-h) + var(--app-frame-pad) + 12px);
   }
   html.ht-desktop header {
     border-radius: var(--app-frame-r) var(--app-frame-r) 0 0;
@@ -1092,3 +1116,8 @@ a.rp-src{
   html.ht-desktop .stn-meta{font-size:var(--fs-xs)}
   html.ht-desktop .cost .row{font-size:var(--fs-sub)}
 }
+
+/* v165: no visible scrollbars anywhere (window, framed desktop card, inner scrollers such as chip rows / sheets).
+   Scrolling itself (wheel, trackpad, touch, keyboard) is unchanged. */
+html, body, * { scrollbar-width: none; -ms-overflow-style: none; }
+html::-webkit-scrollbar, body::-webkit-scrollbar, *::-webkit-scrollbar { display: none; width: 0; height: 0; background: transparent; }

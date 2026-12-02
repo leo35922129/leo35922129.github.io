@@ -15,17 +15,22 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="icon-192.png">
 <script>
-/* v161: opt in to the framed desktop shell only on real desktop pointers.
-   Runs before CSS so the first paint is already correct. Touch devices,
-   standalone/fullscreen PWAs, and narrow windows stay full-bleed. */
+/* v165: single source of truth for the framed desktop shell: html.ht-desktop.
+   ON  = viewport >= 600px AND hover+fine pointer AND no touch AND not an iOS Home Screen app (navigator.standalone).
+   This includes full-screen desktop browsers (display-mode: fullscreen, macOS full screen) and desktop-installed PWAs,
+   which are fine-pointer / no-touch. OFF = phones, iPad, iPhone Duo (touch), Home Screen apps, narrow windows.
+   Runs before CSS (first paint is right) and is recomputed on resize, fullscreenchange, orientation and matchMedia changes.
+   ht-standalone / ht-touch are informational only (no CSS keys off them). */
 (function(){
-  function standalone(){
+  var de=document.documentElement;
+  function iosStandalone(){ try{ return window.navigator.standalone===true; }catch(e){ return false; } }
+  function displayStandalone(){
     try{
-      if(window.navigator.standalone===true) return true;
       if(!window.matchMedia) return false;
       return matchMedia('(display-mode: standalone)').matches
           || matchMedia('(display-mode: fullscreen)').matches
-          || matchMedia('(display-mode: minimal-ui)').matches;
+          || matchMedia('(display-mode: minimal-ui)').matches
+          || !!document.fullscreenElement || !!document.webkitFullscreenElement;
     }catch(e){ return false; }
   }
   function finePointer(){
@@ -37,18 +42,21 @@
     catch(e){ return false; }
   }
   function sync(){
-    var de=document.documentElement;
-    var s=standalone(), t=touch(), f=finePointer();
-    var wide=(window.innerWidth||de.clientWidth||0)>=600;
-    de.classList.toggle('ht-standalone', s);
+    var t=touch(), f=finePointer(), ios=iosStandalone();
+    var w=Math.max(window.innerWidth||0, de.clientWidth||0);
+    de.classList.toggle('ht-standalone', ios || (displayStandalone() && t));
     de.classList.toggle('ht-touch', t);
-    de.classList.toggle('ht-desktop', !!(wide && f && !s && !t));
+    de.classList.toggle('ht-desktop', !!(w>=600 && f && !t && !ios));
   }
   sync();
   window.addEventListener('resize', sync, {passive:true});
+  window.addEventListener('orientationchange', sync, {passive:true});
+  window.addEventListener('pageshow', sync, {passive:true});
+  document.addEventListener('fullscreenchange', sync);
+  document.addEventListener('webkitfullscreenchange', sync);
   if(window.matchMedia){
     try{
-      ['(hover: hover) and (pointer: fine)','(display-mode: standalone)','(display-mode: fullscreen)','(display-mode: minimal-ui)'].forEach(function(q){
+      ['(hover: hover) and (pointer: fine)','(display-mode: standalone)','(display-mode: fullscreen)','(display-mode: minimal-ui)','(min-width: 600px)'].forEach(function(q){
         var mq=matchMedia(q);
         if(mq.addEventListener) mq.addEventListener('change', sync);
         else if(mq.addListener) mq.addListener(sync);
@@ -58,11 +66,11 @@
 })();
 </script>
 <link rel="stylesheet" href="maplibre-gl.css">
-<link rel="stylesheet" href="style.css?v=164">
-<link rel="stylesheet" href="control.css?v=164">
-<link rel="stylesheet" href="daily.css?v=164">
-<link rel="stylesheet" href="trips.css?v=164">
-<link rel="stylesheet" href="lightshow.css?v=164">
+<link rel="stylesheet" href="style.css?v=165">
+<link rel="stylesheet" href="control.css?v=165">
+<link rel="stylesheet" href="daily.css?v=165">
+<link rel="stylesheet" href="trips.css?v=165">
+<link rel="stylesheet" href="lightshow.css?v=165">
 <title>Happy Truck · Drives</title>
 </head>
 <body>
@@ -171,12 +179,12 @@
 </div>
 <div id="sheet" class="sheet hidden"><div class="sheetbody" id="sheetbody"></div></div>
 <script src="maplibre-gl.js"></script>
-<script src="app.js?v=164"></script>
-<script src="report.js?v=164"></script>
-<script src="control.js?v=164"></script>
-<script src="daily.js?v=164"></script>
-<script src="summary.js?v=164"></script>
-<script src="trips.js?v=164"></script>
-<script src="lightshow.js?v=164"></script>
+<script src="app.js?v=165"></script>
+<script src="report.js?v=165"></script>
+<script src="control.js?v=165"></script>
+<script src="daily.js?v=165"></script>
+<script src="summary.js?v=165"></script>
+<script src="trips.js?v=165"></script>
+<script src="lightshow.js?v=165"></script>
 </body>
 </html>

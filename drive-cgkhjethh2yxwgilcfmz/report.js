@@ -336,7 +336,7 @@ function setNewsSide(side) {
   REPORT.open = { summary: false, deep: false };
   buildSideGroups();
   renderReport();
-  window.scrollTo(0, 0);
+  htScrollTo(0, 0);
 }
 window.setNewsSide = setNewsSide;
 

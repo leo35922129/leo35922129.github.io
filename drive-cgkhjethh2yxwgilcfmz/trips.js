@@ -581,8 +581,9 @@
      color there". The opened trip expands in place inside its own card (same gradient + v134 edge); the header collapses it. */
   function scrollToTrip(id) {   // v136: keep the Explore/Trip switch and Upcoming/Past tabs on screen when the card is near the top
     const c = id && document.querySelector(`.trp-open[data-open="${CSS.escape(id)}"], .trp-up[data-trip="${CSS.escape(id)}"]`);
-    const y = c ? c.getBoundingClientRect().top + window.scrollY : 0;
-    window.scrollTo(0, y < innerHeight * 0.45 ? 0 : y - 70);
+    const sc = window.htScroller && htScroller();   // v165: framed desktop card scrolls #app, not the window
+    const y = c ? c.getBoundingClientRect().top - (sc ? sc.getBoundingClientRect().top : 0) + htScrollY() : 0;
+    htScrollTo(0, y < (sc ? sc.clientHeight : innerHeight) * 0.45 ? 0 : y - 70);
   }
   function upOpenHTML(t) {
     const editing = T.edit && T.edit.id === t.id;

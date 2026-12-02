@@ -26,6 +26,11 @@ const socI = v => v == null || v === '' || isNaN(+v) ? '–' : Math.round(+v);
 const TRIPS = {};
 const OPEN = new Set();
 const energyMode = () => S.mode === 'energy';
+/* v165: which element scrolls the page. Framed desktop card (html.ht-desktop): #app. Everywhere else (phones, Duo, Home Screen app): the window,
+   exactly as before. Use these instead of window.scrollY / window.scrollTo so the same code works in both shells. */
+window.htScroller = () => (document.documentElement.classList.contains('ht-desktop') ? document.getElementById('app') : null);
+window.htScrollY = () => { const s = window.htScroller(); return s ? s.scrollTop : window.scrollY; };
+window.htScrollTo = (x, y) => { const s = window.htScroller(); if (s) s.scrollTo(x, y); else window.scrollTo(x, y); };
 
 function fmtSpan(s, e) {
   const m = Math.max(0, Math.round((e - s) / 60));
@@ -209,7 +214,7 @@ function goMode(mode) {
   if (mode !== 'customization' && window.LS && typeof window.LS.stopPlay === 'function') window.LS.stopPlay();
   OPEN.clear();
   render();
-  window.scrollTo(0, 0);
+  htScrollTo(0, 0);
 }
 function syncTopSeg() {
   const el = $('#topseg');
@@ -573,10 +578,11 @@ function syncPCard() {
   } }
   const h = pc.getBoundingClientRect().height;
   if (h) app.style.setProperty('--hh', Math.round(h) + 'px');
-  pc.classList.toggle('stuck', window.scrollY > 4);
+  pc.classList.toggle('stuck', htScrollY() > 4);
 }
 window.syncPCard = syncPCard;
-window.addEventListener('scroll', () => { const pc = document.getElementById('pcard'); if (pc) pc.classList.toggle('stuck', window.scrollY > 4); }, { passive: true });
+/* v165: capture phase so it also sees the framed desktop card (#app) scrolling, not just the window */
+document.addEventListener('scroll', () => { const pc = document.getElementById('pcard'); if (pc) pc.classList.toggle('stuck', htScrollY() > 4); }, { passive: true, capture: true });
 window.addEventListener('resize', () => syncPCard());
 
 function fitStats() {
