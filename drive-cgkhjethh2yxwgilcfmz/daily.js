@@ -23,7 +23,10 @@
     flag: '<path d="M5 20.5V4h10.5l-1.35 4.2L16.5 12.5H5"/>',
     flagOn: '<path d="M5 20.5V4h10.5l-1.35 4.2L16.5 12.5H5" fill="currentColor"/>',
     checkOff: '<circle cx="12" cy="12" r="7.25"/>',
-    checkOn: '<circle cx="12" cy="12" r="7.25"/><path d="m8.2 12.2 2.5 2.5 5.1-5.2"/>'
+    checkOn: '<circle cx="12" cy="12" r="7.25"/><path d="m8.2 12.2 2.5 2.5 5.1-5.2"/>',
+    /* v163: icon-only item actions: approve (check), ignore (X), flag */
+    approve: '<path d="m5.5 12.5 4.4 4.4L18.8 7.6"/>',
+    ignore: '<path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/>'
   };
   // Per-bot glyph + color (original palette families; never teal). Matched by name; unknown bots get the generic robot.
   const BOTS = [
@@ -92,7 +95,7 @@
   function itemId(date, section, text) {
     return htSha256hex(`${date}|${section}|${normText(text)}`).slice(0, 16);
   }
-  const markOf = id => DAILY.marks[id] || { done: false, flagged: false, updated: 0 };
+  const markOf = id => DAILY.marks[id] || { done: false, ignored: false, flagged: false, updated: 0 };
   const saveMarks = () => { try { localStorage.setItem(MARKS_LS, JSON.stringify(DAILY.marks)); } catch (x) {} };
   const ctlTok = () => { try { return localStorage.getItem('ht_control_token') || ''; } catch (x) { return ''; } };
   let _syncTimer = 0, _syncing = false, _syncAgain = false;
@@ -100,6 +103,7 @@
     const cur = markOf(id);
     DAILY.marks[id] = {
       done: 'done' in patch ? !!patch.done : !!cur.done,
+      ignored: 'ignored' in patch ? !!patch.ignored : !!cur.ignored,
       flagged: 'flagged' in patch ? !!patch.flagged : !!cur.flagged,
       updated: Date.now()
     };
@@ -110,9 +114,11 @@
     const st = markOf(id);
     document.querySelectorAll(`.dr-irow[data-id="${id}"]`).forEach(row => {
       row.classList.toggle('done', !!st.done);
+      row.classList.toggle('ignored', !!st.ignored && !st.done);
       row.classList.toggle('flagged', !!st.flagged);
-      const d = row.querySelector('.dr-donebtn'), f = row.querySelector('.dr-flagbtn');
+      const d = row.querySelector('.dr-donebtn'), g = row.querySelector('.dr-ignbtn'), f = row.querySelector('.dr-flagbtn');
       if (d) d.setAttribute('aria-pressed', st.done ? 'true' : 'false');
+      if (g) g.setAttribute('aria-pressed', st.ignored && !st.done ? 'true' : 'false');
       if (f) f.setAttribute('aria-pressed', st.flagged ? 'true' : 'false');
     });
   }
@@ -222,7 +228,12 @@
   function toggleMark(id, field) {
     if (!id) return;
     const cur = markOf(id);
-    stashMark(id, { [field]: !cur[field] });
+    /* v163: approve (done) and ignore are mutually exclusive; tapping the active one again undoes it. */
+    const on = !cur[field];
+    const patch = { [field]: on };
+    if (on && field === 'done') patch.ignored = false;
+    if (on && field === 'ignored') patch.done = false;
+    stashMark(id, patch);
     applyRow(id);
     applyFilterDom();
     scheduleSync();
@@ -239,13 +250,15 @@
   function itemRow(date, section, text, ico, color) {
     const id = itemId(date, section, text);
     const st = markOf(id);
-    const cls = `dr-irow${st.done ? ' done' : ''}${st.flagged ? ' flagged' : ''}`;
+    const ign = !!st.ignored && !st.done;
+    const cls = `dr-irow${st.done ? ' done' : ''}${ign ? ' ignored' : ''}${st.flagged ? ' flagged' : ''}`;
     const left = ico ? badge(ico, color, 'sm') : '';
     return `<div class="${cls}" data-id="${e(id)}" data-sec="${e(section)}">
       ${left}<span class="dr-itxt">${e(text)}</span>
       <div class="dr-iact">
-        <button type="button" class="dr-donebtn" data-id="${e(id)}" data-field="done" aria-pressed="${st.done ? 'true' : 'false'}" aria-label="Mark as done">${svg(ICO.checkOff)}<span class="on">${svg(ICO.checkOn)}</span></button>
-        <button type="button" class="dr-flagbtn" data-id="${e(id)}" data-field="flagged" aria-pressed="${st.flagged ? 'true' : 'false'}" aria-label="Flag">${svg(ICO.flag)}<span class="on">${svg(ICO.flagOn)}</span></button>
+        <button type="button" class="dr-donebtn" data-id="${e(id)}" data-field="done" aria-pressed="${st.done ? 'true' : 'false'}" aria-label="Approve" title="Approve">${svg(ICO.approve)}</button>
+        <button type="button" class="dr-ignbtn" data-id="${e(id)}" data-field="ignored" aria-pressed="${ign ? 'true' : 'false'}" aria-label="Ignore" title="Ignore">${svg(ICO.ignore)}</button>
+        <button type="button" class="dr-flagbtn" data-id="${e(id)}" data-field="flagged" aria-pressed="${st.flagged ? 'true' : 'false'}" aria-label="Flag" title="Flag">${svg(ICO.flag)}<span class="on">${svg(ICO.flagOn)}</span></button>
       </div>
     </div>`;
   }
@@ -430,7 +443,7 @@
   };
   window.handleDailyClick = function (ev) {
     if (isSum()) { if (window.handleSummaryClick) handleSummaryClick(ev); return; }
-    const btn = ev.target.closest('.dr-donebtn, .dr-flagbtn');
+    const btn = ev.target.closest('.dr-donebtn, .dr-ignbtn, .dr-flagbtn');
     if (btn) {
       ev.preventDefault(); ev.stopPropagation();
       toggleMark(btn.dataset.id, btn.dataset.field);

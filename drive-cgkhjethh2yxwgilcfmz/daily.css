@@ -166,9 +166,15 @@
 .auto-cats{display:flex;gap:0;overflow-x:auto;padding:0;margin:4px 0 12px;border-bottom:1px solid var(--line);
   -webkit-overflow-scrolling:touch;scrollbar-width:none}
 /* Archive pill shares the date row (News and Team Daily Reports) */
-.toprow.has-arch{grid-template-columns:minmax(0,1fr) auto;column-gap:10px}
-.toprow.has-arch .daterow{grid-column:1;justify-content:flex-start;gap:10px}
-.toprow.has-arch .rpt-archive{grid-column:2;justify-self:end;align-self:center;margin:0}
+/* v163: the date is centered in the row exactly like Savings/Energy (same 1fr auto 1fr grid, same .daterow); the Archive pill sits in the
+   right-hand column. Below ~470px of row width the pill becomes an icon-only 44px button so it never pushes the date off-center. */
+.toprow.has-arch{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);column-gap:0;container-type:inline-size}
+.toprow.has-arch .daterow{grid-column:2;justify-content:center;gap:var(--sp-2)}
+.toprow.has-arch .rpt-archive{grid-column:3;justify-self:end;align-self:center;margin:0}
+@container (max-width:469px){
+  .toprow.has-arch .rpt-archive{width:var(--tap);min-width:var(--tap);padding:0;justify-content:center}
+  .toprow.has-arch .rpt-archive .lab{display:none}
+}
 #app.mode-daily.dr-arch .toprow.has-arch,#app.mode-report.rpt-arch .toprow.has-arch{display:grid}
 #app.mode-daily.dr-arch .toprow.has-arch .daterow,#app.mode-report.rpt-arch .toprow.has-arch .daterow{visibility:hidden}
 #app.mode-daily .toprow.has-arch .title{font-size:var(--fs-page)}
@@ -176,7 +182,6 @@
 .reporthead{min-height:0;padding-bottom:4px}
 @media (max-width:374px){
   #app.mode-daily .toprow.has-arch .title,#app.mode-report .toprow.has-arch .title{font-size:19px}
-  .toprow.has-arch .daterow{gap:6px}
   .toprow.has-arch .rpt-archive{padding:8px 12px;font-size:14px}
   #seg.seg button,.auto-cat{padding:0 10px}
   .stat .v{font-size:var(--fs-page)}.stat .v small{font-size:var(--fs-xs)}
@@ -215,7 +220,6 @@
 .daterow .nav svg{width:26px;height:26px;display:block}
 .daterow .nav:disabled{opacity:var(--op-disabled)}
 .daterow{gap:var(--sp-2)}
-.toprow.has-arch .daterow{gap:var(--sp-1)}
 @media (max-width:374px){#app .title,#app.mode-daily .toprow.has-arch .title,#app.mode-report .toprow.has-arch .title{font-size:var(--fs-head)}}
 
 /* ---- pills (Today, Archive) ---- */
@@ -670,21 +674,25 @@ div.empty,.rp-empty,.dr-empty,.su-empty{background:var(--card);border-radius:var
 .dr-card .dr-irow + .dr-irow{border-top:1px solid var(--line)}
 .dr-irow .dr-badge.sm{margin-top:10px;flex:none}
 .dr-itxt{flex:1;min-width:0;padding:12px 0;font-size:var(--fs-body);font-weight:400;line-height:1.45;color:var(--tx)}
-.dr-irow.done .dr-itxt{text-decoration:line-through;opacity:.55;color:var(--t-lab-c,#9aa1ab)}
+.dr-irow.done .dr-itxt{text-decoration:line-through;text-decoration-thickness:1.5px;text-decoration-color:currentColor;color:var(--tx2)}
+.dr-irow.ignored .dr-itxt{text-decoration:line-through;text-decoration-thickness:1.5px;text-decoration-color:currentColor;color:var(--dim)}
 .dr-irow.flagged{box-shadow:inset 3px 0 0 var(--amb);padding-left:8px;margin-left:-8px}
 .dr-irow.flagged .dr-itxt{color:var(--tx)}
-.dr-irow.flagged.done .dr-itxt{color:var(--t-lab-c,#9aa1ab)}
-.dr-iact{display:flex;flex:none;align-items:flex-start;margin:0 -4px 0 0}
+.dr-irow.flagged.done .dr-itxt{color:var(--tx2)}
+.dr-irow.flagged.ignored .dr-itxt{color:var(--dim)}
+.dr-iact{display:flex;flex:none;align-items:flex-start;gap:0;margin:2px -4px 0 0}
 .dr-iact button{
-  width:var(--tap,44px);height:var(--tap,44px);padding:0;border:0;border-radius:50%;
+  width:40px;height:40px;padding:0;border:0;border-radius:50%;
   background:transparent;color:var(--t-lab-c,#9aa1ab);
   display:inline-flex;align-items:center;justify-content:center;position:relative;
   -webkit-tap-highlight-color:transparent;touch-action:manipulation}
 .dr-iact button svg{width:20px;height:20px;display:block;pointer-events:none}
 .dr-iact button .on{display:none;pointer-events:none}
-.dr-iact button[aria-pressed="true"] > svg:first-child{display:none}
-.dr-iact button[aria-pressed="true"] .on{display:block}
-.dr-donebtn[aria-pressed="true"]{color:var(--grn)}
+.dr-flagbtn[aria-pressed="true"] > svg:first-child{display:none}
+.dr-flagbtn[aria-pressed="true"] .on{display:block}
+.dr-donebtn[aria-pressed="true"]{color:var(--grn);background:var(--grn-soft)}
+.dr-ignbtn[aria-pressed="true"]{color:var(--tx);background:rgba(139,148,161,.28)}
+.dr-flagbtn[aria-pressed="true"]{background:var(--amb-soft)}
 .dr-flagbtn[aria-pressed="true"]{color:var(--amb)}
 .dr-iact button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 .dr-fchip:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
