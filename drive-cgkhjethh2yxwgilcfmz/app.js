@@ -1706,7 +1706,9 @@ const AUTO_ICO = {
   plus:'<path d="M12 6v12M6 12h12"/>',
   pencil:'<path d="M13.5 5.5 18.5 10.5"/><path d="M4 20l1.2-6.2L14.8 4.2a1.8 1.8 0 0 1 2.5 0l2.5 2.5a1.8 1.8 0 0 1 0 2.5L10.2 18.8 4 20Z"/>',
   chevron:'<path d="m6 9 6 6 6-6"/>',
-  minus:'<path d="M6 12h12"/>'
+  minus:'<path d="M6 12h12"/>',
+  bell:'<path d="M6.2 9.2a5.8 5.8 0 0 1 11.6 0c0 6.3 2.2 7.6 2.2 7.6H4s2.2-1.3 2.2-7.6Z"/><path d="M10 19.2a2 2 0 0 0 4 0"/>',
+  log:'<rect x="5" y="4" width="14" height="16" rx="2"/><path d="M8 9h8M8 12h8M8 15h5"/>'
 };
 function autoSvg(name, color, size=22){
   if (name === 'bolt') return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" aria-hidden="true"><path fill="${color||'#fff'}" d="M13.2 2.5 5.8 13.2h5.3l-.8 8.3 8.2-12.2h-5.4z"/></svg>`;
@@ -1881,30 +1883,22 @@ function autoPushPrompt() {
   return `<div class="auto-push"><div class="auto-push-h">${autoSvg('brief', '#3e8bff', 20)}<b>Alerts on this phone</b></div>${body}${AUTO.pushMsg ? `<p class="auto-small">${esc(AUTO.pushMsg)}</p>` : ''}</div>`;
 }
 function autoMaster() {
-  const st = AUTO.srv || {};
+  /* v156: the All automations header card (status, master toggle, wake/cmd counts) is removed.
+     The server paused flag is unchanged and is not read from the DOM. Enable-on-this-device stays. */
   if (!autoToken()) {
     return `<div class="auto-master"><p class="auto-note" style="margin:0 0 10px">Automations run on the droplet. Enable remote controls on this device to see their runs and change them.</p>
       <button type="button" class="auto-pushbtn" data-auto="enable">Enable on this device</button></div>`;
   }
-  const paused = !!st.paused;
-  const sub = st.kill_switch ? 'Kill switch is on. Nothing runs.' : st.auth_stopped ? 'Stopped: Tesla login expired.' : paused ? 'Paused. Nothing runs until you turn this back on.'
-    : (() => {
-      const cs = st.cards || [];
-      const live = cs.filter(c => c.mode === 'live').length, dry = cs.filter(c => c.on && c.mode === 'dry-run').length;
-      return `Running. ${live} live` + (dry ? `, ${dry} in dry run.` : '.') + ' Ask-first cards still wait for your Approve.';
-    })();
-  const b = st.budgets || {};
-  return `<div class="auto-master${paused || st.kill_switch ? ' paused' : ''}">
-    <div class="auto-row">
-      <div class="auto-badge" style="background:${paused || st.kill_switch ? 'var(--dim)' : 'var(--acc)'}">${autoSvg('refresh', '#fff', 20)}</div>
-      <div style="flex:1;min-width:0"><div class="auto-name">All automations</div><div class="auto-meta" style="margin:2px 0 0">${esc(sub)}</div></div>
-      <button type="button" class="auto-sw${paused ? '' : ' on'}" data-auto="pause" style="--swc:var(--acc)" aria-label="${paused ? 'Resume' : 'Pause'} all automations"${st.kill_switch ? ' disabled' : ''}><span class="track" aria-hidden="true"><span class="blk"></span></span></button>
-    </div>
-    <div class="auto-tools">
-      <button type="button" class="auto-tool" data-auto="alerts">Alerts${st.unread ? ` <span class="auto-count">${st.unread}</span>` : ''}</button>
-      <button type="button" class="auto-tool" data-auto="log">Run log</button>
-      <span class="auto-small" style="margin-left:auto">Wakes ${b.wakes_today ?? 0}/${b.wakes_cap ?? 6} · cmds ${b.cmds_today ?? 0}/${b.cmds_cap ?? 20} today</span>
-    </div>
+  return '';
+}
+function autoToolbar() {
+  if (!autoToken()) return '';
+  const st = AUTO.srv || {};
+  const unread = st.unread ? `<span class="auto-count">${st.unread}</span>` : '';
+  return `<div class="auto-toolbar">
+    <button type="button" class="auto-add"><span class="plus">${autoSvg('plus', '#fff', 16)}</span>Add New Automation</button>
+    <button type="button" class="auto-ico" data-auto="alerts" aria-label="Alerts" title="Alerts">${autoSvg('bell', 'currentColor', 22)}${unread}</button>
+    <button type="button" class="auto-ico" data-auto="log" aria-label="Run log" title="Run log">${autoSvg('log', 'currentColor', 22)}</button>
   </div>`;
 }
 function autoListHTML() {
@@ -1928,7 +1922,7 @@ function autoListHTML() {
     ${autoPushPrompt()}
     ${AUTO.err ? `<p class="auto-err">${esc(AUTO.err)}</p>` : ''}
     <div class="auto-cats">${tabs}</div>
-    ${autoToken() ? `<button type="button" class="auto-add"><span class="plus">${autoSvg('plus', '#fff', 16)}</span>Add New Automation</button>` : ''}
+    ${autoToolbar()}
     ${body}
   </div>`;
 }
