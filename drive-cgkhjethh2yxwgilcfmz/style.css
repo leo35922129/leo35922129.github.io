@@ -965,3 +965,37 @@ a.rp-src{
 /* v72: one shared page-title style for every tab (Saving, Energy, Vehicle Control,
    Software, Automations, News). Change the size here only. */
 #app .title,#app .auto-htitle,#app .rpt-htitle{font-size:var(--fs-page);font-weight:600;letter-spacing:-.02em}
+
+/* v152: Energy > Day "Below your normal" row (low days only): reasons + tips. v147 type: 400 body, 500 titles, #9aa1ab secondary.
+   Own card (var(--card)); v134 .card-edge, --switch-gap, the tab bar and v142 titles are not touched. */
+.efflow{margin:4px 12px 0;background:var(--card);border-radius:var(--r-lg);overflow:hidden;font-family:var(--font)}
+.efflow[hidden]{display:none}
+@media(min-width:700px){.efflow{max-width:736px;margin-left:auto;margin-right:auto}}
+#app.mode-auto #efflow,#app.mode-report #efflow,#app.mode-control #efflow,#app.mode-customization #efflow,#app.mode-daily #efflow,#app.mode-trips #efflow{display:none!important}
+.efl-head{display:flex;align-items:center;gap:10px;width:100%;min-height:56px;padding:10px 12px;border:0;background:none;color:var(--tx);font:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.efl-ico{flex:none;display:flex;width:32px;height:32px;border-radius:50%;background:var(--amb-soft);align-items:center;justify-content:center}
+.efl-ico .ico{width:20px;height:20px}
+.efl-ht{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.efl-h1{font-size:var(--fs-body);font-weight:500;color:var(--tx);line-height:1.25}
+.efl-h2{font-size:var(--fs-xs);font-weight:400;color:#9aa1ab;line-height:1.3}
+.efl-cta{flex:none;font-size:var(--fs-xs);font-weight:400;color:#9aa1ab;white-space:nowrap}
+.efl-head .chev{flex:none;color:#9aa1ab;transition:transform .2s}
+.efl-head[aria-expanded="true"] .chev{transform:rotate(180deg)}
+.efl-body{padding:0 12px 14px;border-top:1px solid var(--line)}
+.efl-body[hidden]{display:none}
+.efl-sec{margin:14px 0 8px;font-size:var(--fs-cap);font-weight:500;color:var(--tx);letter-spacing:0}
+.efl-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.efl-r{display:flex;gap:10px;background:var(--card2);border-radius:var(--r-md);padding:10px 12px}
+.efl-n{flex:none;width:22px;height:22px;border-radius:50%;background:var(--card3);color:var(--tx);font-size:var(--fs-xs);font-weight:500;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.efl-rb{flex:1;min-width:0}
+.efl-rt{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px;font-size:var(--fs-body);font-weight:500;color:var(--tx);line-height:1.3}
+.efl-est{font-size:var(--fs-xs);font-weight:400;color:var(--amb);background:var(--amb-soft);border-radius:var(--r-xs);padding:0 6px}
+.efl-imp{margin-left:auto;font-size:var(--fs-cap);font-weight:400;color:var(--amb);white-space:nowrap}
+.efl-rb p,.efl-none p,.efl-exp,.efl-note,.efl-foot{margin:3px 0 0;font-size:var(--fs-cap);font-weight:400;color:#9aa1ab;line-height:1.4}
+.efl-none{background:var(--card2);border-radius:var(--r-md);padding:10px 12px}
+.efl-none b{font-size:var(--fs-body);font-weight:500;color:var(--tx);line-height:1.3}
+.efl-exp,.efl-note{margin-top:8px}
+.efl-tips{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px}
+.efl-tips li{position:relative;padding-left:16px;font-size:var(--fs-body);font-weight:400;color:var(--tx);line-height:1.4}
+.efl-tips li:before{content:"";position:absolute;left:2px;top:.6em;width:6px;height:6px;border-radius:50%;background:var(--grn)}
+.efl-foot{margin-top:12px;font-size:var(--fs-xs)}

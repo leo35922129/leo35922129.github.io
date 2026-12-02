@@ -384,6 +384,56 @@ function setEffNote(text) {
   else { el.hidden = true; el.textContent = ''; el.classList.toggle('reserve', S.view === 'month'); }
 }
 
+/* v152: Energy > Day, low days only. The server (eff_insights.py) decides which days are below normal and why, from stored data,
+   and ships it in the encrypted meta as meta.eff_insight.days[YYYY-MM-DD]; this only renders it. Collapsed by default. */
+const EFL_CHEV = '<svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
+function effInsightFor(keys) {
+  if (S.view !== 'day' || !energyMode() || !keys || keys.length !== 1) return null;
+  const ei = S.meta && S.meta.eff_insight;
+  return (ei && ei.days && ei.days[keys[0]]) || null;
+}
+function effInsightHtml(r, open) {
+  const li = (x, i) => `<li class="efl-r"><span class="efl-n">${i + 1}</span><div class="efl-rb"><div class="efl-rt">${esc(x.title)}${x.est ? ' <span class="efl-est">est.</span>' : ''}${x.impact ? `<span class="efl-imp">+${x.impact} Wh/mi</span>` : ''}</div><p>${esc(x.detail)}</p></div></li>`;
+  const reasons = r.none
+    ? `<div class="efl-none"><b>${esc(r.none_text)}</b>${r.none_detail ? `<p>${esc(r.none_detail)}</p>` : ''}</div>`
+    : `<ol class="efl-list">${r.reasons.map(li).join('')}</ol>` +
+      (r.explained ? `<p class="efl-exp">The measured causes add up to about ${r.explained.whmi} of the +${r.excess} Wh/mi gap (est.).</p>` : '');
+  const note = r.note ? `<p class="efl-note">${esc(r.note.text)}</p>` : '';
+  const rule = `Below normal = at least 15% above the median of your daily Wh/mi over the prior 30 days (days under 5 mi are ignored)${r.limited ? `; only ${r.base_n} days of history, so this baseline is limited` : ''}.`;
+  return `<button type="button" class="efl-head" id="efl-head" aria-expanded="${open}" aria-controls="efl-body">
+    <span class="efl-ico">${GAUGE_ICO}</span>
+    <span class="efl-ht"><span class="efl-h1">Below your normal</span><span class="efl-h2">${r.pct}% above your 30-day median (${r.base} Wh/mi)${r.limited ? ' · limited baseline' : ''}</span></span>
+    <span class="efl-cta">${open ? 'Hide' : 'Why &amp; tips'}</span>${EFL_CHEV}
+  </button>
+  <div class="efl-body" id="efl-body"${open ? '' : ' hidden'}>
+    <div class="efl-sec">Likely reasons</div>${reasons}${note}
+    <div class="efl-sec">How to improve</div>
+    <ul class="efl-tips">${r.tips.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+    <p class="efl-foot">${esc(r.not_measured)} Reasons come from stored truck data and the attribution marked est. is an estimate. ${esc(rule)}</p>
+  </div>`;
+}
+function setEffInsight(keys) {
+  let el = document.getElementById('efflow');
+  const r = effInsightFor(keys);
+  if (!r) { if (el) { el.hidden = true; el.innerHTML = ''; } return; }
+  if (!el) {
+    el = document.createElement('section');
+    el.id = 'efflow';
+    el.className = 'efflow';
+    const sc = document.getElementById('statcard');
+    sc.insertAdjacentElement('afterend', el);
+    el.addEventListener('click', ev => {
+      if (!ev.target.closest('#efl-head')) return;
+      S.effOpen = !S.effOpen;
+      const rr = effInsightFor(keysForCur());
+      if (rr) { el.innerHTML = effInsightHtml(rr, !!S.effOpen); }
+    });
+  }
+  el.hidden = false;
+  el.innerHTML = effInsightHtml(r, !!S.effOpen);
+}
+function keysForCur() { const [a, b] = periodRange(); return rangeKeys(a, b); }
+
 function renderSummary() {
   const [a, b] = periodRange();
   const keys = rangeKeys(a, b);
@@ -415,6 +465,7 @@ function renderSummary() {
   fitStats();
   const kind = S.view;
   setEffNote(energyMode() && whmi != null ? effNoteText(whmi, keys, kind) : '');
+  setEffInsight(keys);   // v152
 }
 
 /* v121: auto-shrink stat tile labels/values that would clip (long Year totals like $1283.18, "Electric Cost" at 360).
