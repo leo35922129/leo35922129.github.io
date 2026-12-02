@@ -1071,6 +1071,10 @@ a.rp-src{
   html.ht-desktop #app > main { flex: 1 0 auto; }
   /* the >=700px max-width/auto-margin rule would shrink these flex items; the column is already phone-width */
   html.ht-desktop #app > header, html.ht-desktop #app > main, html.ht-desktop #app > footer { max-width: none; margin-left: 0; margin-right: 0; }
+  /* v166: #statcard (the tiles half of the glass header card) also got `margin:auto; max-width:736px` from the >=700px rule. In the flex
+     column v165 introduced, auto margins switch off stretch, so it shrank/grew to its content (391px in Chrome, 413px in WebKit, 428px on
+     Energy) and no longer matched #pcard above it. Same 12px side margins and full column width as on phones. */
+  html.ht-desktop #app > #statcard { align-self: stretch; box-sizing: border-box; width: auto; max-width: none; margin-left: 12px; margin-right: 12px; }
   /* Tab bar: pinned to the bottom edge of the card, same width, in flow so the content always clears it. */
   html.ht-desktop .tabbar {
     position: sticky;
