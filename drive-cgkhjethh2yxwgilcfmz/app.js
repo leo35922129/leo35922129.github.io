@@ -435,6 +435,25 @@ function effNoteText(whmi, keys, kind) {
   if (from) parts.push(`Parked drain starts ${fmtMd(from)}${kind === 'week' ? ', when telemetry began' : ''}`);
   return parts.join(' · ');
 }
+
+/* v164: Energy-page footnote explaining how the Efficiency tile and "below normal" card are judged.
+   Wording matches eff_insights.RULE and currentEffRate / effTileClass (verified 2026-12-02). */
+function setEffDef() {
+  const main = document.getElementById('main');
+  if (!main) return;
+  const old = main.querySelector('.effdef');
+  if (!energyMode()) { if (old) old.remove(); return; }
+  if (old) return;
+  main.insertAdjacentHTML('beforeend', `<section class="effdef" aria-labelledby="effdef-t">
+    <h3 id="effdef-t">How efficiency is judged</h3>
+    <p>Efficiency is Wh/mi (watt-hours per mile). Lower is better.</p>
+    <p>Each day is compared with your own normal: the median of the prior 30 days, not counting that day. Only days with at least 5 miles driven count, and the baseline needs at least 4 of them (4 to 6 is labelled “limited baseline”).</p>
+    <p>The Efficiency tile is yellow, with an orange down chip, when Wh/mi is above that median. It’s green when you’re better or equal (the chip is grey at 0%). A day is called “below normal” — and shows likely reasons — when it’s at least 15% above the median.</p>
+    <p>If the day has under 5 miles, or there aren’t 4 baseline days, the tile is compared with the EPA rating of 430 Wh/mi. With no miles at all, it stays neutral (no chip). Week, Month and Year use the 30-day median from before the period’s first day, or EPA if that baseline is too thin.</p>
+    <p>On a below-normal day, likely reasons are listed with any measured impact first: heating or A/C, climbing, colder-than-usual temperature, highway speed, and short trips. Wind, rain, tire pressure and load aren’t measured.</p>
+  </section>`);
+}
+
 function setEffNote(text) {
   let el = document.getElementById('effnote');
   if (!el) {
@@ -2246,6 +2265,7 @@ async function render() {
     main.innerHTML = S.view === 'day' ? await viewDay() : S.view === 'week' ? await viewWeek() : S.view === 'month' ? await viewMonth() : await viewYear();
   } catch (e) { main.innerHTML = `<div class="empty">Couldn't load: ${esc(e.message)}</div>`; }
   placeEFilter();   // v111: re-home the filter in the new Timeline row
+  setEffDef();   // v164: Energy footnote, once at the bottom of every period
   document.querySelectorAll('#main .tl-ev.open').forEach(li => tlOpenMap(li));   // v97: cards left open across re-renders get their map back
   const meta = S.meta, upd = new Date(meta.generated * 1000).toLocaleString('en-US', { timeZone: TZ, month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
   $('#foot').innerHTML = `Updated ${upd} ET · DTE ${esc(meta.plan)} · premium $${(+meta.gas_home).toFixed(2)} · ${meta.mpg} mpg${meta.pending ? ` · <span class="tag">${meta.pending} charge price to confirm</span>` : ''}<br><a href="#" id="info">How costs are calculated</a> · <a href="#" id="lockout">Lock</a>`;

@@ -1,5 +1,5 @@
-const C = 'ht-shell-v163';
-const SHELL = ['./', 'index.html', 'style.css?v=163', 'app.js?v=163', 'report.js?v=163', 'control.css?v=163', 'control.js?v=163', 'daily.css?v=163', 'daily.js?v=163', 'summary.js?v=163', 'trips.css?v=163', 'trips.js?v=163', 'lightshow.css?v=163', 'lightshow.js?v=163', 'maplibre-gl.js', 'maplibre-gl.css', 'manifest.webmanifest', 'icon-192.png'];
+const C = 'ht-shell-v164';
+const SHELL = ['./', 'index.html', 'style.css?v=164', 'app.js?v=164', 'report.js?v=164', 'control.css?v=164', 'control.js?v=164', 'daily.css?v=164', 'daily.js?v=164', 'summary.js?v=164', 'trips.css?v=164', 'trips.js?v=164', 'lightshow.css?v=164', 'lightshow.js?v=164', 'maplibre-gl.js', 'maplibre-gl.css', 'manifest.webmanifest', 'icon-192.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(C).then(c => c.addAll(SHELL)));
   self.skipWaiting();

@@ -198,6 +198,22 @@ header{
 .eff-chip.high{background:var(--amb-strong);color:var(--on-acc)}
 .eff-chip.typ{background:var(--dim);color:var(--tx)}
 .effnote{padding:0 12px 8px;margin-top:-2px;font-size:var(--fs-xs);color:var(--mut);line-height:1.35}
+/* v164: quiet footnote on the Energy page (all periods), below the list and above the Updated footer. */
+.effdef{
+  background:var(--card);border-radius:var(--r-lg);padding:var(--pad-card);
+  margin:8px 0 4px;
+}
+.effdef h3{
+  margin:0 0 8px;font-size:var(--fs-cap);font-weight:var(--fw-semi);
+  letter-spacing:-.01em;line-height:var(--lh);color:var(--tx);
+}
+.effdef p{
+  margin:0 0 8px;font-size:var(--fs-cap);font-weight:var(--fw-reg);
+  line-height:var(--lh-body);color:var(--mut);
+}
+.effdef p:last-child{margin:0}
+
+
 .effnote.reserve{min-height:calc(13px * 1.35 * 2 + 8px)}
 .ecap .ei.eff{gap:5px}
 .ecap .ei.eff .eff-chip{font-size:9px;padding:1px 9px;border-radius:var(--r-xs);flex:none;line-height:1.45}
