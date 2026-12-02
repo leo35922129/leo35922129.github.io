@@ -323,26 +323,58 @@ function priorKeysBefore(startKey, nDays) {
   for (let i = nDays; i >= 1; i--) keys.push(keyOf(addDays(start, -i)));
   return keys;
 }
-function periodBaseline(keys) {
-  if (!keys || !keys.length) return null;
-  let base = daysWhmi(priorKeysBefore(keys[0], 30));
-  if (base != null) return base;
-  const from = S.meta.energy_from || '2026-09-09';
-  const all = Object.keys(S.meta.days || {}).filter(k => k >= from && k < keys[0]).sort();
-  return daysWhmi(all);
+/* v153: the Efficiency chip uses the same 30-day median as the "Below your normal" row.
+   Prefer the server-computed figures in meta.eff_insight.rates / .before so the percentage and baseline cannot drift.
+   Rule (same as eff_insights.RULE): median of per-day Wh/mi over the prior 30 calendar days, day itself excluded,
+   only days with >= 5 mi; need >= 4 such days. */
+function effRule() {
+  const r = S.meta && S.meta.eff_insight && S.meta.eff_insight.rule;
+  return { window: (r && r.window) || 30, min_mi: (r && r.min_mi) || 5, min_base_days: (r && r.min_base_days) || 4 };
+}
+function median(vals) {
+  const v = vals.filter(x => x != null).slice().sort((a, b) => a - b);
+  if (!v.length) return null;
+  const m = Math.floor(v.length / 2);
+  return v.length % 2 ? v[m] : (v[m - 1] + v[m]) / 2;
+}
+function fallbackBefore(day) {
+  const rule = effRule();
+  const keys = priorKeysBefore(day, rule.window);
+  const vals = [];
+  for (const k of keys) {
+    const d = S.meta.days[k];
+    if (!d || !(d.mi >= rule.min_mi)) continue;
+    const w = d.mi ? Math.round((d.kwh || 0) * 1000 / d.mi) : null;
+    if (w != null) vals.push(w);
+  }
+  if (vals.length < rule.min_base_days) return null;
+  return { base: Math.round(median(vals)), base_n: vals.length };
+}
+function serverBefore(day) {
+  const b = S.meta && S.meta.eff_insight && S.meta.eff_insight.before && S.meta.eff_insight.before[day];
+  return (b && b.base != null) ? b : fallbackBefore(day);
+}
+function serverRate(day) {
+  const r = S.meta && S.meta.eff_insight && S.meta.eff_insight.rates && S.meta.eff_insight.rates[day];
+  return (r && r.base != null) ? r : null;
+}
+function rateFromRec(whmi, rec) {
+  if (whmi == null || !rec || rec.base == null) return null;
+  // Prefer the server's worse-positive pct when it was computed for this exact Wh/mi (the Day tile and row).
+  const worse = (rec.pct != null && rec.whmi === whmi) ? rec.pct : Math.round((whmi - rec.base) * 100 / rec.base);
+  const kind = worse === 0 ? 'typ' : (worse < 0 ? 'good' : 'high');
+  const dir = worse <= 0 ? 'better' : 'worse';
+  const short = worse === 0 ? '– 0%' : (worse < 0 ? `↑ ${-worse}%` : `↓ ${worse}%`);
+  const vs = `${Math.abs(worse)}% ${dir} than your 30-day median (${rec.base})`;
+  return { kind, pct: -worse, short, vs, baseline: rec.base };
 }
 function rateEff(whmi, baseline) {
   if (whmi == null || !baseline) return null;
-  const pct = Math.round((baseline - whmi) / baseline * 100);
-  const kind = pct === 0 ? 'typ' : (pct > 0 ? 'good' : 'high');
-  const dir = pct >= 0 ? 'better' : 'worse';
-  const short = pct === 0 ? '– 0%' : (pct > 0 ? `↑ ${pct}%` : `↓ ${Math.abs(pct)}%`);
-  const vs = `${Math.abs(pct)}% ${dir} than your 30-day avg (${baseline})`;
-  return { kind, pct, short, vs, baseline };
+  return rateFromRec(whmi, { base: baseline });
 }
 function rateVsEpa(whmi) {
   if (whmi == null) return null;
-  const pct = Math.round((EPA_WHMI - whmi) / EPA_WHMI * 100);
+  const pct = Math.round((EPA_WHMI - whmi) * 100 / EPA_WHMI);
   const kind = pct === 0 ? 'typ' : (pct > 0 ? 'good' : 'high');
   const dir = pct >= 0 ? 'better' : 'worse';
   const short = pct === 0 ? '– 0%' : (pct > 0 ? `↑ ${pct}%` : `↓ ${Math.abs(pct)}%`);
@@ -350,8 +382,33 @@ function rateVsEpa(whmi) {
 }
 function currentEffRate(whmi, keys) {
   if (whmi == null) return null;
-  const base = periodBaseline(keys);
-  return base != null ? rateEff(whmi, base) : rateVsEpa(whmi);
+  if (S.view === 'day' && keys && keys.length === 1) {
+    const r = serverRate(keys[0]);
+    if (r) return rateFromRec(whmi, r);
+    const mi = ((S.meta.days[keys[0]] || {}).mi) || 0;
+    if (mi < effRule().min_mi) return rateVsEpa(whmi);   // tiny days: don't judge against the median
+    const b = serverBefore(keys[0]);
+    if (b) return rateFromRec(whmi, b);
+    return rateVsEpa(whmi);   // fewer than 4 baseline days
+  }
+  const b = keys && keys[0] ? serverBefore(keys[0]) : null;
+  return b ? rateFromRec(whmi, b) : rateVsEpa(whmi);
+}
+function rateForDayKey(k) {
+  const x = S.meta.days[k] || {};
+  const mi = x.mi || 0;
+  const whmi = mi ? Math.round((x.kwh || 0) * 1000 / mi) : null;
+  if (whmi == null) return null;
+  const r = serverRate(k);
+  if (r) return rateFromRec(whmi, r);
+  if (mi < effRule().min_mi) return null;   // tiny days: show Wh/mi, no judgment chip
+  const b = serverBefore(k);
+  return b ? rateFromRec(whmi, b) : null;
+}
+function periodBaseline(keys) {
+  if (!keys || !keys.length) return null;
+  const b = serverBefore(keys[0]);
+  return b ? b.base : null;
 }
 function effChipHtml(rate) {
   if (!rate) return '';
@@ -362,7 +419,7 @@ function effNoteText(whmi, keys, kind) {
   const rate = currentEffRate(whmi, keys);
   if (rate) {
     if (rate.vsEpa) parts.push(`${rate.short} vs EPA ${EPA_WHMI} Wh/mi`);
-    else parts.push(`${rate.short} vs your 30-day avg (${rate.baseline}) · EPA ${EPA_WHMI} Wh/mi`);
+    else parts.push(`${rate.short} vs your 30-day median (${rate.baseline}) · EPA ${EPA_WHMI} Wh/mi`);
   } else if (whmi != null) {
     parts.push(`EPA ${EPA_WHMI} Wh/mi`);
   }
@@ -1086,7 +1143,6 @@ async function viewWeekEnergy() {
   const keys = rangeKeys(s, addDays(s, 6));
   await ensureMonthsForKeys(keys);
   const en = energySum(keys);
-  const weekBase = periodBaseline(keys);
   let mx = 0;
   const days = keys.map(k => {
     const dt = new Date(+k.slice(0, 4), +k.slice(5, 7) - 1, +k.slice(8, 10));
@@ -1115,7 +1171,7 @@ async function viewWeekEnergy() {
       dataAttr: `data-day="${d.k}"`,
       driving: d.driving, parked: d.parked, known: d.known,
       parked_w: d.x.parked_w, charge: d.charge,
-      soc0: d.soc0, soc1: d.soc1, mx, mi: d.x.mi || 0, baseline: weekBase,
+      soc0: d.soc0, soc1: d.soc1, mx, mi: d.x.mi || 0, baseline: (rateForDayKey(d.k) || {}).baseline,
     });
   }).join('');
   const from = fmtMd(S.meta.energy_from);
@@ -1141,7 +1197,6 @@ function viewMonthEnergy() {
   const start = weekStart(first), tk = keyOf(todayD());
   const monthKeys = rangeKeys(first, last);
   const en = energySum(monthKeys);
-  const baseline = periodBaseline(monthKeys);
   let h = `<div class="dow">${DOW.map(d => `<div>${d[0]}</div>`).join('')}</div><div class="grid egrid">`;
   for (let i = 0; i < 42; i++) {
     const d = addDays(start, i);
@@ -1155,7 +1210,7 @@ function viewMonthEnergy() {
     h += `<div class="cell ${!inMon ? 'out' : ''} ${k === tk && inMon ? 'today' : ''}"${inMon ? ` data-day="${k}"` : ''}>`;
     h += `<div class="n">${d.getDate()}</div>`;
     if (whmi != null) {
-      const rate = baseline ? rateEff(whmi, baseline) : null;
+      const rate = rateForDayKey(k);
       const kind = rate ? rate.kind : '';
       h += `<div class="egauge${kind ? ' ' + kind : ''}">${effGaugeSvg()}<div class="eval">${whmi}</div><div class="eunit">Wh/mi</div>`;
       if (rate) h += `<span class="eff-chip ${rate.kind}" title="${esc(rate.vs)}">${esc(rate.short)}</span>`;
@@ -1172,7 +1227,7 @@ function viewMonthEnergy() {
   if (parkedDays.length && en.known) avgs.push(`<span><b>${fmtCom(en.parked / parkedDays.length, 1)} kWh</b>/day parked since ${esc(fmtMd(S.meta.energy_from))}</span>`);
   if (en.whmi) avgs.push(`<span><b>${en.whmi} Wh/mi</b></span>`);
   const from = fmtMd(S.meta.energy_from);
-  const cap = 'Gauge = Wh/mi vs your 30-day avg · green better, orange worse · tap a day for trips';
+  const cap = 'Gauge = Wh/mi vs your 30-day median · green better, orange worse · tap a day for trips';
   return `${h}
     ${avgs.length ? `<div class="avgs">${avgs.join('')}</div>` : ''}
     <p class="empty" style="padding:10px 0;font-size:12px">${esc(cap)}</p>
