@@ -17,6 +17,9 @@
 .trp-sec{color:var(--mut);font-size:var(--fs-cap);font-weight:var(--fw-semi);letter-spacing:var(--ls-label);text-transform:uppercase;margin:16px 2px 8px}
 .trp-note,.trp-src{color:var(--mut);font-size:var(--fs-xs);line-height:var(--lh);margin:8px 2px 0}
 .trp-src{margin-top:10px}
+.trp-pnote{color:var(--mut);font-size:var(--fs-xs);line-height:var(--lh);margin-top:4px}
+.trp-cmp{display:flex;gap:8px;align-items:flex-start;color:var(--mut);font-size:var(--fs-cap);line-height:var(--lh);margin:10px 2px 2px}
+.trp-cmp svg{flex:none;margin-top:2px;color:var(--grn)}
 .trp .ftag{margin-left:6px;font-size:var(--fs-micro);color:var(--amb);font-weight:var(--fw-semi)}
 
 /* search + dates */

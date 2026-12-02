@@ -164,11 +164,13 @@
     const st = (d.plan && d.plan.settings) || {};
     const ruleTxt = `Aim ~${Math.round(st.arrival_target_charger_pct ?? st.min_arrive_charger_pct ?? 20)}% at stops, arrive ${Math.round(st.min_arrive_dest_pct ?? 80)}%`;
     const homeCost = dep && dep.home_cost_usd > 0 && p && p.trip_cost_incl_home_usd != null;
+    const cadStops = !!(p && p.stops.some(x => x.price_cur === 'CAD'));
+    const usd0 = v => cadStops ? `US${usd(v)}` : usd(v);
     return `<div class="trp-sec">Route</div>
     <div class="card trp-route">
       ${depRow}
       <div class="trp-rline"><b>${Math.round(r.miles)}<i class="u">mi</i></b><small class="trp-ow">one way</small><span>·</span><b>${unitize(fmtMin(tot))}</b><span>·</span><b>${stops}<i class="u">stop${stops === 1 ? '' : 's'}</i></b><small class="ftag">est</small></div>
-      <div class="trp-rsub">Arrive ${pct(arr)}${p && p.cost_usd != null && stops ? ` · ${homeCost ? 'Road charging' : 'Charging'} ${usd(p.cost_usd)}${p.cost_complete === false ? '<small class="ftag">est</small>' : ''}` : ''}${homeCost ? ` · Trip total incl. home ${usd(p.trip_cost_incl_home_usd)}<small class="ftag">est</small>` : ''}${ret != null ? ` · Return ${ret ? 'needs a stop' : 'needs no stop'}` : ''}</div>
+      <div class="trp-rsub">Arrive ${pct(arr)}${p && p.cost_usd != null && stops ? ` · ${homeCost ? 'Road charging' : 'Charging'} ${usd0(p.cost_usd)}${p.cost_complete === false ? '<small class="ftag">est</small>' : ''}` : ''}${homeCost ? ` · Trip total incl. home ${usd0(p.trip_cost_incl_home_usd)}<small class="ftag">est</small>` : ''}${ret != null ? ` · Return ${ret ? 'needs a stop' : 'needs no stop'}` : ''}</div>
       ${p && p.arrival_note ? `<div class="trp-flag">${I(P.warn, 16)}${esc(p.arrival_note)} (target ${pct(p.arrival_target_pct)})</div>` : ''}
       <div class="trp-rule">${esc(ruleTxt)}</div>
       ${tradeLine(d)}
@@ -192,6 +194,7 @@
         <div class="trp-shead"><div class="trp-smain"><div class="tl-title">${esc(s.name)}</div><div class="trp-smeta">${esc(meta)}${s.max_kw ? kwEst : ''}</div></div>${btn}</div>
         <div class="trp-sline"><b>Arrive ${pct(s.arrive_soc_pct)} → ${pct(s.depart_soc_pct)}</b><span>${fmtMin(s.charge_minutes)}</span></div>
         <div class="trp-sline2">avg ${s.effective_kw != null ? Math.round(s.effective_kw) + ' kW' + kwEst : '–'} · ${priceHtml(s, when)}</div>
+        ${priceNoteHtml(s)}
         ${short ? `<div class="trp-flag">${I(P.warn, 16)}${esc(short)}</div>` : ''}
         ${badges ? `<div class="trp-bdgs">${badges}</div>` : ''}
       </div></li>`;
@@ -214,11 +217,24 @@
     return n.replace(/[_]+/g, ' ').toLowerCase().replace(/\b[a-z]/g, c => c.toUpperCase());
   }
   const plural = (n, w, ws) => `${n} ${+n === 1 ? w : (ws || w + 's')}`;
+  /* v158: honest prices. price_local is in the site's own currency (C$ in Canada); real = posted by the network or your own billed
+     rate; everything else is an estimate and carries the amber est tag. USD stays the planner's number (shown as US$ when mixed). */
+  const cur$ = c => c === 'CAD' ? 'C$' : '$';
   function priceHtml(s, when) {
+    if (s.price_local != null) {
+      const est = s.price_real ? '' : '<small class="ftag">est</small>', c = cur$(s.price_cur);
+      const v = x => (+x).toFixed(x >= 100 ? 0 : 2);
+      return `${c}${(+s.price_local).toFixed(s.price_local * 100 % 1 ? 3 : 2)}/kWh${est}${s.cost_local != null ? ` · ${c}${v(s.cost_local)}${est}` : ''}${s.price_real && when ? ' at ' + esc(when) : ''}`;
+    }
     if (s.usd_per_kwh == null) return 'price unknown';
     const est = s.price_source && s.price_source !== 'provided' ? '<small class="ftag">est</small>' : '';
     const rate = `$${(+s.usd_per_kwh).toFixed(s.usd_per_kwh * 100 % 1 ? 3 : 2)}/kWh`;
     return `${rate}${est}${s.cost_usd != null ? ` · ${usd(s.cost_usd)}${est}` : ''}${!est && when ? ' at ' + esc(when) : ''}`;
+  }
+  function priceNoteHtml(s) {
+    if (!s.price_note) return '';
+    const fx = s.price_cur === 'CAD' && s.fx_usd_per_cad && s.cost_usd != null ? ` ≈ US$${(+s.cost_usd).toFixed(2)} at ${(+s.fx_usd_per_cad).toFixed(4)} US$/C$${s.fx_date ? ' (ECB, ' + esc(s.fx_date) + ')' : ''}.` : '';
+    return `<div class="trp-pnote">${esc(s.price_note.charAt(0).toUpperCase() + s.price_note.slice(1))}.${fx}</div>`;
   }
   /* v139: Lei - a spot is 'In trip' only when it's a stop of an existing (not deleted) upcoming trip whose destination AND
      travel dates match the trip being planned in Explore right now. Live trip list first (it honours deletes/edits); the
@@ -257,9 +273,12 @@
       : nlr.state === 'error' ? 'Third-party station search failed this time; Superchargers only.' : `Superchargers (supercharge.info) + ${plural(nlr.count, 'NACS station')} (NLR).`;
     const anyEst = Object.values((d.plan && d.plan.plans) || {}).some(pl => (pl.stops || []).some(x => x.price_source && x.price_source !== 'provided'));
     const anyNull = Object.values((d.plan && d.plan.plans) || {}).some(pl => (pl.stops || []).some(x => x.usd_per_kwh == null));
-    const priceNote = anyEst ? 'Prices estimated from your median Supercharger rate until per-site rates are added' : anyNull ? 'Some prices are unknown' : 'Prices from per-site rates';
+    const priceNote = anyEst ? 'Prices marked est are estimates (your billed or posted rate where one exists for that site)' : anyNull ? 'Some prices are unknown' : 'Prices from posted or your billed per-site rates';
+    const pm = (d.plan && d.plan.plans_meta) || {};
+    const cmp = [pm.note, T.plan === 'cheapest' ? pm.flat_note : ''].filter(Boolean).join(' ');
     return `<div class="trp-sec">Charging on the way</div>
       <div class="auto-cats trp-plans" role="tablist">${tabs}</div>
+      ${cmp ? `<div class="trp-cmp">${I(P.check, 16)}<span>${esc(cmp)}</span></div>` : ''}
       ${list}${nearHtml}
       <div class="trp-note">${esc(note)} ${esc(priceNote)}; times and battery % are estimates.</div>`;
   }
