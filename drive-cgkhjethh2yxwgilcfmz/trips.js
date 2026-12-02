@@ -6,7 +6,7 @@
   const LS = 'ht_trips_explore', LSQ = 'ht_trips_queued';
   const T = window.TRIPS_UI = {
     sub: 'upcoming', plan: 'balanced', detail: null, day: 1, q: '', results: [], searching: false,
-    data: null, dataKey: '', busy: false, err: '', nearOpen: false, addFor: null, addBusy: false, msg: '',
+    data: null, dataKey: '', busy: false, err: '', nearOpen: false, nacsOpen: false, addFor: null, addBusy: false, msg: '',
     cat: 'charge', pl: {}, plBusy: {}, open: null, bars: false,   // v114 Explore categories (Google Places, server-side)
   };
   let ex = {};
@@ -185,13 +185,13 @@
     const when = s.arrival_time ? new Date(s.arrival_time).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }) : '';
     const badges = (s.badges || []).map(b => b === 'cheapest' ? `<span class="trp-bdg c">$ Cheapest</span>` : b === 'fastest' ? `<span class="trp-bdg f">› Fastest</span>` : '').join('');
     const short = s.arrival_shortfall_pct ? (s.notes || []).find(n => /short/.test(n)) || `arrives ${pct(s.arrive_soc_pct)}, ${Math.round(s.arrival_shortfall_pct)}% short` : '';
-    const meta = [s.is_destination_charge || s.near_destination ? 'near destination' : `mile ${Math.round(s.route_mile)}`, netName(s.network_name) || (s.network === 'tesla_supercharger' ? 'Tesla Supercharger' : 'NACS'), s.stalls ? plural(s.stalls, 'stall') : '', s.max_kw ? `max ${s.max_kw} kW` : ''].filter(Boolean).join(' · ');
+    const meta = [s.is_destination_charge || s.near_destination ? 'near destination' : `mile ${Math.round(s.route_mile)}`, netName(s.network_name) || (s.network === 'tesla_supercharger' ? 'Tesla Supercharger' : 'NACS'), 'NACS', s.stalls ? plural(s.stalls, 'NACS stall') : '', s.max_kw ? `max ${s.max_kw} kW` : 'max kW unknown'].filter(Boolean).join(' · ');
     const kwEst = s.kw_source === 'estimated' ? '<small class="ftag">est</small>' : '';  // v109: planner assumed the site kW
     return `<li class="tl-ev trp-stop">
       <span class="tl-node trp-fast" aria-hidden="true">${I(fast(), 16)}</span>
       <div class="tl-time">${esc(when)}${when ? ' · ' : ''}Stop ${i + 1}</div>
       <div class="tl-card trp-scard">
-        <div class="trp-shead"><div class="trp-smain"><div class="tl-title">${esc(s.name)}</div><div class="trp-smeta">${esc(meta)}${s.max_kw ? kwEst : ''}</div></div>${btn}</div>
+        <div class="trp-shead"><div class="trp-smain"><div class="tl-title">${esc(s.name)}</div><div class="trp-smeta">${esc(meta)}${s.max_kw || s.kw_source === 'estimated' ? kwEst : ''}</div></div>${btn}</div>
         <div class="trp-sline"><b>Arrive ${pct(s.arrive_soc_pct)} → ${pct(s.depart_soc_pct)}</b><span>${fmtMin(s.charge_minutes)}</span></div>
         <div class="trp-sline2">avg ${s.effective_kw != null ? Math.round(s.effective_kw) + ' kW' + kwEst : '–'} · ${priceHtml(s, when)}</div>
         ${priceNoteHtml(s)}
@@ -268,9 +268,14 @@
     const near = ch.near_destination || [];
     const nearHtml = near.length ? `<button type="button" class="card trp-near" data-act="near" aria-expanded="${T.nearOpen}">${I(fast(), 18)}<span>Near destination (${near.length})</span><span class="trp-nchev${T.nearOpen ? ' open' : ''}">${I(P.chev, 18)}</span></button>
       ${T.nearOpen ? `<div class="card trp-nlist">${near.map(c => `<div class="trp-nrow"><b>${esc(c.name)}</b><small>${c.mi} mi from center · ${esc(netName(c.network_name) || 'Tesla Supercharger')}${c.stalls ? ` · ${plural(c.stalls, 'stall')}` : ''}${c.max_kw ? ` · ${c.max_kw} kW` : ''}</small></div>`).join('')}</div>` : ''}` : '';
+    const oth = ch.nacs_other || [];
+    const othHtml = oth.length ? `<button type="button" class="card trp-near" data-act="nacs" aria-expanded="${T.nacsOpen}">${I(fast(), 18)}<span>Other NACS networks (${oth.length})</span><span class="trp-nchev${T.nacsOpen ? ' open' : ''}">${I(P.chev, 18)}</span></button>
+      ${T.nacsOpen ? `<div class="card trp-nlist">${oth.map(o => { const est = o.price_real ? '' : '<small class="ftag">est</small>';
+        return `<div class="trp-nrow"><b>${esc(o.name)}</b><small>${esc([netName(o.network_name) || 'NACS network', 'NACS', o.stalls ? plural(o.stalls, 'stall') : '', o.max_kw ? `max ${o.max_kw} kW` : 'max kW unknown', o.near_destination ? 'near destination' : `mile ${Math.round(o.route_mile)}`].join(' · '))}</small><small>${cur$(o.price_cur)}${(+o.price_local).toFixed(o.price_local * 100 % 1 ? 3 : 2)}/kWh${est}${o.price_real ? ' posted by the network' : ''}${o.in_plan && o.in_plan.length ? ` · used in ${esc(o.in_plan.join(', '))}` : ''}</small></div>`; }).join('')}</div>` : ''}` : '';
+    const netf = `<div class="trp-netf" role="group" aria-label="Charging networks">${[['all', 'All NACS networks'], ['sc', 'Superchargers only']].map(([k, l]) => `<button type="button" class="trp-tog${(ex.nets || 'all') === k ? ' on' : ''}" data-nets="${k}" aria-pressed="${(ex.nets || 'all') === k}">${l}</button>`).join('')}</div>`;
     const nlr = ch.nlr || {};
-    const note = nlr.state === 'waiting_key' ? 'Third-party NACS stations: waiting on the NLR station-search key. Superchargers from supercharge.info.'
-      : nlr.state === 'error' ? 'Third-party station search failed this time; Superchargers only.' : `Superchargers (supercharge.info) + ${plural(nlr.count, 'NACS station')} (NLR).`;
+    const note = ch.nets === 'sc' ? 'Tesla Superchargers only (supercharge.info).' : nlr.state === 'waiting_key' ? 'Third-party NACS stations: waiting on the NLR station-search key. Superchargers from supercharge.info.'
+      : nlr.state === 'error' ? 'Third-party station search failed this time; Superchargers only.' : `Superchargers (supercharge.info) + ${plural(nlr.count, 'other NACS station')} (NREL AFDC, US + Canada).`;
     const anyEst = Object.values((d.plan && d.plan.plans) || {}).some(pl => (pl.stops || []).some(x => x.price_source && x.price_source !== 'provided'));
     const anyNull = Object.values((d.plan && d.plan.plans) || {}).some(pl => (pl.stops || []).some(x => x.usd_per_kwh == null));
     const priceNote = anyEst ? 'Prices marked est are estimates (your billed or posted rate where one exists for that site)' : anyNull ? 'Some prices are unknown' : 'Prices from posted or your billed per-site rates';
@@ -278,8 +283,9 @@
     const cmp = [pm.note, T.plan === 'cheapest' ? pm.flat_note : ''].filter(Boolean).join(' ');
     return `<div class="trp-sec">Charging on the way</div>
       <div class="auto-cats trp-plans" role="tablist">${tabs}</div>
+      ${netf}
       ${cmp ? `<div class="trp-cmp">${I(P.check, 16)}<span>${esc(cmp)}</span></div>` : ''}
-      ${list}${nearHtml}
+      ${list}${nearHtml}${othHtml}
       <div class="trp-note">${esc(note)} ${esc(priceNote)}; times and battery % are estimates.</div>`;
   }
 
@@ -352,12 +358,12 @@
     else body = weatherCard(T.data) + routeCard(T.data) + catsHTML() + (T.cat === 'charge' ? chargingCard(T.data) : placesHTML(T.cat));
     return `<div class="trp">${searchCard()}${body}${T.msg ? `<div class="trp-toast">${esc(T.msg)}</div>` : ''}</div>`;
   }
-  function ekey() { return ex.dest ? [ex.dest.lat, ex.dest.lon, ex.start, ex.end, ex.depart, ex.soc].join('|') : ''; }
+  function ekey() { return ex.dest ? [ex.dest.lat, ex.dest.lon, ex.start, ex.end, ex.depart, ex.soc, ex.nets || 'all'].join('|') : ''; }
   async function loadExplore(force) {
     const k = ekey(); if (!k) return;
     if (!force && (T.dataKey === k && (T.data || T.busy))) return;
     T.dataKey = k; T.busy = true; T.err = ''; T.data = null;
-    const qs = new URLSearchParams({ lat: ex.dest.lat, lon: ex.dest.lon, name: ex.dest.label, start: ex.start, end: ex.end, depart: ex.depart, soc: ex.soc });
+    const qs = new URLSearchParams({ lat: ex.dest.lat, lon: ex.dest.lon, name: ex.dest.label, start: ex.start, end: ex.end, depart: ex.depart, soc: ex.soc, nets: ex.nets || 'all' });
     try { const j = await api('/explore?' + qs); if (T.dataKey === k) T.data = j; }
     catch (e) { if (T.dataKey === k) T.err = e.message === 'auth' ? 'auth' : (e.message === 'Failed to fetch' ? 'Couldn’t reach the trip service.' : e.message); }
     finally { if (T.dataKey === k) T.busy = false; }
@@ -741,6 +747,7 @@
       if (a === 'clear') { ex.dest = null; T.q = ''; T.results = []; T.data = null; T.err = ''; T.dataKey = ''; save(); renderTrips(); }
       else if (a === 'retry') { T.err = ''; void loadExplore(true); renderTrips(); }
       else if (a === 'near') { T.nearOpen = !T.nearOpen; renderTrips(); }
+      else if (a === 'nacs') { T.nacsOpen = !T.nacsOpen; renderTrips(); }
       else if (a === 'back') { const was = T.detail && T.detail.id; T.detail = null; T.edit = null; renderTrips(); scrollToTrip(was); }
       else if (a === 'toexplore') goMode('trips');
       else if (a === 'bars') { T.bars = !T.bars; T.open = null; renderTrips(); }
@@ -748,6 +755,7 @@
       else if (tripAct(a, act)) { /* v135 trip edit / delete */ }
       return;
     }
+    const nf = t.closest('[data-nets]'); if (nf) { if ((ex.nets || 'all') !== nf.dataset.nets) { ex.nets = nf.dataset.nets; save(); T.data = null; void loadExplore(true); renderTrips(); } return; }
     const pl = t.closest('[data-plan]'); if (pl) { T.plan = pl.dataset.plan; renderTrips(); return; }
     const ct = t.closest('[data-cat]'); if (ct) { if (T.cat !== ct.dataset.cat) { T.cat = ct.dataset.cat; T.open = null; renderTrips(); } return; }
     const pa = t.closest('[data-padd]'); if (pa) { const r = T.pl[pkey(T.cat)], it = shownPlaces(r, T.cat)[+pa.dataset.padd]; if (it) openAdd(null, it); return; }

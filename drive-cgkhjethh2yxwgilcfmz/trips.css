@@ -121,6 +121,7 @@
 .trp-pfilt>span{display:inline-flex;align-items:center;gap:4px}
 .trp-pfilt>span svg{color:var(--amb)}
 .trp-tog{all:unset;cursor:pointer;min-height:36px;display:inline-flex;align-items:center;padding:0 12px;border-radius:var(--r-pill);background:var(--card);color:var(--tx2);font-size:var(--fs-cap);font-weight:var(--fw-semi);white-space:nowrap}
+.trp-netf{display:flex;gap:8px;flex-wrap:wrap;margin:10px 2px 0}
 .trp-tog.on{background:var(--amb-soft);color:var(--amb)}
 .auto-cats.trp-plans,.auto-cats.trp-subs,.auto-cats.trp-days{margin:0 0 12px}
 .trp-plans .auto-cat,.trp-subs .auto-cat,.trp-days .auto-cat{flex:1 0 auto;cursor:pointer}
