@@ -700,3 +700,11 @@ div.empty,.rp-empty,.dr-empty,.su-empty{background:var(--card);border-radius:var
   .dr-itxt{padding:10px 0}
   .dr-irow .dr-badge.sm{margin-top:8px}
 }
+
+/* v172: approval work status label (subtle pill after the item text; not struck through) */
+.dr-ast{display:inline-block;margin:0 0 0 8px;padding:1px 8px;border-radius:999px;font-size:var(--fs-xs,12px);font-weight:500;line-height:18px;vertical-align:1px;
+  color:var(--tx2);background:rgba(255,255,255,.06);border:1px solid var(--line);text-decoration:none;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.dr-ast[hidden]{display:none}
+.dr-ast.in_progress,.dr-ast.picked_up{color:var(--acc)}
+.dr-ast.done{color:var(--grn,#34c759)}
+.dr-ast.declined{color:var(--mut)}

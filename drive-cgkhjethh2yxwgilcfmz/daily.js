@@ -48,6 +48,18 @@
   DAILY.flaggedOnly = localStorage.getItem('ht_daily_flagged') === '1';
   DAILY.marks = {};
   try { DAILY.marks = JSON.parse(localStorage.getItem(MARKS_LS) || '{}') || {}; } catch (x) { DAILY.marks = {}; }
+  /* v172: approval work status from the droplet ({id: {status, note, owner, updated_at}}), cached offline. */
+  const APPR_LS = 'ht_daily_appr';
+  DAILY.appr = {};
+  try { DAILY.appr = JSON.parse(localStorage.getItem(APPR_LS) || '{}') || {}; } catch (x) { DAILY.appr = {}; }
+  const APPR_WORD = { picked_up: 'Picked up', in_progress: 'Started', done: 'Done', declined: 'Declined' };
+  function apprLabel(id) {
+    const a = DAILY.appr[id], st = markOf(id);
+    if (!a || !APPR_WORD[a.status]) return null;
+    const own = a.owner && a.status !== 'done' && a.status !== 'declined' ? ` · ${a.owner}` : '';
+    const off = !st.done ? ' · un-approved' : '';
+    return { text: APPR_WORD[a.status] + own + off, cls: a.status, note: a.note || '' };
+  }
   function normText(t) {
     return String(t == null ? '' : t).normalize('NFC').replace(/[ \t\n\r\f\v]+/g, ' ').trim();
   }
@@ -120,6 +132,13 @@
       if (d) d.setAttribute('aria-pressed', st.done ? 'true' : 'false');
       if (g) g.setAttribute('aria-pressed', st.ignored && !st.done ? 'true' : 'false');
       if (f) f.setAttribute('aria-pressed', st.flagged ? 'true' : 'false');
+      const lab = apprLabel(id), el = row.querySelector('.dr-ast');
+      if (el) {
+        el.hidden = !lab;
+        el.className = 'dr-ast' + (lab ? ' ' + lab.cls : '');
+        el.textContent = lab ? lab.text : '';
+        if (lab && lab.note) el.title = lab.note; else el.removeAttribute('title');
+      }
     });
   }
   function dayActionItems(r) {
@@ -211,6 +230,10 @@
           if (!srv || (loc.updated || 0) > (srv.updated || 0)) merged[id] = loc;
         });
         DAILY.marks = merged;
+        if (data.approvals && typeof data.approvals === 'object') {
+          DAILY.appr = data.approvals;
+          try { localStorage.setItem(APPR_LS, JSON.stringify(DAILY.appr)); } catch (x) {}
+        }
         saveMarks();
         applyAllRows();
       }
@@ -254,7 +277,7 @@
     const cls = `dr-irow${st.done ? ' done' : ''}${ign ? ' ignored' : ''}${st.flagged ? ' flagged' : ''}`;
     const left = ico ? badge(ico, color, 'sm') : '';
     return `<div class="${cls}" data-id="${e(id)}" data-sec="${e(section)}">
-      ${left}<span class="dr-itxt">${e(text)}</span>
+      ${left}<span class="dr-itxt">${e(text)}${(() => { const l = apprLabel(id); return `<span class="dr-ast${l ? ' ' + l.cls : ''}"${l ? '' : ' hidden'}${l && l.note ? ` title="${e(l.note)}"` : ''}>${l ? e(l.text) : ''}</span>`; })()}</span>
       <div class="dr-iact">
         <button type="button" class="dr-donebtn" data-id="${e(id)}" data-field="done" aria-pressed="${st.done ? 'true' : 'false'}" aria-label="Approve" title="Approve">${svg(ICO.approve)}</button>
         <button type="button" class="dr-ignbtn" data-id="${e(id)}" data-field="ignored" aria-pressed="${ign ? 'true' : 'false'}" aria-label="Ignore" title="Ignore">${svg(ICO.ignore)}</button>
