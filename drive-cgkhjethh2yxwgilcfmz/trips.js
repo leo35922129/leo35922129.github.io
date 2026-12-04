@@ -108,6 +108,137 @@
   }
 
   /* ---------- Explore ---------- */
+  /* v168: default destination suggestions when Explore has no dest typed.
+     Drive times are one-shot OSRM table routes from Home (metro Detroit), stored statically — no per-view routing calls.
+     Weather comes from Open-Meteo (free, no key), batched once and cached in localStorage for 4 hours. */
+  const SUGGEST = [
+    {label:'Ann Arbor, MI',lat:42.27756,lon:-83.74088,minutes:73,miles:53.4},
+    {label:'Frankenmuth, MI',lat:43.33169,lon:-83.73802,minutes:79,miles:65.9},
+    {label:'Lansing, MI',lat:42.73253,lon:-84.55553,minutes:103,miles:88.3},
+    {label:'Toledo, OH',lat:41.66394,lon:-83.55521,minutes:105,miles:89.0},
+    {label:'London, ON',lat:42.98339,lon:-81.23304,minutes:160,miles:127.1},
+    {label:'Grand Rapids, MI',lat:42.96336,lon:-85.66809,minutes:165,miles:149.7},
+    {label:'Sandusky, OH',lat:41.44894,lon:-82.70796,minutes:172,miles:145.4},
+    {label:'Holland, MI',lat:42.78752,lon:-86.10893,minutes:192,miles:171.9},
+    {label:'Cleveland, OH',lat:41.4995,lon:-81.69541,minutes:231,miles:199.6},
+    {label:'Traverse City, MI',lat:44.76306,lon:-85.62063,minutes:264,miles:228.8},
+    {label:'Mackinaw City, MI',lat:45.7777,lon:-84.72982,minutes:272,miles:261.1},
+    {label:'Columbus, OH',lat:39.9612,lon:-82.9988,minutes:277,miles:234.2},
+    {label:'Toronto, ON',lat:43.70643,lon:-79.39864,minutes:280,miles:238.2},
+    {label:'Niagara Falls, ON',lat:43.10012,lon:-79.06627,minutes:291,miles:244.7},
+    {label:'Cincinnati, OH',lat:39.12711,lon:-84.51439,minutes:330,miles:287.0},
+    {label:'Chicago, IL',lat:41.85003,lon:-87.65005,minutes:337,miles:291.4},
+    {label:'Pittsburgh, PA',lat:40.44062,lon:-79.99589,minutes:357,miles:315.8},
+    {label:'Indianapolis, IN',lat:39.76838,lon:-86.15804,minutes:368,miles:308.3}
+  ];
+  const SUG_WX_KEY = 'ht_trips_sugg_wx', SUG_WX_TTL = 4 * 3600 * 1000;
+  T.suggWx = T.suggWx || null; T.suggWxBusy = T.suggWxBusy || false; T.suggWxErr = T.suggWxErr || '';
+  function wxTier(code) {
+    if (code == null) return 9;
+    if (code <= 1) return 0;          /* clear / mainly clear */
+    if (code === 2) return 1;         /* partly cloudy */
+    if (code === 3 || code === 45 || code === 48) return 2;  /* cloudy / fog */
+    return 3;                         /* rain, snow, storms */
+  }
+  function suggDates() {
+    const today = iso(new Date());
+    const start = (ex.start && ex.start > today) ? ex.start : today;
+    const out = [];
+    const d0 = new Date(start + 'T12:00');
+    for (let i = 0; i < 3; i++) out.push(iso(new Date(d0.getTime() + i * 864e5)));
+    return out;
+  }
+  function suggKey(s) { return (+s.lat).toFixed(4) + ',' + (+s.lon).toFixed(4); }
+  function bestDay(s, wx, dates) {
+    const m = wx && wx[suggKey(s)];
+    if (!m) return null;
+    let best = null;
+    dates.forEach(d => {
+      const day = m[d]; if (!day) return;
+      if (!best || wxTier(day.code) < wxTier(best.code) || (wxTier(day.code) === wxTier(best.code) && (day.hi || 0) > (best.hi || 0))) best = day;
+    });
+    return best;
+  }
+  function cmpSugg(a, b, wx, dates) {
+    if (!wx) return a.minutes - b.minutes;
+    const ba = bestDay(a, wx, dates), bb = bestDay(b, wx, dates);
+    const ta = ba ? wxTier(ba.code) : 9, tb = bb ? wxTier(bb.code) : 9;
+    return ta - tb || a.minutes - b.minutes;
+  }
+  function readSuggWxCache() {
+    try {
+      const j = JSON.parse(localStorage.getItem(SUG_WX_KEY) || 'null');
+      if (j && j.at && Date.now() - j.at < SUG_WX_TTL && j.wx) return j.wx;
+    } catch (e) {}
+    return null;
+  }
+  async function loadSuggWx(force) {
+    if (T.suggWxBusy) return;
+    if (!force && T.suggWx) return;
+    if (!force) {
+      const c = readSuggWxCache();
+      if (c) { T.suggWx = c; T.suggWxErr = ''; return; }
+    }
+    T.suggWxBusy = true;
+    try {
+      const lats = SUGGEST.map(s => s.lat).join(','), lons = SUGGEST.map(s => s.lon).join(',');
+      const url = 'https://api.open-meteo.com/v1/forecast?' + new URLSearchParams({
+        latitude: lats, longitude: lons,
+        daily: 'weather_code,temperature_2m_max,precipitation_probability_max',
+        temperature_unit: 'fahrenheit', timezone: 'America/Detroit', forecast_days: '7'
+      });
+      let r, j;
+      for (let attempt = 0; attempt < 3; attempt++) {
+        r = await fetch(url);
+        if (r.status === 429 && attempt < 2) { await new Promise(res => setTimeout(res, 1500 * (attempt + 1))); continue; }
+        break;
+      }
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      j = await r.json();
+      const arr = Array.isArray(j) ? j : (j && j.daily ? [j] : []);
+      if (!arr.length || !arr[0].daily) throw new Error('bad weather');
+      const wx = {};
+      arr.forEach((block, i) => {
+        const s = SUGGEST[i], daily = block.daily || {};
+        const times = daily.time || [], codes = daily.weather_code || [], his = daily.temperature_2m_max || [], pops = daily.precipitation_probability_max || [];
+        const m = {};
+        times.forEach((d, k) => { m[d] = { date: d, code: codes[k], hi: his[k], pop: pops[k] }; });
+        wx[suggKey(s)] = m;
+      });
+      T.suggWx = wx; T.suggWxErr = '';
+      try { localStorage.setItem(SUG_WX_KEY, JSON.stringify({ at: Date.now(), wx })); } catch (e) {}
+    } catch (e) {
+      T.suggWxErr = 'weather unavailable';
+      T.suggWx = T.suggWx || readSuggWxCache();
+    } finally {
+      T.suggWxBusy = false;
+      if (S.mode === 'trips' && !ex.dest && !(T.q || '').trim()) renderTrips();
+    }
+  }
+  function suggestHTML() {
+    if (!T.suggWx && !T.suggWxBusy && !T.suggWxErr) void loadSuggWx(false);
+    const dates = suggDates(), wx = T.suggWx;
+    const rows = SUGGEST.slice().sort((a, b) => cmpSugg(a, b, wx, dates));
+    const list = rows.map((s, i) => {
+      const days = dates.map(d => wx && wx[suggKey(s)] && wx[suggKey(s)][d]).filter(Boolean);
+      const best = bestDay(s, wx, dates);
+      const strip = days.length ? `<span class="trp-suggwx">${days.map(d => {
+        const on = best && d.date === best.date ? ' on' : '';
+        return `<span class="trp-suggd${on}" title="${esc((WX(d.code) || '') + (d.hi != null ? ' ' + Math.round(d.hi) + '°' : ''))}">${wxIco(d.code)}<b>${d.hi != null ? Math.round(d.hi) + '°' : '–'}</b><small>${esc(dlabel(d.date, { weekday: 'short' }))}</small></span>`;
+      }).join('')}</span>` : (T.suggWxBusy ? '<span class="trp-suggwx mut">Weather…</span>' : '');
+      return `<button type="button" class="trp-suggrow" data-sugg="${esc(s.label)}" aria-label="${esc(s.label)}, ${esc(fmtMin(s.minutes))} from Home">
+        <span class="trp-suggpin">${I(P.pin, 18)}</span>
+        <span class="trp-suggmain"><span class="trp-suggtop"><b>${esc(s.label)}</b><small>${esc(fmtMin(s.minutes))}</small></span>${strip}</span>
+      </button>`;
+    }).join('');
+    const note = wx
+      ? 'Drive times from Home (OSRM, no traffic). Weather: Open-Meteo, highs in °F.'
+      : (T.suggWxErr ? 'Drive times from Home (OSRM, no traffic). Weather couldn’t be loaded, so the list is ordered by drive time.' : 'Drive times from Home (OSRM, no traffic).');
+    return `<div class="trp-sec">Suggestions</div>
+      <div class="card trp-slist">${list}</div>
+      <div class="trp-note">${esc(note)}</div>`;
+  }
+
   function searchCard() {
     const res = T.results.length ? `<div class="trp-res">${T.results.map((r, i) => `<button type="button" class="trp-resrow" data-pick="${i}">${I(P.pin, 18)}<span>${esc(r.label)}</span><small>${esc(r.country === 'CA' ? 'Canada' : '')}</small></button>`).join('')}</div>` : '';
     const socs = [70, 80, 90, 100].map(v => `<option value="${v}"${+ex.soc === v ? ' selected' : ''}>${v}%</option>`).join('');
@@ -452,7 +583,7 @@
   }
   function exploreHTML() {
     let body = '';
-    if (!ex.dest) body = `<div class="card trp-blank">${I(tripP(), 28)}<b>Pick a destination</b><span>See the weather, the route with arrival battery, and where to charge.</span></div>`;
+    if (!ex.dest) body = (T.q || '').trim() ? '' : suggestHTML();
     else if (T.err === 'auth') body = `<div class="card trp-blank">${I(P.warn, 28)}<b>Remote access is off on this device</b><span>Turn on remote controls in Control once, then come back. Trips uses the same device sign-in.</span></div>`;
     else if (T.err) body = `<div class="card trp-blank">${I(P.warn, 28)}<b>Couldn’t plan this trip</b><span>${esc(T.err)}</span><button type="button" class="pill" data-act="retry">Try again</button></div>`;
     else if (T.busy || !T.data) body = `<div class="card trp-blank"><span class="trp-spin" aria-hidden="true"></span><span>Planning route, weather and charging…</span></div>`;
@@ -781,8 +912,16 @@
   function bindInputs() {
     const q = $('#trp-q');
     if (q) q.oninput = () => {
+      const prev = T.q || '';
       T.q = q.value; clearTimeout(qTimer);
-      if (T.q.trim().length < 2) { T.results = []; return; }
+      if (T.q.trim().length < 2) {
+        T.results = [];
+        /* v168: hide suggestions as soon as the field has text; bring them back when it's cleared */
+        if (!ex.dest && !!(prev.trim()) !== !!T.q.trim()) {
+          const pos = q.selectionStart; renderTrips(); const n = $('#trp-q'); if (n) { n.focus(); try { n.setSelectionRange(pos, pos); } catch (e) {} }
+        }
+        return;
+      }
       qTimer = setTimeout(async () => {
         try { const j = await api('/geocode?q=' + encodeURIComponent(T.q.trim())); T.results = j.results || []; }
         catch (e) { T.results = []; if (e.message === 'auth') { T.err = 'auth'; } }
@@ -841,6 +980,8 @@
   });
   window.handleTripsClick = function (e) {
     const t = e.target;
+    const sugg = t.closest('[data-sugg]');
+    if (sugg) { const r = SUGGEST.find(x => x.label === sugg.dataset.sugg); if (r) { ex.dest = { label: r.label, lat: r.lat, lon: r.lon }; T.q = ''; T.results = []; save(); T.data = null; T.err = ''; void loadExplore(true); renderTrips(); } return; }
     const pick = t.closest('[data-pick]');
     if (pick) { const r = T.results[+pick.dataset.pick]; if (r) { ex.dest = { label: r.label, lat: r.lat, lon: r.lon }; T.q = ''; T.results = []; save(); T.data = null; T.err = ''; void loadExplore(true); renderTrips(); } return; }
     const act = t.closest('[data-act]');
