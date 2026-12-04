@@ -136,6 +136,11 @@
 .trp-shead{display:flex;align-items:flex-start;gap:8px}
 .trp-smain{flex:1;min-width:0}
 .trp-smeta{color:var(--mut);font-size:var(--fs-cap);margin-top:3px;line-height:var(--lh)}
+/* v167: network brand badge on charging stops and alternate-stop lists */
+.trp-stitle{display:flex;align-items:flex-start;gap:8px;min-width:0}
+.trp-stitle .tl-title{flex:1;min-width:0}
+.trp-netbadge{flex:none;display:block;border-radius:5px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.10)}
+.trp-nmain{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
 .trp-sline{display:flex;justify-content:space-between;gap:8px;margin-top:10px;font-size:var(--fs-body);color:var(--tx)}
 .trp-sline b{font-weight:var(--fw-semi)}
 .trp-sline span{color:var(--tx2);white-space:nowrap}
@@ -152,7 +157,7 @@
 .trp-nchev{margin-left:auto;color:var(--acc);display:flex;transition:transform .2s}
 .trp-nchev.open{transform:rotate(90deg)}
 .trp-nlist{margin-top:6px;padding:4px 14px}
-.trp-nrow{padding:10px 0;display:flex;flex-direction:column;gap:2px}
+.trp-nrow{padding:10px 0;display:flex;flex-direction:row;align-items:flex-start;gap:10px}
 .trp-nrow+.trp-nrow{border-top:1px solid var(--line)}
 .trp-nrow b{font-size:var(--fs-body);font-weight:var(--fw-semi);color:var(--tx)}
 .trp-nrow small{font-size:var(--fs-cap);color:var(--mut)}

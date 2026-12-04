@@ -191,7 +191,7 @@
       <span class="tl-node trp-fast" aria-hidden="true">${I(fast(), 16)}</span>
       <div class="tl-time">${esc(when)}${when ? ' · ' : ''}Stop ${i + 1}</div>
       <div class="tl-card trp-scard">
-        <div class="trp-shead"><div class="trp-smain"><div class="tl-title">${esc(s.name)}</div><div class="trp-smeta">${esc(meta)}${s.max_kw || s.kw_source === 'estimated' ? kwEst : ''}</div></div>${btn}</div>
+        <div class="trp-shead"><div class="trp-smain"><div class="trp-stitle">${netBadge(s, 20)}<div class="tl-title">${esc(s.name)}</div></div><div class="trp-smeta">${esc(meta)}${s.max_kw || s.kw_source === 'estimated' ? kwEst : ''}</div></div>${btn}</div>
         <div class="trp-sline"><b>Arrive ${pct(s.arrive_soc_pct)} → ${pct(s.depart_soc_pct)}</b><span>${fmtMin(s.charge_minutes)}</span></div>
         <div class="trp-sline2">avg ${s.effective_kw != null ? Math.round(s.effective_kw) + ' kW' + kwEst : '–'} · ${priceHtml(s, when)}</div>
         ${priceNoteHtml(s)}
@@ -215,6 +215,40 @@
     if (NETS[n]) return NETS[n];
     if (/[a-z]/.test(n) && !/_/.test(n)) return n;  // already human-readable
     return n.replace(/[_]+/g, ' ').toLowerCase().replace(/\b[a-z]/g, c => c.toUpperCase());
+  }
+  /* v167: small brand badge next to the station name on charging stops (and in the Near / Other NACS lists).
+     Simple geometric marks in each brand's colours — not official logos. Text of the network name stays in the meta line. */
+  function netLabel(s) {
+    if (!s) return '';
+    return netName(s.network_name || s.network) || (s.network === 'tesla_supercharger' ? 'Tesla Supercharger' : '');
+  }
+  function netKind(s) {
+    const raw = [s && s.network_name, s && s.network, netLabel(s)].filter(Boolean).join(' ');
+    const k = raw.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+    if (!k) return 'generic';
+    if (/\btesla\b/.test(k) || /supercharger/.test(k)) return 'tesla';
+    if (/\bevgo\b|\be vgo\b/.test(k)) return 'evgo';
+    if (/electrify\s*america|\belectrifyamerica\b/.test(k)) return 'ea';
+    if (/chargepoint|charge point/.test(k)) return 'chargepoint';
+    if (/\bionna\b/.test(k)) return 'ionna';
+    if (/\bbp\s*pulse\b|\bbppulse\b/.test(k)) return 'bppulse';
+    if (/mercedes/.test(k)) return 'mercedes';
+    return 'generic';
+  }
+  const NET_MARK = {
+    tesla: '<rect width="24" height="24" rx="5" fill="#E31937"/><path fill="#fff" d="M5 6.2h14v2.5h-5.6V18h-2.8V8.7H5z"/>',
+    evgo: '<rect width="24" height="24" rx="5" fill="#0077C8"/><path fill="#fff" d="M13.6 3.8 6.8 13.2h4.4L9.6 20.2 18 10.4h-4.5l.1-6.6z"/><path fill="#E31C79" d="M0 19h24v5H0z"/>',
+    ea: '<rect width="24" height="24" rx="5" fill="#00A651"/><path fill="#fff" d="M13.5 3.6 6.6 13.4h4.5l-1.7 7 8.4-10.2h-4.6z"/>',
+    chargepoint: '<rect width="24" height="24" rx="5" fill="#EF3B24"/><path fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" d="M16.6 7.4a6 6 0 1 0 0 9.2"/>',
+    ionna: '<rect width="24" height="24" rx="5" fill="#FF5A2C"/><circle cx="12" cy="7.2" r="2.1" fill="#fff"/><rect x="10.6" y="10.4" width="2.8" height="8.2" rx="1.4" fill="#fff"/>',
+    bppulse: '<rect width="24" height="24" rx="5" fill="#00965E"/><circle cx="12" cy="12" r="6.2" fill="#F3D03E"/><circle cx="12" cy="12" r="2.3" fill="#00965E"/>',
+    mercedes: '<rect width="24" height="24" rx="5" fill="#2A2C30"/><circle cx="12" cy="12" r="7.2" fill="none" stroke="#E6E6E6" stroke-width="1.5"/><path fill="none" stroke="#E6E6E6" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" d="M12 5.1v6.9M12 12l5.95 3.45M12 12 6.05 15.45"/>',
+    generic: '<rect width="24" height="24" rx="5" fill="#3D4450"/><path fill="none" stroke="#C5CDD6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M8 7.5v3.2M16 7.5v3.2M7.2 10.7h9.6v2.4a4.8 4.8 0 0 1-9.6 0zM12 16.8V19"/>'
+  };
+  function netBadge(s, size) {
+    const label = netLabel(s) || 'NACS network';
+    const mark = NET_MARK[netKind(s)] || NET_MARK.generic;
+    return `<svg class="trp-netbadge" viewBox="0 0 24 24" width="${size || 18}" height="${size || 18}" role="img" aria-label="${esc(label)}" title="${esc(label)}">${mark}</svg>`;
   }
   const plural = (n, w, ws) => `${n} ${+n === 1 ? w : (ws || w + 's')}`;
   /* v158: honest prices. price_local is in the site's own currency (C$ in Canada); real = posted by the network or your own billed
@@ -332,11 +366,11 @@
     else list = `<ol class="tl-list trp-stops">${p.stops.map((s, i) => stopCard(s, i, d)).join('')}</ol>`;
     const near = ch.near_destination || [];
     const nearHtml = near.length ? `<button type="button" class="card trp-near" data-act="near" aria-expanded="${T.nearOpen}">${I(fast(), 18)}<span>Near destination (${near.length})</span><span class="trp-nchev${T.nearOpen ? ' open' : ''}">${I(P.chev, 18)}</span></button>
-      ${T.nearOpen ? `<div class="card trp-nlist">${near.map(c => `<div class="trp-nrow"><b>${esc(c.name)}</b><small>${c.mi} mi from center · ${esc(netName(c.network_name) || 'Tesla Supercharger')}${c.stalls ? ` · ${plural(c.stalls, 'stall')}` : ''}${c.max_kw ? ` · ${c.max_kw} kW` : ''}</small></div>`).join('')}</div>` : ''}` : '';
+      ${T.nearOpen ? `<div class="card trp-nlist">${near.map(c => `<div class="trp-nrow">${netBadge({ ...c, network: c.network || (c.network_name ? undefined : 'tesla_supercharger') })}<div class="trp-nmain"><b>${esc(c.name)}</b><small>${c.mi} mi from center · ${esc(netName(c.network_name) || 'Tesla Supercharger')}${c.stalls ? ` · ${plural(c.stalls, 'stall')}` : ''}${c.max_kw ? ` · ${c.max_kw} kW` : ''}</small></div></div>`).join('')}</div>` : ''}` : '';
     const oth = ch.nacs_other || [];
     const othHtml = oth.length ? `<button type="button" class="card trp-near" data-act="nacs" aria-expanded="${T.nacsOpen}">${I(fast(), 18)}<span>Other NACS networks (${oth.length})</span><span class="trp-nchev${T.nacsOpen ? ' open' : ''}">${I(P.chev, 18)}</span></button>
       ${T.nacsOpen ? `<div class="card trp-nlist">${oth.map(o => { const est = o.price_real ? '' : '<small class="ftag">est</small>';
-        return `<div class="trp-nrow"><b>${esc(o.name)}</b><small>${esc([netName(o.network_name) || 'NACS network', 'NACS', o.stalls ? plural(o.stalls, 'stall') : '', o.max_kw ? `max ${o.max_kw} kW` : 'max kW unknown', o.near_destination ? 'near destination' : `mile ${Math.round(o.route_mile)}`].join(' · '))}</small><small>${cur$(o.price_cur)}${(+o.price_local).toFixed(o.price_local * 100 % 1 ? 3 : 2)}/kWh${est}${o.price_real ? ' posted by the network' : ''}${o.in_plan && o.in_plan.length ? ` · used in ${esc(o.in_plan.join(', '))}` : ''}</small></div>`; }).join('')}</div>` : ''}` : '';
+        return `<div class="trp-nrow">${netBadge(o)}<div class="trp-nmain"><b>${esc(o.name)}</b><small>${esc([netName(o.network_name) || 'NACS network', 'NACS', o.stalls ? plural(o.stalls, 'stall') : '', o.max_kw ? `max ${o.max_kw} kW` : 'max kW unknown', o.near_destination ? 'near destination' : `mile ${Math.round(o.route_mile)}`].join(' · '))}</small><small>${cur$(o.price_cur)}${(+o.price_local).toFixed(o.price_local * 100 % 1 ? 3 : 2)}/kWh${est}${o.price_real ? ' posted by the network' : ''}${o.in_plan && o.in_plan.length ? ` · used in ${esc(o.in_plan.join(', '))}` : ''}</small></div></div>`; }).join('')}</div>` : ''}` : '';
     const netf = `<div class="trp-netf" role="group" aria-label="Charging networks">${[['all', 'All NACS networks'], ['sc', 'Superchargers only']].map(([k, l]) => `<button type="button" class="trp-tog${(ex.nets || 'all') === k ? ' on' : ''}" data-nets="${k}" aria-pressed="${(ex.nets || 'all') === k}">${l}</button>`).join('')}</div>`;
     const nlr = ch.nlr || {};
     const note = ch.nets === 'sc' ? 'Tesla Superchargers only (supercharge.info).' : nlr.state === 'waiting_key' ? 'Third-party NACS stations: waiting on the NLR station-search key. Superchargers from supercharge.info.'
