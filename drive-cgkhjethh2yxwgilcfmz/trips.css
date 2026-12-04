@@ -660,10 +660,9 @@
   .trp-suggwx{gap:10px}
 }
 
-/* v170: always a 5-day strip; compact chips (weekday labels hidden) so five highs fit */
-.trp-slist .trp-suggwx{gap:6px;flex-wrap:wrap}
-.trp-slist .trp-suggd small{display:none}
-.trp-slist .trp-suggd{gap:2px}
-@media (max-width:374px){
-  .trp-slist .trp-suggwx{gap:4px}
-}
+/* v171: always a 7-day strip on one line; compact chips with a tiny weekday initial */
+.trp-slist .trp-suggwx{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;flex-wrap:nowrap}
+.trp-slist .trp-suggd{flex-direction:column;align-items:center;gap:1px;line-height:1.1}
+.trp-slist .trp-suggd small{display:block;font-size:10px;color:var(--mut)}
+.trp-slist .trp-suggd b{font-size:12px}
+.trp-slist .trp-suggd .trp-wico,.trp-slist .trp-suggd .trp-wico svg{width:16px;height:16px}

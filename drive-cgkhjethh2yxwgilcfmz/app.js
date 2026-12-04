@@ -1789,10 +1789,9 @@ function loadAutos() {
   try { cached = JSON.parse(localStorage.getItem('ht_auto_srv') || 'null'); } catch (e) { cached = null; }
   if (cached && Array.isArray(cached.cards)) { AUTO.srv = cached; AUTO.features = cached.cards; }
   else AUTO.features = AUTO_DEFAULTS.map(f => ({ ...f, triggers: f.triggers.slice() }));
-  const f = localStorage.getItem('ht_auto_filter');
-  AUTO.filter = AUTO_CATS.includes(f) ? f : 'All';
+  AUTO.filter = 'All';  /* v171: category filter row removed; always show all */
+  try { localStorage.removeItem('ht_auto_filter'); } catch (e) {}
 }
-function saveAutos() { try { localStorage.setItem('ht_auto_filter', AUTO.filter); } catch (e) {} }
 function applyAutoState(st) {
   if (!st || !Array.isArray(st.cards)) return;
   AUTO.srv = st; AUTO.features = st.cards; AUTO.err = '';
@@ -1927,26 +1926,18 @@ function autoToolbar() {
   </div>`;
 }
 function autoListHTML() {
-  const counts = { All: AUTO.features.length };
-  AUTO_CATS.forEach(c => { counts[c] = AUTO.features.filter(f => f.cat === c).length; });
-  const tabs = ['All', ...AUTO_CATS].map(item => {
-    const on = AUTO.filter === item ? ' on' : '';
-    const dot = item === 'All' ? '' : `<span class="auto-dot" style="background:${AUTO_COLOR[item]}"></span>`;
-    return `<button type="button" class="auto-cat${on}" data-cat="${esc(item)}">${dot}${esc(item)} ${counts[item] || 0}</button>`;
-  }).join('');
-  const cats = AUTO.filter === 'All' ? AUTO_CATS : AUTO_CATS.filter(c => c === AUTO.filter);
+  const cats = AUTO_CATS;
   let body = '';
   cats.forEach(cat => {
     const items = AUTO.features.filter(f => f.cat === cat);
     if (!items.length) return;
     body += `<h2 class="auto-sec" style="color:${AUTO_COLOR[cat]}">${esc(cat)}</h2><div class="auto-list">${items.map(f => autoCardHTML(f, AUTO.open === f.id)).join('')}</div>`;
   });
-  if (!body) body = '<div class="empty">No automations in this category.</div>';
+  if (!body) body = '<div class="empty">No automations yet.</div>';
   return `<div id="auto-root">
     ${autoMaster()}
     ${autoPushPrompt()}
     ${AUTO.err ? `<p class="auto-err">${esc(AUTO.err)}</p>` : ''}
-    <div class="auto-cats">${tabs}</div>
     ${autoToolbar()}
     ${body}
   </div>`;
@@ -2094,8 +2085,6 @@ function handleAutoClick(e) {
     if (a === 'push-on') { void autoEnablePush(); return; }
     if (a === 'review') { void openApproval(tool.dataset.aid); return; }
   }
-  const catBtn = e.target.closest('.auto-cat');
-  if (catBtn) { AUTO.filter = catBtn.dataset.cat || 'All'; saveAutos(); renderAutomation(); return; }
   if (e.target.closest('.auto-add')) { AUTO.editing = '__new__'; AUTO.open = null; AUTO.editErr = ''; renderAutomation(); return; }
   const sw = e.target.closest('.auto-sw');
   if (sw) {

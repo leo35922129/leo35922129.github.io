@@ -150,7 +150,7 @@
     const start = (ex.start && ex.start > today) ? ex.start : today;
     const out = [];
     const d0 = new Date(start + 'T12:00');
-    for (let i = 0; i < 5; i++) out.push(iso(new Date(d0.getTime() + i * 864e5)));
+    for (let i = 0; i < 7; i++) out.push(iso(new Date(d0.getTime() + i * 864e5)));
     return out;
   }
   function suggKey(s) { return (+s.lat).toFixed(4) + ',' + (+s.lon).toFixed(4); }
@@ -229,7 +229,7 @@
       const best = bestDay(s, wx, dates);
       const strip = days.length ? `<span class="trp-suggwx">${days.map(d => {
         const on = best && d.date === best.date ? ' on' : '';
-        return `<span class="trp-suggd${on}" title="${esc((WX(d.code) || '') + (d.hi != null ? ' ' + Math.round(d.hi) + '°' : ''))}">${wxIco(d.code)}<b>${d.hi != null ? Math.round(d.hi) + '°' : '–'}</b><small>${esc(dlabel(d.date, { weekday: 'short' }))}</small></span>`;
+        return `<span class="trp-suggd${on}" title="${esc((WX(d.code) || '') + (d.hi != null ? ' ' + Math.round(d.hi) + '°' : ''))}">${wxIco(d.code)}<b>${d.hi != null ? Math.round(d.hi) + '°' : '–'}</b><small>${esc(dlabel(d.date, { weekday: 'short' }).slice(0, 1))}</small></span>`;
       }).join('')}</span>` : (T.suggWxBusy ? '<span class="trp-suggwx mut">Weather…</span>' : '');
       return `<button type="button" class="trp-suggrow" data-sugg="${esc(s.label)}" aria-label="${esc(s.label)}, ${esc(fmtMin(s.minutes))} from Home">
         <span class="trp-suggpin">${I(P.pin, 18)}</span>
