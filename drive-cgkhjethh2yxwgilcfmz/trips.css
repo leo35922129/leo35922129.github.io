@@ -660,13 +660,10 @@
   .trp-suggwx{gap:10px}
 }
 
-/* v169: weather window toggle and compact 5-day chips */
-.auto-cats.trp-suggwin{margin:0 2px 10px;padding:0;gap:4px;overflow:visible}
-.trp-suggwin .auto-cat{flex:1 1 0;justify-content:center;padding:7px 8px;cursor:pointer;min-width:0}
-.trp-slist-5 .trp-suggwx{gap:6px;flex-wrap:wrap}
-.trp-slist-5 .trp-suggd small{display:none}
-.trp-slist-5 .trp-suggd{gap:2px}
-.trp-suggd em{font-style:normal;color:var(--mut);font-size:var(--fs-cap);white-space:nowrap}
+/* v170: always a 5-day strip; compact chips (weekday labels hidden) so five highs fit */
+.trp-slist .trp-suggwx{gap:6px;flex-wrap:wrap}
+.trp-slist .trp-suggd small{display:none}
+.trp-slist .trp-suggd{gap:2px}
 @media (max-width:374px){
-  .trp-slist-5 .trp-suggwx{gap:4px}
+  .trp-slist .trp-suggwx{gap:4px}
 }
