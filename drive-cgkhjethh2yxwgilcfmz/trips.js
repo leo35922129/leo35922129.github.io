@@ -131,8 +131,28 @@
     {label:'Pittsburgh, PA',lat:40.44062,lon:-79.99589,minutes:357,miles:315.8},
     {label:'Indianapolis, IN',lat:39.76838,lon:-86.15804,minutes:368,miles:308.3}
   ];
-  const SUG_WX_KEY = 'ht_trips_sugg_wx', SUG_WX_TTL = 4 * 3600 * 1000;
+  const SUG_WX_KEY = 'ht_trips_sugg_wx_v2', SUG_WX_TTL = 4 * 3600 * 1000;
+  const SUG_WIN_KEY = 'ht_trips_sugg_days';
   T.suggWx = T.suggWx || null; T.suggWxBusy = T.suggWxBusy || false; T.suggWxErr = T.suggWxErr || '';
+  function readSuggWin() {
+    try { const v = localStorage.getItem(SUG_WIN_KEY); if (v === 'tomorrow' || v === '5' || v === '3') return v; } catch (e) {}
+    return '3';
+  }
+  if (!T.suggWin) T.suggWin = readSuggWin();
+  function setSuggWin(v) {
+    if (v !== 'tomorrow' && v !== '5' && v !== '3') v = '3';
+    T.suggWin = v;
+    try { localStorage.setItem(SUG_WIN_KEY, v); } catch (e) {}
+  }
+  function detroitToday() {
+    try { return new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Detroit', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date()); }
+    catch (e) { return iso(new Date()); }
+  }
+  function tomorrowISO() {
+    const t = new Date(detroitToday() + 'T12:00:00');
+    t.setDate(t.getDate() + 1);
+    return iso(t);
+  }
   function wxTier(code) {
     if (code == null) return 9;
     if (code <= 1) return 0;          /* clear / mainly clear */
@@ -141,11 +161,14 @@
     return 3;                         /* rain, snow, storms */
   }
   function suggDates() {
-    const today = iso(new Date());
+    const win = T.suggWin || readSuggWin();
+    if (win === 'tomorrow') return [tomorrowISO()];
+    const n = win === '5' ? 5 : 3;
+    const today = detroitToday();
     const start = (ex.start && ex.start > today) ? ex.start : today;
     const out = [];
     const d0 = new Date(start + 'T12:00');
-    for (let i = 0; i < 3; i++) out.push(iso(new Date(d0.getTime() + i * 864e5)));
+    for (let i = 0; i < n; i++) out.push(iso(new Date(d0.getTime() + i * 864e5)));
     return out;
   }
   function suggKey(s) { return (+s.lat).toFixed(4) + ',' + (+s.lon).toFixed(4); }
@@ -185,7 +208,7 @@
       const url = 'https://api.open-meteo.com/v1/forecast?' + new URLSearchParams({
         latitude: lats, longitude: lons,
         daily: 'weather_code,temperature_2m_max,precipitation_probability_max',
-        temperature_unit: 'fahrenheit', timezone: 'America/Detroit', forecast_days: '7'
+        temperature_unit: 'fahrenheit', timezone: 'America/Detroit', forecast_days: '16'
       });
       let r, j;
       for (let attempt = 0; attempt < 3; attempt++) {
@@ -217,6 +240,7 @@
   }
   function suggestHTML() {
     if (!T.suggWx && !T.suggWxBusy && !T.suggWxErr) void loadSuggWx(false);
+    const win = T.suggWin || readSuggWin();
     const dates = suggDates(), wx = T.suggWx;
     const rows = SUGGEST.slice().sort((a, b) => cmpSugg(a, b, wx, dates));
     const list = rows.map((s, i) => {
@@ -224,7 +248,8 @@
       const best = bestDay(s, wx, dates);
       const strip = days.length ? `<span class="trp-suggwx">${days.map(d => {
         const on = best && d.date === best.date ? ' on' : '';
-        return `<span class="trp-suggd${on}" title="${esc((WX(d.code) || '') + (d.hi != null ? ' ' + Math.round(d.hi) + '°' : ''))}">${wxIco(d.code)}<b>${d.hi != null ? Math.round(d.hi) + '°' : '–'}</b><small>${esc(dlabel(d.date, { weekday: 'short' }))}</small></span>`;
+        const cond = win === 'tomorrow' ? `<em>${esc(WX(d.code) || '')}</em>` : `<small>${esc(dlabel(d.date, { weekday: 'short' }))}</small>`;
+        return `<span class="trp-suggd${on}" title="${esc((WX(d.code) || '') + (d.hi != null ? ' ' + Math.round(d.hi) + '°' : ''))}">${wxIco(d.code)}<b>${d.hi != null ? Math.round(d.hi) + '°' : '–'}</b>${cond}</span>`;
       }).join('')}</span>` : (T.suggWxBusy ? '<span class="trp-suggwx mut">Weather…</span>' : '');
       return `<button type="button" class="trp-suggrow" data-sugg="${esc(s.label)}" aria-label="${esc(s.label)}, ${esc(fmtMin(s.minutes))} from Home">
         <span class="trp-suggpin">${I(P.pin, 18)}</span>
@@ -234,8 +259,11 @@
     const note = wx
       ? 'Drive times from Home (OSRM, no traffic). Weather: Open-Meteo, highs in °F.'
       : (T.suggWxErr ? 'Drive times from Home (OSRM, no traffic). Weather couldn’t be loaded, so the list is ordered by drive time.' : 'Drive times from Home (OSRM, no traffic).');
+    const tabs = [['tomorrow', 'Tomorrow'], ['3', '3 days'], ['5', '5 days']].map(([k, l]) =>
+      `<button type="button" class="auto-cat${win === k ? ' on' : ''}" data-suggwin="${k}" aria-pressed="${win === k}">${l}</button>`).join('');
     return `<div class="trp-sec">Suggestions</div>
-      <div class="card trp-slist">${list}</div>
+      <div class="auto-cats trp-suggwin" role="tablist" aria-label="Weather window">${tabs}</div>
+      <div class="card trp-slist trp-slist-${win === 'tomorrow' ? '1' : win}">${list}</div>
       <div class="trp-note">${esc(note)}</div>`;
   }
 
@@ -980,6 +1008,8 @@
   });
   window.handleTripsClick = function (e) {
     const t = e.target;
+    const winBtn = t.closest('[data-suggwin]');
+    if (winBtn) { setSuggWin(winBtn.dataset.suggwin); renderTrips(); return; }
     const sugg = t.closest('[data-sugg]');
     if (sugg) { const r = SUGGEST.find(x => x.label === sugg.dataset.sugg); if (r) { ex.dest = { label: r.label, lat: r.lat, lon: r.lon }; T.q = ''; T.results = []; save(); T.data = null; T.err = ''; void loadExplore(true); renderTrips(); } return; }
     const pick = t.closest('[data-pick]');
