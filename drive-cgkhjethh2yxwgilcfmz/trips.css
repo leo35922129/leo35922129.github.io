@@ -666,3 +666,6 @@
 .trp-slist .trp-suggd small{display:block;font-size:10px;color:var(--mut)}
 .trp-slist .trp-suggd b{font-size:12px}
 .trp-slist .trp-suggd .trp-wico,.trp-slist .trp-suggd .trp-wico svg{width:16px;height:16px}
+
+/* v173: sunny-day count on Explore suggestion cards */
+.trp-suggsun{color:var(--mut);font-size:var(--fs-cap);font-weight:var(--fw-reg);line-height:1.25;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}

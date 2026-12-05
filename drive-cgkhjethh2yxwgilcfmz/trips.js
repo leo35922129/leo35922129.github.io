@@ -164,11 +164,39 @@
     });
     return best;
   }
+  /* v173: rank by sunny days in the same 7-day window shown on the card.
+     Clear / mainly clear (codes 0–1) = 1; partly cloudy (code 2) = 0.5; else 0. */
+  function sunnyScore(s, wx, dates) {
+    const m = wx && wx[suggKey(s)];
+    if (!m) return 0;
+    let n = 0;
+    dates.forEach(d => {
+      const day = m[d]; if (!day) return;
+      const t = wxTier(day.code);
+      if (t === 0) n += 1;
+      else if (t === 1) n += 0.5;
+    });
+    return n;
+  }
+  function nextSunnyIdx(s, wx, dates) {
+    const m = wx && wx[suggKey(s)];
+    if (!m) return 99;
+    for (let i = 0; i < dates.length; i++) {
+      const day = m[dates[i]]; if (!day) continue;
+      if (wxTier(day.code) <= 1) return i;
+    }
+    return 99;
+  }
+  function sunnyLabel(n) {
+    if (!n) return 'No sunny days';
+    const s = n % 1 ? n.toFixed(1) : String(n);
+    return s + (n === 1 ? ' sunny day' : ' sunny days');
+  }
   function cmpSugg(a, b, wx, dates) {
     if (!wx) return a.minutes - b.minutes;
-    const ba = bestDay(a, wx, dates), bb = bestDay(b, wx, dates);
-    const ta = ba ? wxTier(ba.code) : 9, tb = bb ? wxTier(bb.code) : 9;
-    return ta - tb || a.minutes - b.minutes;
+    const sa = sunnyScore(a, wx, dates), sb = sunnyScore(b, wx, dates);
+    if (sa !== sb) return sb - sa;
+    return nextSunnyIdx(a, wx, dates) - nextSunnyIdx(b, wx, dates) || a.minutes - b.minutes;
   }
   function readSuggWxCache() {
     try {
@@ -227,13 +255,15 @@
     const list = rows.map((s, i) => {
       const days = dates.map(d => wx && wx[suggKey(s)] && wx[suggKey(s)][d]).filter(Boolean);
       const best = bestDay(s, wx, dates);
+      const sun = (wx && days.length) ? sunnyLabel(sunnyScore(s, wx, dates)) : '';
       const strip = days.length ? `<span class="trp-suggwx">${days.map(d => {
         const on = best && d.date === best.date ? ' on' : '';
         return `<span class="trp-suggd${on}" title="${esc((WX(d.code) || '') + (d.hi != null ? ' ' + Math.round(d.hi) + '°' : ''))}">${wxIco(d.code)}<b>${d.hi != null ? Math.round(d.hi) + '°' : '–'}</b><small>${esc(dlabel(d.date, { weekday: 'short' }).slice(0, 1))}</small></span>`;
       }).join('')}</span>` : (T.suggWxBusy ? '<span class="trp-suggwx mut">Weather…</span>' : '');
-      return `<button type="button" class="trp-suggrow" data-sugg="${esc(s.label)}" aria-label="${esc(s.label)}, ${esc(fmtMin(s.minutes))} from Home">
+      const aria = sun ? `${s.label}, ${fmtMin(s.minutes)} from Home, ${sun}` : `${s.label}, ${fmtMin(s.minutes)} from Home`;
+      return `<button type="button" class="trp-suggrow" data-sugg="${esc(s.label)}" aria-label="${esc(aria)}">
         <span class="trp-suggpin">${I(P.pin, 18)}</span>
-        <span class="trp-suggmain"><span class="trp-suggtop"><b>${esc(s.label)}</b><small>${esc(fmtMin(s.minutes))}</small></span>${strip}</span>
+        <span class="trp-suggmain"><span class="trp-suggtop"><b>${esc(s.label)}</b><small>${esc(fmtMin(s.minutes))}</small></span>${sun ? `<span class="trp-suggsun">${esc(sun)}</span>` : ''}${strip}</span>
       </button>`;
     }).join('');
     const note = wx
