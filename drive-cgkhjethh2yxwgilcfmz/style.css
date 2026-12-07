@@ -966,8 +966,11 @@ a.rp-src{
 .auto-runs .auto-act{margin:0 0 10px;font-size:var(--fs-body)}
 .auto-two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .auto-kv{list-style:none;margin:0 0 6px;padding:0;display:flex;flex-direction:column;gap:4px}
-.auto-kv li{display:flex;justify-content:space-between;gap:10px;font-size:var(--fs-body)}
-.auto-kv li span{color:var(--mut)}
+.auto-kv li{display:flex;justify-content:space-between;gap:10px;font-size:var(--fs-body);align-items:flex-start;flex-wrap:wrap}
+.auto-kv li span{color:var(--mut);min-width:0;flex:1}
+.auto-kv li b{flex:none;white-space:nowrap;text-align:right}
+/* v174: Smart Comfort next-run text can be long; stack Last/Next so it fits at 360/390 */
+.auto-card[data-id="smart-comfort"] .auto-two{grid-template-columns:1fr}
 .auto-master{background:var(--card);border-radius:var(--r-lg);padding:14px 12px 12px;margin:4px 0 10px;box-shadow:0 6px 18px rgba(0,0,0,.35)}
 .auto-master.paused{outline:1px solid var(--amb-line)}
 .auto-tools{display:flex;align-items:center;gap:8px;margin-top:12px;flex-wrap:wrap}

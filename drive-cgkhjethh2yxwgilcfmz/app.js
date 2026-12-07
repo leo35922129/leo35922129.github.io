@@ -1740,7 +1740,7 @@ function autoSvg(name, color, size=22){
   return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="${color||'currentColor'}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${AUTO_ICO[name]||''}</svg>`;
 }
 const AUTO_DEFAULTS = [
-  {id:"smart-comfort",cat:"Comfort",name:"Smart Comfort",icon:"comfort",on:true,action:"Precondition the cabin to 71°F, plus seat and steering wheel heat when it's cold. Skip if the weather is already mild.",triggers:["Daily forecast check","Weekday departure-to-work time","Weekday finish-work time"]},
+  {id:"smart-comfort",cat:"Comfort",name:"Smart Comfort",icon:"comfort",on:true,action:"Precondition the cabin to 71°F, plus seat and steering wheel heat when it's cold. Skip if the weather is already mild.",triggers:["45 min after you wake (Apple Watch)","When you leave work (iPhone location)"]},
   {id:"snow-ice",cat:"Comfort",name:"Snow & Ice Prep",icon:"snow",on:true,action:"Start max defrost and heat earlier than usual, and tell Lei if he should leave earlier.",triggers:["Overnight low below 32°F or snow in the forecast","30 min before weekday departure"]},
   {id:"nightly-lock",cat:"Security",name:"Nightly Lock Check",icon:"lock",on:true,action:"If the truck is unlocked, a window is open, or the tonneau is open, lock and close them — or ask Lei first.",triggers:["Every night at 10:00 PM"]},
   {id:"away-watch",cat:"Security",name:"Away Watch",icon:"away",on:false,action:"Turn on Sentry, send a daily status, and alert if battery drain looks unusual while Lei is traveling.",triggers:["Lei marks himself as traveling","Daily check-in at 8:00 AM"]},
@@ -1828,21 +1828,105 @@ function autoChips(f) {
   if (m) out.push(`<span class="auto-chip ${m[1]}">${m[0]}</span>`);
   return out.join('');
 }
+
+function hmToLabel(hm) {
+  if (!hm) return '';
+  const parts = String(hm).split(':').map(Number);
+  if (parts.length < 2 || Number.isNaN(parts[0]) || Number.isNaN(parts[1])) return '';
+  return new Date(2000, 0, 1, parts[0], parts[1]).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+}
+function hmMinus(hm, min) {
+  const parts = String(hm || '').split(':').map(Number);
+  if (parts.length < 2 || Number.isNaN(parts[0]) || Number.isNaN(parts[1])) return '';
+  let t = parts[0] * 60 + parts[1] - min;
+  t = ((t % (24 * 60)) + 24 * 60) % (24 * 60);
+  return String(Math.floor(t / 60)).padStart(2, '0') + ':' + String(t % 60).padStart(2, '0');
+}
+function scParamLabel(k, fallback) {
+  if (k === 'depart_1') return 'Fallback departure (no Watch data)';
+  if (k === 'depart_2') return 'Fallback leave-work time';
+  return fallback || k;
+}
+function scFallbackFire(f, which) {
+  const p = f.params || {};
+  const dep = which === 'morning' ? p.depart_1 : p.depart_2;
+  const lead = Number(p.lead_min || 0);
+  return dep ? hmToLabel(hmMinus(dep, lead)) : '';
+}
+function scTriggers(f) {
+  if (f.id !== 'smart-comfort') return f.triggers || [];
+  return ['45 min after you wake (Apple Watch)', 'When you leave work (iPhone location)'];
+}
+function scFootnote(f) {
+  if (f.id !== 'smart-comfort') return f.params_source || '';
+  if (f.params_source && /45 min after you wake/.test(f.params_source)) return f.params_source;
+  const fbM = scFallbackFire(f, 'morning') || '7:35 AM';
+  const fbE = scFallbackFire(f, 'evening') || '6:00 PM';
+  return 'Fallback times are the median of your last 30 weekday trips — edit if they are wrong. Morning starts 45 min after you wake, or at ' + fbM + ' with no Watch data. Evening starts when you leave work, or at ' + fbE + '. The iPhone shortcut also starts climate directly.';
+}
+function scNextParts(f) {
+  const t = f.today || {};
+  const mor = t.morning || {};
+  const eve = t.evening || {};
+  const fbM = scFallbackFire(f, 'morning');
+  const fbE = scFallbackFire(f, 'evening');
+  const evNote = fbE ? 'Then ' + fbE + ', when you leave work' : '';
+  if (mor.mode === 'hold' && !mor.ran && !mor.hold_expired) {
+    return { head: 'On hold, waiting for wake', sub: evNote, meta: 'On hold, waiting for wake' };
+  }
+  if (mor.hold_expired && !mor.ran) {
+    const head = f.next_run ? autoWhen(f.next_run.ts) : 'Morning hold ended';
+    const sub = f.next_run ? 'Morning hold ended — no morning run today' : 'No morning run today';
+    return { head, sub, meta: f.next_run ? ('Next ' + autoWhen(f.next_run.ts)) : 'Morning hold ended' };
+  }
+  if (mor.missed && !mor.ran) {
+    const missed = mor.start_hhmm ? ('The ' + hmToLabel(mor.start_hhmm) + ' start did not run') : 'Morning start missed';
+    if (f.next_run) return { head: autoWhen(f.next_run.ts), sub: missed, meta: 'Next ' + autoWhen(f.next_run.ts) };
+    return { head: 'Morning start missed', sub: missed, meta: 'Morning start missed' };
+  }
+  if (mor.mode === 'override' && mor.start_hhmm && !mor.ran && !mor.missed) {
+    const start = hmToLabel(mor.start_hhmm);
+    const wake = hmToLabel(mor.wake_hhmm || hmMinus(mor.start_hhmm, 45));
+    const sub = '45 min after wake at ' + wake;
+    return { head: start, sub, meta: start + ', ' + sub };
+  }
+  if (eve.now === 'pending') {
+    const head = f.next_run ? autoWhen(f.next_run.ts) : 'Next tick';
+    return { head, sub: 'When you leave work (on-demand)', meta: 'Next ' + head };
+  }
+  if (f.next_run) {
+    let sub = f.next_run.label || '';
+    if (/before leaving for work/i.test(sub) && !/override|wake/i.test(sub)) {
+      sub = fbM ? ('45 min after you wake · fallback ' + fbM) : '45 min after you wake (Apple Watch)';
+    } else if (/^before leaving work/i.test(sub) || /before leaving work · fallback/i.test(sub)) {
+      sub = fbE ? ('When you leave work · fallback ' + fbE) : 'When you leave work (iPhone location)';
+    }
+    if (eve.now === 'fired' && /fallback|leave work/i.test(sub || '') === false && !mor.mode) {
+      /* keep server label; mention evening already ran only when next is later */
+    }
+    return { head: autoWhen(f.next_run.ts), sub, meta: 'Next ' + autoWhen(f.next_run.ts) };
+  }
+  return { head: f.on ? '—' : 'Off', sub: '', meta: f.on ? 'Next —' : 'Off' };
+}
+
 function autoMetaLine(f) {
   if (!f.rule) return f.note ? `<div class="auto-meta">${esc(f.note)}</div>` : '';
   const last = f.last_run ? `Last ${esc(autoWhen(f.last_run.ts))} · ${esc(AUTO_STATUS[f.last_run.status] || f.last_run.status)}` : 'Last —';
-  const next = f.on && f.next_run ? `Next ${esc(autoWhen(f.next_run.ts))}` : (f.on ? 'Next —' : 'Off');
+  const next = f.id === 'smart-comfort' ? (f.on ? esc(scNextParts(f).meta) : 'Off')
+    : (f.on && f.next_run ? `Next ${esc(autoWhen(f.next_run.ts))}` : (f.on ? 'Next —' : 'Off'));
   return `<div class="auto-meta"><span>${last}</span><span class="dot">•</span><span>${next}</span></div>`;
 }
 function autoParamText(f) {
   const sch = f.params_schema || {};
   const ks = Object.keys(sch);
   if (!ks.length) return '';
+  const note = f.id === 'smart-comfort' ? scFootnote(f) : (f.params_source || '');
   return `<div class="auto-lab">Settings:</div><ul class="auto-kv">${ks.map(k => {
     let v = (f.params || {})[k];
     if (sch[k].type === 'time' && v) { const [h, m] = v.split(':').map(Number); v = new Date(2000, 0, 1, h, m).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }); }
-    return `<li><span>${esc(sch[k].label)}</span><b>${esc(v)}</b></li>`;
-  }).join('')}</ul>${f.params_source ? `<p class="auto-small">${esc(f.params_source)}</p>` : ''}`;
+    const lab = f.id === 'smart-comfort' ? scParamLabel(k, sch[k].label) : sch[k].label;
+    return `<li><span>${esc(lab)}</span><b>${esc(v)}</b></li>`;
+  }).join('')}</ul>${note ? `<p class="auto-small">${esc(note)}</p>` : ''}`;
 }
 function autoRunsBlock(f) {
   if (!f.rule) return f.note ? `<p class="auto-small">${esc(f.note)}</p>` : '';
@@ -1851,12 +1935,19 @@ function autoRunsBlock(f) {
     : (f.mode === 'live' ? 'Runs on its own (climate, seat and wheel heat only).' : 'Dry run: decides and alerts you, but sends nothing to the truck.');
   const cmds = (f.command_labels || []).length ? `<div class="auto-lab">Can send:</div><p class="auto-act">${esc(f.command_labels.join(', '))}${f.klass === 'ask' ? ' (each needs your approval)' : ''}</p>` : '';
   const lr = f.last_run;
+  let nextHtml;
+  if (f.id === 'smart-comfort') {
+    if (!f.on) nextHtml = 'Off';
+    else { const n = scNextParts(f); nextHtml = `${esc(n.head)}${n.sub ? `<br><span class="auto-small">${esc(n.sub)}</span>` : ''}`; }
+  } else {
+    nextHtml = f.on && f.next_run ? `${esc(autoWhen(f.next_run.ts))}<br><span class="auto-small">${esc(f.next_run.label || '')}</span>` : (f.on ? '—' : 'Off');
+  }
   return `<div class="auto-runs">
     <div class="auto-lab">Mode:</div><p class="auto-act">${esc(modeTxt)}</p>
     ${cmds}
     <div class="auto-two">
       <div><div class="auto-lab">Last run</div><p class="auto-act">${lr ? `${esc(autoWhen(lr.ts))} · ${esc(AUTO_STATUS[lr.status] || lr.status)}<br><span class="auto-small">${esc(lr.reason || '')}</span>` : 'Not yet'}</p></div>
-      <div><div class="auto-lab">Next run</div><p class="auto-act">${f.on && f.next_run ? `${esc(autoWhen(f.next_run.ts))}<br><span class="auto-small">${esc(f.next_run.label || '')}</span>` : (f.on ? '—' : 'Off')}</p></div>
+      <div><div class="auto-lab">Next run</div><p class="auto-act">${nextHtml}</p></div>
     </div>
     ${autoParamText(f)}
   </div>`;
@@ -1881,7 +1972,8 @@ function autoCardHTML(f, expanded) {
         ${autoToken() ? `<button type="button" class="auto-pen" aria-label="Edit">${autoSvg('pencil', '#e9edf2', 18)}</button>` : ''}
       </div>
       <div class="auto-lab">Trigger:</div>
-      <ol>${(f.triggers || []).map(t => `<li>${esc(t)}</li>`).join('')}</ol>
+      <ol>${scTriggers(f).map(t => `<li>${esc(t)}</li>`).join('')}</ol>
+      ${f.id === 'smart-comfort' ? '<p class="auto-small">The iPhone shortcut also starts climate directly.</p>' : ''}
       ${autoRunsBlock(f)}
     </div>` : `<div class="auto-preview">${esc(f.action)}</div>${autoMetaLine(f)}`}
   </article>`;
@@ -1974,11 +2066,12 @@ function autoTriggerRow(i, value) {
 }
 function autoEditHTML(f) {
   const isNew = !f.id || String(f.id).startsWith('new-');
-  const triggers = (f.triggers && f.triggers.length) ? f.triggers : [''];
+  const triggers = (f.id === 'smart-comfort' ? scTriggers(f) : (f.triggers && f.triggers.length) ? f.triggers : ['']);
   const sch = f.params_schema || {};
   const params = Object.keys(sch).map(k => {
     const s = sch[k], v = (f.params || {})[k];
-    return `<label><span>${esc(s.label)}</span><input data-param="${esc(k)}" type="${s.type === 'time' ? 'time' : 'number'}"${s.type === 'int' ? ` min="${s.min}" max="${s.max}" inputmode="numeric"` : ''} value="${esc(v)}"></label>`;
+    const lab = f.id === 'smart-comfort' ? scParamLabel(k, s.label) : s.label;
+    return `<label><span>${esc(lab)}</span><input data-param="${esc(k)}" type="${s.type === 'time' ? 'time' : 'number'}"${s.type === 'int' ? ` min="${s.min}" max="${s.max}" inputmode="numeric"` : ''} value="${esc(v)}"></label>`;
   }).join('');
   return `<div class="auto-edit" data-id="${esc(f.id || '')}" data-new="${isNew ? '1' : '0'}">
     <label><span>Name</span><input id="auto-name" value="${esc(f.name || '')}" placeholder="Name"></label>
