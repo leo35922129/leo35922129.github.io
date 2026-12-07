@@ -226,9 +226,9 @@
       const r = s.ram, d = s.disk, n = s.net || {};
       const pct = (u, t) => t ? `${Math.round(u / t * 100)}%` : '';
       const rows = [];
-      if (r) rows.push(row('Memory (RAM)', `used = total − available · plan ${P.ram_gib} GiB`, `${gib(r.used)} / ${gib(r.total)} GiB`, pct(r.used, r.total)));
+      if (r) rows.push(row('Memory (RAM)', `total − available · plan ${P.ram_gib} GiB`, `${gib(r.used)} / ${gib(r.total)} GiB`, pct(r.used, r.total)));
       if (d) rows.push(row('Disk', `plan ${P.disk_gib} GiB SSD`, `${gib(d.used, 1)} / ${gib(d.total, 1)} GiB`, pct(d.used, d.total)));
-      if (n.tx_month != null) rows.push(row(`Outbound in ${mon}`, `sent by the server · ${P.transfer_gib.toLocaleString('en-US')} GiB included a month${n.month_est ? ` · <span class="su-est">est.</span>` : ''}`, `${gib(n.tx_month)} GiB`, 'included'));
+      if (n.tx_month != null) rows.push(row(`Outbound in ${mon}${n.month_est ? ' <span class="su-est">est.</span>' : ''}`, `${P.transfer_gib.toLocaleString('en-US')} GiB included a month${n.month_est ? ` · ${e(mon)} 1 baseline from DigitalOcean's bandwidth graph` : ''}`, `${gib(n.tx_month)} GiB`, 'included'));
       if (n.tx_since_boot != null) rows.push(row('Outbound since boot', `server running since ${e(bootDay(s.boot_ts))}`, `${gib(n.tx_since_boot)} GiB`, ''));
       usage = `<section class="dr-card">
         ${D.cardHd(I.chart, 'var(--acc)', 'Live usage', s.as_of ? e(timeET(s.as_of)) : '')}
@@ -236,7 +236,7 @@
       </section>`;
     }
     return secHd('Server (DigitalOcean)', `${mon}`) + cost + usage +
-      `<p class="su-foot">Plan and backup status checked with DigitalOcean's API on ${e(shortD(P.checked))}, ${e(P.checked.slice(0, 4))}. Usage is read on the server itself (memory, disk and network counters), with no extra API calls. Outbound transfer over ${P.transfer_gib.toLocaleString('en-US')} GiB a month costs about $${P.transfer_overage_per_gib.toFixed(2)} per GiB.</p>`;
+      `<p class="su-foot">Plan and backup status checked with DigitalOcean's API on ${e(shortD(P.checked))}, ${e(P.checked.slice(0, 4))}. Usage is read on the server itself (memory, disk and network counters), with no extra API calls.${s && s.net && s.net.month_est ? ` Monthly outbound is estimated: the counter at ${e(mon)} 1 was worked out from DigitalOcean's bandwidth graph.` : ''} Outbound transfer over ${P.transfer_gib.toLocaleString('en-US')} GiB a month costs about $${P.transfer_overage_per_gib.toFixed(2)} per GiB.</p>`;
   }
 
   /* ---------- Daily time ---------- */
