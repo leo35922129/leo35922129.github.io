@@ -169,6 +169,7 @@ function paintControlHome(main){
           <span class="ctl-chev" aria-hidden="true">${ICONS.chev}</span>
         </button>
       </div>
+      ${ctlNotesHtml(st)}
       ${ctlRefreshRow(fresh, live + (srcParts.length > 1 ? ' · ' + srcParts.slice(1).join(' · ') : ''))}
       <div id="ctl-loc-slot"></div>
     </section>
@@ -206,6 +207,7 @@ function paintControlHome(main){
 
   `;
   mountCtlLoc();
+  void ctlWxLoad();
   clearWake();
   if (CONTROL.confirm) paintConfirm();
   if (typeof S !== 'undefined' && S.mode === 'control' && ctlReady() && !CONTROL._statusOnce && !CONTROL.busy && !CONTROL.refreshing) {
@@ -1504,3 +1506,154 @@ function uninstallCtlMock(){
 }
 window.installCtlMock = installCtlMock;
 window.uninstallCtlMock = uninstallCtlMock;
+
+/* v176: status-card notes (Control > status card). At most two short lines:
+   1) weather (rain / snow heads-up, cold overnight lowering range -> plug in) from Open-Meteo, free, no key;
+   2) weekend: DTE D1.11 has no 3-7 PM peak on Sat/Sun (the app's rates.py also treats only Mon-Fri as peak; D1.11 has no holiday exception).
+   Real forecast data only; a note is hidden when it does not apply, and weather failures are silent. Cached in localStorage for 1 h. */
+const CTLWX = { data: null, at: 0, busy: false, failAt: 0 };
+const CTLWX_KEY = 'ht_ctl_wx_v1', CTLWX_TTL = 3600e3, CTLWX_STALE = 6 * 3600e3, CTLWX_BACKOFF = 600e3;
+const CTLWX_HOME = { lat: 42.7, lon: -83.2 };   /* metro Detroit, 0.1° grid */
+const CTLWX_AWAY_KM = 60;                       /* truck farther than this from home: hide weather notes */
+const CTLWX_COLD_F = 25;                        /* overnight low at or below this trims range enough to mention */
+const CTLWX_POP = 50;                           /* hourly precipitation probability needed */
+const CTLNOTE_IC = {
+  rain: '<path d="M7.5 14.5a4 4 0 0 1-.6-7.9A5.5 5.5 0 0 1 17.6 8a3.3 3.3 0 0 1 .2 6.5"/><path d="m9 17-1 2.4M13 17l-1 2.4M17 17l-1 2.4"/>',
+  snow: '<path d="M12 3v18M4.6 7.5l14.8 9M19.4 7.5l-14.8 9"/><path d="m9.5 4.5 2.5 2 2.5-2M9.5 19.5l2.5-2 2.5 2"/>',
+  cold: '<path d="M10 14.5V5.5a2 2 0 0 1 4 0v9a4 4 0 1 1-4 0z"/><path d="M12 9v6.5"/>',
+  cal: '<rect x="4" y="5.5" width="16" height="14.5" rx="2.5"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/>'
+};
+function ctlDetNow() {
+  try {
+    const m = window.HT_NOTES_MOCK && window.HT_NOTES_MOCK.now;   /* 'YYYY-MM-DDTHH' (test hook; unset in normal use) */
+    let date, hour;
+    if (m) { date = m.slice(0, 10); hour = +m.slice(11, 13); }
+    else {
+      const p = {};
+      new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Detroit', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', hourCycle: 'h23' })
+        .formatToParts(new Date()).forEach(x => { p[x.type] = x.value; });
+      date = p.year + '-' + p.month + '-' + p.day; hour = +p.hour % 24;
+    }
+    const d = new Date(date + 'T12:00:00Z');
+    const tom = new Date(d.getTime() + 864e5).toISOString().slice(0, 10);
+    return { date, hour, dow: d.getUTCDay(), tom };
+  } catch (e) { return null; }
+}
+function ctlWxRead() {
+  try {
+    const j = JSON.parse(localStorage.getItem(CTLWX_KEY) || 'null');
+    if (j && j.at && Array.isArray(j.hours) && Date.now() - j.at < CTLWX_STALE) return j;
+  } catch (e) {}
+  return null;
+}
+function ctlWxHours() {
+  const mk = window.HT_NOTES_MOCK && window.HT_NOTES_MOCK.hours;
+  if (mk) return mk;
+  return CTLWX.data && Date.now() - CTLWX.at < CTLWX_STALE ? CTLWX.data : null;
+}
+async function ctlWxLoad() {
+  try {
+    if (window.HT_NOTES_MOCK || CTLWX.busy || typeof S === 'undefined' || S.mode !== 'control' || document.hidden) return;
+    if (!CTLWX.data) { const c = ctlWxRead(); if (c) { CTLWX.data = c.hours; CTLWX.at = c.at; } }
+    const now = Date.now();
+    if (CTLWX.data && now - CTLWX.at < CTLWX_TTL) return;
+    if (CTLWX.failAt && now - CTLWX.failAt < CTLWX_BACKOFF) return;
+    CTLWX.busy = true;
+    const url = 'https://api.open-meteo.com/v1/forecast?' + new URLSearchParams({
+      latitude: CTLWX_HOME.lat, longitude: CTLWX_HOME.lon, hourly: 'temperature_2m,precipitation_probability,weather_code',
+      temperature_unit: 'fahrenheit', timezone: 'America/Detroit', forecast_days: '2'
+    });
+    const r = await fetch(url);
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    const j = await r.json(), h = j && j.hourly;
+    if (!h || !Array.isArray(h.time) || !h.time.length) throw new Error('bad weather');
+    const hours = h.time.map((t, i) => ({ t, temp: h.temperature_2m && h.temperature_2m[i], pop: h.precipitation_probability && h.precipitation_probability[i], code: h.weather_code && h.weather_code[i] }));
+    CTLWX.data = hours; CTLWX.at = Date.now(); CTLWX.failAt = 0;
+    try { localStorage.setItem(CTLWX_KEY, JSON.stringify({ at: CTLWX.at, hours })); } catch (e) {}
+  } catch (e) {
+    CTLWX.failAt = Date.now();
+  } finally {
+    CTLWX.busy = false;
+    try { ctlNotesRefreshDom(); } catch (e) {}
+  }
+}
+function ctlWxAway() {
+  const d = (typeof CTLLOC !== 'undefined') && CTLLOC.data;
+  if (!d || d.lat == null || d.lon == null || isNaN(+d.lat) || isNaN(+d.lon)) return false;
+  const rad = Math.PI / 180, dLat = (d.lat - CTLWX_HOME.lat) * rad, dLon = (d.lon - CTLWX_HOME.lon) * rad;
+  const a = Math.sin(dLat / 2) ** 2 + Math.cos(CTLWX_HOME.lat * rad) * Math.cos(d.lat * rad) * Math.sin(dLon / 2) ** 2;
+  return 6371 * 2 * Math.asin(Math.sqrt(a)) > CTLWX_AWAY_KM;
+}
+function ctlPrecipKind(code) {
+  if (code == null) return null;
+  if ((code >= 71 && code <= 77) || code === 85 || code === 86) return 'snow';
+  if (code === 56 || code === 57 || code === 66 || code === 67) return 'ice';
+  if (code >= 95 && code <= 99) return 'storm';
+  if ((code >= 51 && code <= 65) || (code >= 80 && code <= 82)) return 'rain';
+  return null;
+}
+const CTLWX_RANK = { snow: 4, ice: 3, storm: 2, rain: 1 };
+function ctlPrecip(hours, from, to) {
+  let kind = null, pop = 0;
+  hours.forEach(h => {
+    if (h.t < from || h.t > to || h.pop == null || h.pop < CTLWX_POP) return;
+    const k = ctlPrecipKind(h.code); if (!k) return;
+    if (!kind || CTLWX_RANK[k] > CTLWX_RANK[kind]) kind = k;
+    if (h.pop > pop) pop = h.pop;
+  });
+  return kind ? { kind, pop } : null;
+}
+function ctlWxNote(st, now, hours) {
+  const p2 = n => String(n).padStart(2, '0');
+  const nowKey = now.date + 'T' + p2(now.hour) + ':00';
+  /* precipitation: rest of today (until 10 PM), else tomorrow's waking hours */
+  let pr = null, when = '';
+  if (now.hour < 21) { pr = ctlPrecip(hours, nowKey, now.date + 'T22:00'); when = 'later today'; }
+  if (!pr) { pr = ctlPrecip(hours, now.tom + 'T06:00', now.tom + 'T22:00'); when = 'tomorrow'; }
+  /* overnight low: 8 PM tonight to 8 AM */
+  const early = now.hour < 8;
+  const from = (early || now.hour >= 20) ? nowKey : now.date + 'T20:00';
+  const to = (early ? now.date : now.tom) + 'T08:00';
+  let low = null;
+  hours.forEach(h => { if (h.t >= from && h.t <= to && h.temp != null && !isNaN(+h.temp)) low = low == null ? +h.temp : Math.min(low, +h.temp); });
+  low = low == null ? null : Math.round(low);
+  const plugged = st && st.plugged_in;
+  let cold = low != null && low <= CTLWX_COLD_F && plugged !== true;
+  const plug = cold && plugged === false;
+  const lbl = { snow: 'Snow', ice: 'Freezing rain', storm: 'Storms', rain: 'Rain' };
+  let text = '', ic = 'cold';
+  if (pr) {
+    ic = pr.kind === 'snow' || pr.kind === 'ice' ? 'snow' : 'rain';
+    const P = `${lbl[pr.kind]} ${when}, ${Math.round(pr.pop)}% chance`;
+    if (cold) text = `${P}. Low of ${low}°F overnight cuts range${plug ? ': plug in tonight.' : '.'}`;
+    else text = `${P}.` + (pr.kind === 'snow' || pr.kind === 'ice' ? ' Allow extra drive time.' : '');
+  } else if (cold) {
+    text = `Low of ${low}°F overnight cuts range${plug ? '. Plug in tonight.' : '.'}`;
+  }
+  return text ? { ic, text } : null;
+}
+function ctlNotes(st) {
+  const out = [];
+  try {
+    const now = ctlDetNow(); if (!now) return out;
+    const hours = ctlWxHours();
+    if (hours && !ctlWxAway()) { const w = ctlWxNote(st, now, hours); if (w) out.push(w); }
+    if (now.dow === 0 || now.dow === 6) out.push({ ic: 'cal', text: 'Weekend: no 3–7 PM peak rate, so any charge time costs the same.' });
+  } catch (e) {}
+  return out.slice(0, 2);
+}
+function ctlNotesHtml(st) {
+  try {
+    const n = ctlNotes(st); if (!n.length) return '';
+    return `<div class="ctl-notes" id="ctl-notes">${n.map(x => `<div class="ctl-note"><span class="ic">${ctlIco(CTLNOTE_IC[x.ic] || '')}</span><span class="t">${ctlEsc(x.text)}</span></div>`).join('')}</div>`;
+  } catch (e) { return ''; }
+}
+function ctlNotesRefreshDom() {
+  if (typeof S === 'undefined' || S.mode !== 'control' || CONTROL.view !== 'home') return;
+  const st = ctlView(CONTROL.st || {}), html = ctlNotesHtml(st), cur = document.getElementById('ctl-notes');
+  if (cur) { if (html) cur.outerHTML = html; else cur.remove(); return; }
+  if (!html) return;
+  const row = document.querySelector('.ctl-status .ctl-refresh');
+  if (row) row.insertAdjacentHTML('beforebegin', html);
+}
+window.ctlNotesRefreshDom = ctlNotesRefreshDom;

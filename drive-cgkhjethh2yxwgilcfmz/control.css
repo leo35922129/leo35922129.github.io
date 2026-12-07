@@ -303,3 +303,10 @@
 .ctl-q.fail{color:var(--red);background:var(--red-soft)}
 .ctl-q-retry{border:0;background:transparent;color:var(--acc);font:inherit;font-weight:500;padding:0 0 0 4px;min-height:20px}
 .ctl-btn.pending .nm,.ctl-rbtn.pending .nm{display:flex;align-items:center;flex-wrap:wrap;gap:0}
+/* v176: status-card notes (weather + weekend rate): at most two quiet lines under the chips */
+.ctl-notes{display:flex;flex-direction:column;gap:6px;margin:8px 0 0}
+.ctl-note{display:flex;align-items:flex-start;gap:8px;background:var(--card2);border-radius:var(--r-md);padding:8px 10px;color:var(--tx);font-size:var(--fs-cap);line-height:1.35}
+.ctl-note .ic{flex:none;display:flex;width:16px;height:16px;margin-top:1px;color:var(--acc-tx)}
+.ctl-note .ic svg{width:16px;height:16px;display:block}
+.ctl-note .t{min-width:0;overflow-wrap:anywhere}
+
