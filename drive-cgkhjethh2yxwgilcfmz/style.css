@@ -1128,3 +1128,19 @@ a.rp-src{
    Scrolling itself (wheel, trackpad, touch, keyboard) is unchanged. */
 html, body, * { scrollbar-width: none; -ms-overflow-style: none; }
 html::-webkit-scrollbar, body::-webkit-scrollbar, *::-webkit-scrollbar { display: none; width: 0; height: 0; background: transparent; }
+
+/* v176: Tesla login renewal status on the System > "Keep Tesla login fresh" card (approval 9e19d38c30d4eae6) */
+.lr-box{margin:10px 0 0;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.045);border:1px solid var(--line)}
+.auto-body .lr-box{margin-top:12px}
+.lr-box.lr-warn{border-color:var(--amb-line);background:var(--amb-soft)}
+.lr-box.lr-bad{border-color:var(--red-line);background:var(--red-soft)}
+.lr-h{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+.lr-h .auto-lab{margin-bottom:0}
+.lr-two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.lr-two .auto-act{margin:0;font-size:var(--fs-cap);line-height:1.35}
+.lr-badtx{color:var(--red)}
+.lr-msg{margin:8px 0 0;font-size:var(--fs-cap);line-height:1.35}
+.lr-warn .lr-msg{color:var(--amb)}
+.lr-bad .lr-msg{color:var(--red)}
+.lr-box .auto-small{margin:6px 0 0}
+@media (max-width:340px){.lr-two{grid-template-columns:1fr}}

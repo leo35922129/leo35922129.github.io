@@ -1962,6 +1962,103 @@ function autoRunsBlock(f) {
     ${autoParamText(f)}
   </div>`;
 }
+/* ---- v176: Tesla login renewal status on the System > "Keep Tesla login fresh" card (approval 9e19d38c30d4eae6).
+   The box's box-refresh.py records each renewal (last success / last failure + short reason, no secrets) and the droplet
+   publishes it encrypted at /live/<unguessable name>.json (same scheme as the v90 location snapshot). Read-only static
+   file: never calls Tesla, never wakes the truck, costs nothing. */
+const LR = { data: null, name: null, loaded: 0, loading: false, timer: null };
+const LR_BASE = 'https://146-190-255-1.sslip.io/live/';
+const LR_EXPECTED_S = 5 * 3600;
+async function lrName() {
+  if (LR.name) return LR.name;
+  if (typeof S === 'undefined' || !S.key) return null;
+  const k = await crypto.subtle.importKey('raw', S.key, { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+  const sig = new Uint8Array(await crypto.subtle.sign('HMAC', k, new TextEncoder().encode('happytruck-login-renewal-v1')));
+  LR.name = Array.from(sig).map(b => b.toString(16).padStart(2, '0')).join('').slice(0, 32) + '.json';
+  return LR.name;
+}
+async function lrLoad(force) {
+  if (LR.loading || (!force && Date.now() - LR.loaded < 60000)) return;
+  LR.loading = true;
+  try {
+    const name = await lrName();
+    if (!name) return;
+    const r = await fetch(LR_BASE + name + '?t=' + Date.now(), { cache: 'no-store' });
+    if (!r.ok) throw new Error('http ' + r.status);
+    const d = await decrypt(await r.json(), S.key);
+    if (d && typeof d === 'object') {
+      const before = JSON.stringify(LR.data);
+      LR.changed = JSON.stringify(d) !== before;
+      LR.data = d; try { localStorage.setItem('ht_login_renewal', JSON.stringify(d)); } catch (e) {}
+    }
+  } catch (e) { /* keep the last copy */ }
+  finally {
+    LR.loading = false; LR.loaded = Date.now();
+    if (LR.changed && typeof S !== 'undefined' && S.mode === 'automation' && AUTO.view === 'list' && AUTO.editing == null) renderAutomation();
+    LR.changed = false;
+  }
+}
+try { const c = JSON.parse(localStorage.getItem('ht_login_renewal') || 'null'); if (c && typeof c === 'object') LR.data = c; } catch (e) {}
+function lrWhen(ts) {
+  if (!ts) return 'None recorded';
+  const d = new Date(ts * 1000);
+  const day = d.toLocaleDateString('en-US', { timeZone: TZ, weekday: 'short', month: 'short', day: 'numeric' });
+  const t = d.toLocaleTimeString('en-US', { timeZone: TZ, hour: 'numeric', minute: '2-digit' });
+  return `${day}, ${t} ET`;
+}
+function lrAge(s) {
+  s = Math.max(0, Math.round(s));
+  if (s < 3600) return Math.round(s / 60) + ' min';
+  const h = s / 3600;
+  if (h < 48) return (h < 10 ? h.toFixed(1).replace(/\.0$/, '') : Math.round(h)) + ' h';
+  return Math.round(h / 24) + ' days';
+}
+function lrState(d, now) {
+  now = now || Date.now() / 1000;
+  const ok = d && d.last_success ? +d.last_success : 0, bad = d && d.last_failure ? +d.last_failure : 0;
+  const exp = (d && +d.expected_interval_s) || LR_EXPECTED_S;
+  if (bad && bad > ok) return { level: 'bad', chip: 'Renewal failed', msg: 'The latest renewal attempt failed.' };
+  if (ok && now - ok > exp) return { level: 'warn', chip: 'Renewal overdue', msg: `No successful renewal in ${lrAge(now - ok)}; one is expected every ${Math.round(exp / 3600)} hours.` };
+  if (!ok) return { level: 'warn', chip: 'No renewal recorded', msg: '' };
+  return { level: 'ok', chip: 'OK', msg: '' };
+}
+function lrMock() {
+  /* screenshot-only mock: ?lrmock=fail|stale (never persisted) */
+  try {
+    const m = new URLSearchParams(location.search).get('lrmock');
+    if (!m || !LR.data) return null;
+    const now = Math.round(Date.now() / 1000);
+    if (m === 'fail') return { ...LR.data, last_failure: Math.max(now, +LR.data.last_success || 0) + 60, last_failure_reason: "SSL error talking to Tesla's auth server" };
+    if (m === 'stale') return { ...LR.data, last_success: now - 7 * 3600 };
+  } catch (e) {}
+  return null;
+}
+function lrHTML(expanded) {
+  const d = lrMock() || LR.data;
+  if (!d) return `<div class="lr-box"><div class="lr-h"><span class="auto-lab">Login renewal</span></div><p class="auto-small">${LR.loaded ? 'Renewal status isn’t available right now.' : 'Loading renewal status…'}</p></div>`;
+  const st = lrState(d);
+  const chipCls = st.level === 'bad' ? 'bad' : st.level === 'warn' ? 'dry' : 'live';
+  const reason = d.last_failure && d.last_failure_reason ? `<br><span class="auto-small">${esc(d.last_failure_reason)}</span>` : '';
+  const exp = Math.round(((+d.expected_interval_s) || LR_EXPECTED_S) / 3600);
+  return `<div class="lr-box lr-${st.level}">
+    <div class="lr-h"><span class="auto-lab">Login renewal</span><span class="auto-chip ${chipCls}">${esc(st.chip)}</span></div>
+    <div class="lr-two">
+      <div><div class="auto-lab">Last success</div><p class="auto-act">${esc(lrWhen(d.last_success))}</p></div>
+      <div><div class="auto-lab">Last failure</div><p class="auto-act${st.level === 'bad' ? ' lr-badtx' : ''}">${esc(lrWhen(d.last_failure))}${reason}</p></div>
+    </div>
+    ${st.msg ? `<p class="lr-msg">${esc(st.msg)}</p>` : ''}
+    ${expanded ? `<p class="auto-small">Renewed from the box every ${exp} hours and synced to the droplet.${d.token_expires ? ` Current login valid until ${esc(lrWhen(d.token_expires))}.` : ''}</p>` : ''}
+  </div>`;
+}
+function lrSchedule() {
+  clearTimeout(LR.timer);
+  if (typeof S === 'undefined' || S.mode !== 'automation' || document.hidden) return;
+  LR.timer = setTimeout(() => { void lrLoad(true); lrSchedule(); }, 5 * 60000);
+}
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden && typeof S !== 'undefined' && S.mode === 'automation') { void lrLoad(true); lrSchedule(); }
+});
+
 function autoCardHTML(f, expanded) {
   const color = AUTO_COLOR[f.cat] || 'var(--acc)';
   return `<article class="auto-card${f.on ? '' : ' off'}${expanded ? ' open' : ''}" data-id="${esc(f.id)}">
@@ -1985,7 +2082,8 @@ function autoCardHTML(f, expanded) {
       <ol>${scTriggers(f).map(t => `<li>${esc(t)}</li>`).join('')}</ol>
       ${f.id === 'smart-comfort' ? '<p class="auto-small">The iPhone shortcut also starts climate directly.</p>' : ''}
       ${autoRunsBlock(f)}
-    </div>` : `<div class="auto-preview">${esc(f.action)}</div>${autoMetaLine(f)}`}
+      ${f.id === 'login-fresh' ? lrHTML(true) : ''}
+    </div>` : `<div class="auto-preview">${esc(f.action)}</div>${autoMetaLine(f)}${f.id === 'login-fresh' ? lrHTML(false) : ''}`}
   </article>`;
 }
 
@@ -2129,7 +2227,7 @@ function renderAutomation() {
     main.innerHTML = autoListHTML();
   }
   setModeClass();
-  if (AUTO.view === 'list' && AUTO.editing == null) void syncAutos(false);
+  if (AUTO.view === 'list' && AUTO.editing == null) { void syncAutos(false); void lrLoad(false); lrSchedule(); }
 }
 
 
