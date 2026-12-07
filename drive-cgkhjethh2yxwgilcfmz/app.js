@@ -1928,9 +1928,19 @@ function autoParamText(f) {
     return `<li><span>${esc(lab)}</span><b>${esc(v)}</b></li>`;
   }).join('')}</ul>${note ? `<p class="auto-small">${esc(note)}</p>` : ''}`;
 }
+/* Home Auto-lock card (Control > Automation > Security): its own Mode line. N = the card's "Unlocked for (min)" setting
+   (params.unlocked_min, default 30). The dry-run sentence shows only while the card is in dry run. */
+const HAL_DEFAULT_MIN = 30;
+function homeAutoLockModeText(f) {
+  const n = Number((f.params || {}).unlocked_min);
+  const mins = Number.isFinite(n) && n > 0 ? Math.round(n) : HAL_DEFAULT_MIN;
+  const base = `Locks the truck on its own after ${mins} min unlocked at home.`;
+  return f.mode === 'live' ? base : base + ' Dry run until made live.';
+}
 function autoRunsBlock(f) {
   if (!f.rule) return f.note ? `<p class="auto-small">${esc(f.note)}</p>` : '';
-  const modeTxt = f.klass === 'notify' ? 'Notify only. Sends you an alert and never touches the truck.'
+  const modeTxt = f.id === 'home-auto-lock' ? homeAutoLockModeText(f)
+    : f.klass === 'notify' ? 'Notify only. Sends you an alert and never touches the truck.'
     : f.klass === 'ask' ? ('Asks you first. Nothing runs until you enter your PIN and tap Approve' + (f.mode === 'live' ? '.' : '. Dry run now: approving won’t touch the truck.'))
     : (f.mode === 'live' ? 'Runs on its own (climate, seat and wheel heat only).' : 'Dry run: decides and alerts you, but sends nothing to the truck.');
   const cmds = (f.command_labels || []).length ? `<div class="auto-lab">Can send:</div><p class="auto-act">${esc(f.command_labels.join(', '))}${f.klass === 'ask' ? ' (each needs your approval)' : ''}</p>` : '';
