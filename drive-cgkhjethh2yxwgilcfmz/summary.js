@@ -33,6 +33,7 @@
   };
   const api = () => (S.meta && S.meta.tesla_api) || null;
   const gapi = () => (S.meta && S.meta.google_api) || null;   // v130: Places API (New) counter from the Trips service
+  const srv = () => (S.meta && S.meta.server) || null;   // v182: DigitalOcean hosting cost + live droplet usage (server_hosting.py)
 
   /* ---------- Grok Bot usage ---------- */
   const secHd = (t, note) => `<div class="rp-sec dr-sec"><b>${t}</b>${note ? `<span class="dr-labnote">${note}</span>` : ''}</div>`;   // v126: News "Top stories" style
@@ -63,7 +64,9 @@
         <div class="su-tile"><span class="k">Bots</span><span class="v">${bots.length}</span></div>
         <div class="su-tile pay"><span class="k">Tesla API</span><span class="v">${a ? $m(a.after_credit_projected) : '—'}</span></div>
         <div class="su-tile pay"><span class="k">Google API</span><span class="v">${g ? $m(g.projected) : '—'}</span></div>
+        ${serverTile(srv())}
       </div>
+      ${monthTotal(a, g, srv())}
     </div>
       ${secHd('Team')}<section class="dr-card">
         ${D.cardHd(I.bots, 'var(--dim)', 'Bot working hours', '')}
@@ -175,6 +178,67 @@
     </section>`;
   }
 
+  /* ---------- Server (DigitalOcean), v182 ---------- */
+  const SRV_PLAN = { price_monthly: 6, backups: false, plan: 'Basic Regular', size: 's-1vcpu-1gb', region: 'tor1',
+    vcpu: 1, ram_gib: 1, disk_gib: 25, transfer_gib: 1000, transfer_overage_per_gib: 0.01, checked: '2026-12-07' };
+  const srvPlan = s => Object.assign({}, SRV_PLAN, (s && s.plan) || {});
+  const srvPrice = s => { const P = srvPlan(s); return P.price_monthly + (P.backups ? (P.backups_price_monthly || 1.2) : 0); };
+  const money = v => '$' + (Math.round(v * 100) / 100).toFixed(v % 1 ? 2 : 0);
+  const GIB = 2 ** 30;
+  const gib = (b, d = 2) => b == null ? '–' : (b / GIB).toFixed(d);
+  const bootDay = ts => ts ? new Date(ts * 1000).toLocaleDateString('en-US', { timeZone: 'America/Detroit', month: 'short', day: 'numeric' }) : '';
+  const CHEV = '<svg class="su-chev su-srvchev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>';
+  function serverTile(s) {
+    return `<button type="button" class="su-tile pay su-srv" data-su="server" aria-label="Server (DigitalOcean) ${money(srvPrice(s))} a month. Show details">
+          <span class="k">Server (DigitalOcean)${CHEV}</span><span class="v">${money(srvPrice(s))}/mo</span></button>`;
+  }
+  function monthTotal(a, g, s) {
+    const t = a ? (a.after_credit_projected || 0) : null, gp = g ? (g.projected || 0) : null, sv = srvPrice(s);
+    if (t == null && gp == null) return '';
+    const tot = (t || 0) + (gp || 0) + sv;
+    const parts = [];
+    if (t != null) parts.push(`Tesla API ${$m(t)}`);
+    if (gp != null) parts.push(`Google API ${$m(gp)}`);
+    parts.push(`Server ${money(sv)}`);
+    return `<div class="su-mtotal"><div class="su-mtrow"><span>Monthly total</span><b>${$m(tot)}</b></div>
+        <div class="su-mtnote">${parts.join(' + ')} · API amounts are this month's projections</div></div>`;
+  }
+  function serverCards(s) {
+    const D = window.DR, P = srvPlan(s);
+    const mon = s && s.net && s.net.month ? MONL[Number(s.net.month.split('-')[1]) - 1] : MONL[new Date().getMonth()];
+    const row = (k, note, v, sub) => `<div class="su-crow">
+        <div class="su-cl"><b>${k}</b><span>${note}</span></div>
+        <div class="su-cr"><b>${v}</b>${sub != null ? `<span>${sub}</span>` : ''}</div></div>`;
+    const price = srvPrice(s);
+    const cost = `<section class="dr-card su-api" id="su-server">
+        ${D.cardHd(I.cost, 'var(--grn)', 'Cost this month', '')}
+        <div class="su-tiles">
+          <div class="su-tile"><span class="k">Droplet</span><span class="v">$${P.price_monthly.toFixed(2)}</span></div>
+          <div class="su-tile"><span class="k">Backups</span><span class="v">${P.backups ? '$' + (P.backups_price_monthly || 1.2).toFixed(2) : 'Off'}</span></div>
+          <div class="su-tile pay"><span class="k">You pay</span><span class="v">${money(price)}/mo</span></div>
+        </div>
+        <p class="su-say">${e(P.plan)} ${e(P.size)} droplet in ${e(P.region)}: $${P.price_monthly.toFixed(2)} a month ($${P.price_hourly}/hour, capped at $${P.price_monthly.toFixed(0)}). Droplet backups are ${P.backups ? 'on (+20%)' : `off, so there is no +20% backup charge`}. No snapshots, volumes, reserved IPs or other DigitalOcean add-ons.</p>
+      </section>`;
+    let usage;
+    if (!s) {
+      usage = `<section class="dr-card su-empty"><p>Live server usage isn't available right now.</p></section>`;
+    } else {
+      const r = s.ram, d = s.disk, n = s.net || {};
+      const pct = (u, t) => t ? `${Math.round(u / t * 100)}%` : '';
+      const rows = [];
+      if (r) rows.push(row('Memory (RAM)', `used = total − available · plan ${P.ram_gib} GiB`, `${gib(r.used)} / ${gib(r.total)} GiB`, pct(r.used, r.total)));
+      if (d) rows.push(row('Disk', `plan ${P.disk_gib} GiB SSD`, `${gib(d.used, 1)} / ${gib(d.total, 1)} GiB`, pct(d.used, d.total)));
+      if (n.tx_month != null) rows.push(row(`Outbound in ${mon}`, `sent by the server · ${P.transfer_gib.toLocaleString('en-US')} GiB included a month${n.month_est ? ` · <span class="su-est">est.</span>` : ''}`, `${gib(n.tx_month)} GiB`, 'included'));
+      if (n.tx_since_boot != null) rows.push(row('Outbound since boot', `server running since ${e(bootDay(s.boot_ts))}`, `${gib(n.tx_since_boot)} GiB`, ''));
+      usage = `<section class="dr-card">
+        ${D.cardHd(I.chart, 'var(--acc)', 'Live usage', s.as_of ? e(timeET(s.as_of)) : '')}
+        ${rows.join('')}
+      </section>`;
+    }
+    return secHd('Server (DigitalOcean)', `${mon}`) + cost + usage +
+      `<p class="su-foot">Plan and backup status checked with DigitalOcean's API on ${e(shortD(P.checked))}, ${e(P.checked.slice(0, 4))}. Usage is read on the server itself (memory, disk and network counters), with no extra API calls. Outbound transfer over ${P.transfer_gib.toLocaleString('en-US')} GiB a month costs about $${P.transfer_overage_per_gib.toFixed(2)} per GiB.</p>`;
+  }
+
   /* ---------- Daily time ---------- */
   function dailyTime(u) {
     const D = window.DR;
@@ -211,12 +275,16 @@
   }
 
   window.renderUsageSummary = function (main) {
-    main.innerHTML = `<div class="dr-wrap su-wrap">${SUM.daily ? dailyTime(usage()) : usageCards(usage()) + apiCards(api()) + googleCards(gapi())}</div>`;
+    main.innerHTML = `<div class="dr-wrap su-wrap">${SUM.daily ? dailyTime(usage()) : usageCards(usage()) + apiCards(api()) + googleCards(gapi()) + serverCards(srv())}</div>`;
   };
   window.handleSummaryClick = function (ev) {
     const b = ev.target.closest('[data-su]');
     if (!b) return;
     if (b.dataset.su === 'daily') { SUM.daily = true; renderDaily(); htScrollTo(0, 0); }
     else if (b.dataset.su === 'days') { SUM.showDays = !SUM.showDays; renderDaily(); }
+    else if (b.dataset.su === 'server') {   // v182: tap-through from the Server tile to the Server (DigitalOcean) detail
+      const t = document.getElementById('su-server');
+      if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
   };
 })();

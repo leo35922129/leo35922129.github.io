@@ -708,3 +708,14 @@ div.empty,.rp-empty,.dr-empty,.su-empty{background:var(--card);border-radius:var
 .dr-ast.in_progress,.dr-ast.picked_up{color:var(--acc)}
 .dr-ast.done{color:var(--grn,#34c759)}
 .dr-ast.declined{color:var(--mut)}
+
+/* v182: Report > Summary — Server (DigitalOcean) tile (tap-through to the detail) + monthly total line */
+button.su-tile{border:0;font:inherit;color:inherit;text-align:left;cursor:pointer;-webkit-appearance:none;appearance:none}
+.glowbot.su-top .su-tiles > .su-tile.su-srv{grid-column:1 / -1;flex-direction:row;align-items:center;justify-content:space-between;gap:10px;padding:11px 12px 10px}
+.glowbot.su-top .su-tile.su-srv .k{display:flex;align-items:center;gap:4px;overflow:visible;text-overflow:clip}
+.su-srvchev{width:15px;height:15px;flex:none;color:var(--t-lab-c);opacity:.85}
+.su-mtotal{margin-top:8px;padding:9px 12px 2px;box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+.su-mtrow{display:flex;align-items:baseline;justify-content:space-between;gap:10px;font-size:var(--fs-body);color:var(--tx)}
+.su-mtrow b{font-size:var(--fs-lg);font-weight:500;font-variant-numeric:tabular-nums;color:var(--grn)}
+.su-mtnote{margin-top:3px;font-size:var(--fs-cap);line-height:1.35;color:var(--g-mut, var(--mut))}
+#su-server{scroll-margin-top:calc(var(--hh, 0px) + 12px)}
