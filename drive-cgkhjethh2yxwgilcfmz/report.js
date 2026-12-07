@@ -683,6 +683,7 @@ function moveReport(dir) {
 }
 
 function renderReport() {
+  if (REPORT.ready || REPORT.error) refreshReportData(false);   // v175: throttled; re-renders itself if the index changed
   setModeClass();
   setTitle();
   const main = $('#main');
@@ -736,12 +737,36 @@ window.moveReport = moveReport;
 window.stopReportAudio = stopReportAudio;
 window.REPORT = REPORT;
 
-async function loadReportData() {
+/* v175: the weeks index is re-read whenever the app comes back to the foreground, when the News tab is opened and
+   every few minutes while it stays open, because an iPhone home-screen app is suspended and resumed with its JS state
+   intact (no page load), so a list fetched once at launch kept showing old weeks. Only new or changed entries are
+   downloaded, existing week objects (and any playing audio) are kept. One bad entry no longer hides the whole tab. */
+const REPORT_REFRESH_MS = 20000;
+let reportRefreshing = null;
+async function loadReportData(opts) {
+  opts = opts || {};
   const r = await fetch('report/weeks.json?t=' + Date.now(), { cache: 'no-store' });
   if (!r.ok) throw new Error('weeks.json ' + r.status);
   const data = await r.json();
   const entries = data.weeks || [];
-  REPORT.weeks = await Promise.all(entries.map(loadWeekEntry));
+  const old = {};
+  for (const w of REPORT.weeks || []) if (w._sig) old[w._sig] = w;
+  const sigOf = e => JSON.stringify(e);
+  const settled = await Promise.allSettled(entries.map(e => {
+    const sig = sigOf(e);
+    if (old[sig]) return Promise.resolve(old[sig]);
+    return loadWeekEntry(e).then(w => { w._sig = sig; return w; });
+  }));
+  const weeks = [];
+  settled.forEach((x, i) => {
+    if (x.status === 'fulfilled') weeks.push(x.value);
+    else console.warn('report week', entries[i] && (entries[i].folder || entries[i].date), x.reason);
+  });
+  if (!weeks.length && entries.length) throw new Error('no report week loaded');
+  const changed = weeks.length !== (REPORT.weeks || []).length || weeks.some((w, i) => REPORT.weeks[i] !== w);
+  const prevWeek = REPORT.week, prevSide = REPORT.side;
+  const prevLatest = (REPORT.groups || []).length - 1, prevGidx = REPORT.gidx;
+  REPORT.weeks = weeks;
   const order = [];
   const map = {};
   for (const w of REPORT.weeks) {
@@ -755,9 +780,49 @@ async function loadReportData() {
     group_window: (map[id][0] && map[id][0].group_window) || (map[id][0] && map[id][0].window) || ''
   }));
   buildSideGroups();
+  if (opts.keepPosition && prevWeek && REPORT.groups.length) {
+    // stay on the week being read; if that was the newest one, move on to a newly published newest week
+    const same = REPORT.weeks.find(w => w.folder === prevWeek.folder && w.source === prevWeek.source);
+    const wasLatest = prevGidx >= prevLatest;
+    const target = REPORT.groups.length - 1;
+    if (wasLatest && target > prevGidx) selectGroup(target);
+    else if (same) {
+      const gi = REPORT.groups.findIndex(g => g.weeks.includes(same));
+      if (gi >= 0) { REPORT.gidx = gi; REPORT.week = same; REPORT.idx = Math.max(0, REPORT.weeks.indexOf(same)); }
+    }
+  }
+  REPORT.loadedAt = Date.now();
   REPORT.ready = true;
   REPORT.error = null;
+  return changed;
 }
+
+function reportAudioBusy() {
+  return Object.values(REPORT.players || {}).some(p => p && p.el && !p.el.paused && !p.el.ended);
+}
+
+function refreshReportData(force) {
+  if (!force && Date.now() - (REPORT.loadedAt || 0) < REPORT_REFRESH_MS) return reportRefreshing;
+  if (reportRefreshing) return reportRefreshing;
+  if (!REPORT.ready && !force && !REPORT.error) return null;   // the first load is still running
+  reportRefreshing = (async () => {
+    try {
+      REPORT.loadedAt = Date.now();   // throttle first, so a failure does not retry in a tight loop
+      const changed = await loadReportData({ keepPosition: REPORT.ready });
+      const onNews = typeof S !== 'undefined' && S.mode === 'report';
+      if (changed && onNews && !reportAudioBusy()) renderReport();
+    } catch (e) {
+      console.warn('report refresh', e);
+      if (!REPORT.ready) { REPORT.error = String(e && e.message || e); const onNews = typeof S !== 'undefined' && S.mode === 'report'; if (onNews) renderReport(); }
+    } finally { reportRefreshing = null; }
+  })();
+  return reportRefreshing;
+}
+window.refreshReportData = refreshReportData;
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') refreshReportData(false); });
+window.addEventListener('pageshow', () => refreshReportData(false));
+window.addEventListener('online', () => refreshReportData(true));
+setInterval(() => { if (document.visibilityState === 'visible' && typeof S !== 'undefined' && S.mode === 'report') refreshReportData(false); }, 5 * 60 * 1000);
 
 function bindMaybePlayer(root, audio) {
   if (!root || !audio) return;

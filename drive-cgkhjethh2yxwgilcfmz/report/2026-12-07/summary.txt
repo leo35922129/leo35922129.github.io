@@ -1,0 +1,21 @@
+Autonomy Weekly, for the week of December 1 to 7, 2026. This is the three-minute summary.
+Headline one. FSD version 15.0.3 ships; Cybertruck moves to 2026.44.3.2; tap-to-drive still missing.
+Teslascope lists FSD (Supervised) version 15.0.2 (build 2026.38.6.12) released December 2 and version 15.0.3 (2026.38.6.13) released December 6, the latter still under 1% of cars on December 7.
+Your truck is on the version 14.3.13 track, and we could not confirm any Cybertruck running version 15. Musk's November 27 promise of tap-to-drive in a week or two, now at day ten, is not in the notes. At the December 3 meeting Musk did not commit to an A I 5 upgrade for Cybertruck.
+Headline two. Tesla grows Austin Robotaxi 56%, counter passes 11 million miles, Cybercab arrives in Miami December 10.
+On December 2 Tesla's Robotaxi account showed a larger Austin map: Teslarati measures about 690 square miles, up from about 442, adding Pflugerville, Round Rock, Cedar Park and Leander.
+Last week's roster was 822 Cybercabs and 734 Model Ys, so the authorized fleet grew by about 400 vehicles in a week. A roster is not riders: Tesla has not said how many Cybercabs carry passengers, and the safety report's detailed results still stop at October 18.
+Headline three. France says yes on December 15; Tesla still short without Germany.
+France's transport minister said on December 4 that France will vote for Tesla Assisted Driving at the EU committee meeting on December 15, after Tesla made four changes at France's request.
+Headline four. Tesla starts FSD-based Assisted Driving in China, hands on, version 14 branch.
+Electrek reports Tesla began pushing Tesla Assisted Driving to owners in China on December 4 for a one-time 64,000 yuan, about $9,600, on A I 4 cars in 10 configurations.
+Headline five. Waymo's freeway rides stay paused; Los Angeles service halts in a storm.
+NHTSA's recall report for 26E086 covers 4,488 vehicles and says Waymo is still developing the final remedy; interim limits applied November 11 and no collisions or injuries occurred.
+Headline six. Waymo picks AMD for compute, opens to teens in six cities, and explores a $140 billion tender.
+Waymo and AMD announced a multiyear partnership on December 1: Waymo selected AMD embedded x86 processors for its autonomous driving compute platform, which Waymo says supports fully autonomous service in 15 US cities.
+Headline seven. Motional goes driverless on Uber in Las Vegas; Zoox covers nearly all of San Francisco; California opens airports to pilots.
+On December 2 Motional began fully driverless IONIQ 5 rides on Uber in Las Vegas; riders opt in, may be matched, and can decline.
+Headline eight. Ford puts hands-free driving on every Fathom; BMW adds countries; Mercedes starts California early access.
+On December 3 Ford said its new Latitude AI hands-free system, about 30% cheaper to build than the current BlueCruise, will be standard on every Fathom electric truck, expected in 2027 from $28,350, with highway on-ramp to off-ramp driving at launch and eyes-off still planned for 2028.
+What to watch. Tesla: tap-to-drive in a version 15 point release (Musk said November 27 a week or two, not in version 15.0.3 notes), and the first confirmed Cybertruck install of version 15. December 10: Tesla Cybercab arrives in Miami; watch service area, fares and fleet size, which Tesla has not stated. December 15: EU committee meeting on Tesla Assisted Driving; watch Germany and whether a vote happens at all.
+That is the summary.
