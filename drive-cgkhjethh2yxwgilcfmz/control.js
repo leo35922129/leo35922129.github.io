@@ -126,7 +126,8 @@ function paintControlHome(main){
   if (st.tessie_et && st.tessie_et !== st.last_seen_et) srcParts.push('Tessie ' + st.tessie_et);
   const srcLine = srcParts.length ? srcParts.join(' · ') : 'Status unavailable';
   const cabin = (st.cabin_f == null && st.outside_f == null) ? '—' : `${dash(st.cabin_f)}°F / ${dash(st.outside_f)}°F`;
-  const doors = st.locked == null ? '—' : (st.locked ? 'Locked' : 'Unlocked');
+  const doors = ctlLockWord(st);
+  const doorsRead = ctlLockRead(st);
   const sentry = st.sentry == null ? '—' : (st.sentry ? 'On' : 'Off');
   const swVer = dash(st.software_version);
   main.innerHTML = `
@@ -137,10 +138,11 @@ function paintControlHome(main){
         <div class="ctl-hb"><span class="ctl-hi rng" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.2 17.5a8.5 8.5 0 1 1 15.6 0"/><path d="M12 15.5l4.2-5"/><circle cx="12" cy="15.5" r="1.4"/></svg></span><div><div class="n rng">${st.rated_range_mi == null ? '—' : st.rated_range_mi}${st.rated_range_mi == null ? '' : '<small> mi</small>'}</div><div class="k">Rated range</div></div></div>
       </div>
       <div class="ctl-chips">
-        <div class="ctl-chip${st.locked === false ? ' alert' : ''}">
+        <div class="ctl-chip${st.locked === false ? ' alert' : ''}" title="${ctlEsc(ctlLockText(st))}" aria-label="Doors: ${ctlEsc(ctlLockText(st))}">
           <span class="ic">${ICONS.lock}</span>
           <span class="k">Doors</span>
           <span class="v">${doors}</span>
+          ${doorsRead && st.locked != null ? `<span class="rd">read ${ctlEsc(doorsRead)}</span>` : ''}
         </div>
         <div class="ctl-chip${fresh && st.climate_on ? ' on' : ''}">
           <span class="ic">${ICONS.climate}</span>
@@ -179,7 +181,7 @@ function paintControlHome(main){
     ${CONTROL.result ? `<p class="ctl-result${CONTROL.result.ok ? ' ok' : ' err'}">${ctlEsc(CONTROL.result.text)}</p>` : ''}
     <div class="ctl-grid">
       ${wideClimate(st)}
-      ${btn('lock', 'Lock', st.locked == null ? '—' : (st.locked ? 'Locked' : 'Unlocked'), ICONS.lock, !!st.locked)}
+      ${btn('lock', 'Lock', {html: ctlLockHtml(st)}, ICONS.lock, !!st.locked)}
       ${btn('sentry', 'Sentry', st.sentry == null ? '—' : (st.sentry ? 'On' : 'Off'), ICONS.sentry, !!st.sentry)}
       ${wideCharge(st)}
       ${btn('defrost', 'Defrost', st.defrost == null ? '—' : (st.defrost ? 'On' : 'Off'), ICONS.defrost, !!st.defrost)}
@@ -245,7 +247,7 @@ function ctlCmdDisabled(){ return !ctlReady(); }
 function ctlDis(){ return ctlCmdDisabled() ? ' disabled' : ''; }
 function btn(id, name, st, icon, on, key){
   const k = key || id;
-  return `<button type="button" class="ctl-btn${on?' on':''}${ctlQState(k)?' pending':''}" data-act="${id}"${ctlDis()}><span class="ic">${icon}</span><span class="nm">${name}${ctlQMark(k)}</span><span class="st">${ctlEsc(dash(st))}</span></button>`;
+  return `<button type="button" class="ctl-btn${on?' on':''}${ctlQState(k)?' pending':''}" data-act="${id}"${ctlDis()}><span class="ic">${icon}</span><span class="nm">${name}${ctlQMark(k)}</span><span class="st">${st && st.html != null ? st.html : ctlEsc(dash(st))}</span></button>`;
 }
 function rbtn(id, name, st, icon){
   const q = ctlQMark(id);
@@ -602,6 +604,37 @@ function ctlClock(st){
   if (!t) return '—';
   return new Date(t * 1000).toLocaleTimeString('en-US', {timeZone:'America/Detroit', hour:'numeric', minute:'2-digit'});
 }
+/* v176: lock state is its own reading with its own time (server: lockstate.py, newest reading by timestamp). */
+function ctlLockTs(st){
+  const n = Number(st && st.locked_ts);
+  if (!Number.isFinite(n) || n <= 0) return null;
+  return n > 1e12 ? Math.round(n / 1000) : Math.round(n);
+}
+function ctlLockWhen(st){
+  const t = ctlLockTs(st);
+  if (!t) return (st && st.locked_et) ? String(st.locked_et).replace(/\s*ET\s*$/i, '').trim() : '';
+  const tz = {timeZone:'America/Detroit'};
+  const fmt = (d, o) => d.toLocaleString('en-US', Object.assign({}, tz, o));
+  const d = new Date(t * 1000), time = fmt(d, {hour:'numeric', minute:'2-digit'});
+  const day = x => fmt(x, {year:'numeric', month:'numeric', day:'numeric'});
+  const now = new Date();
+  if (day(d) === day(now)) return time;
+  const days = Math.floor((now.getTime() - t * 1000) / 86400000);
+  return days < 7 ? fmt(d, {weekday:'short'}) + ' ' + time : fmt(d, {month:'short', day:'numeric'}) + ' ' + time;
+}
+function ctlLockRead(st){   /* '4:12 PM' (or 'Sat 4:47 PM'); '' while a tap is pending or no reading time is known */
+  if (CONTROL.opt && CONTROL.opt.locked != null) return '';
+  return ctlLockWhen(st);
+}
+function ctlLockWord(st){ return st.locked == null ? '—' : (st.locked ? 'Locked' : 'Unlocked'); }
+function ctlLockHtml(st){   /* same text, with the time kept together when it wraps */
+  const w = ctlLockWord(st), r = ctlLockRead(st);
+  return r && st.locked != null ? w + ' · <span class="nw">read ' + ctlEsc(r) + '</span>' : w;
+}
+function ctlLockText(st){   /* 'Locked · read 4:12 PM' */
+  const w = ctlLockWord(st), r = ctlLockRead(st);
+  return r && st.locked != null ? w + ' · read ' + r : w;
+}
 function ctlSleepWord(st){
   const v = String((st && st.vehicle_state) || '').toLowerCase();
   if (v === 'asleep' || v === 'offline' || v === 'low_power' || v === 'standby') return 'asleep';
@@ -692,7 +725,13 @@ function applyLiveState(snap, source){
   const pick = (a, b) => (a != null ? a : b);
   if (pick(body.battery_pct, body.battery) != null) st.battery_pct = Math.round(Number(pick(body.battery_pct, body.battery)));
   if (pick(body.rated_range_mi, body.range) != null) st.rated_range_mi = Math.round(Number(pick(body.rated_range_mi, body.range)));
-  if (body.locked != null) st.locked = body.locked;
+  if (body.locked != null) {   /* v176: a lock value only replaces the current one if its own reading time is not older */
+    const inTs = ctlLockTs(body), curTs = ctlLockTs(st);
+    if (inTs ? (!curTs || inTs >= curTs) : !curTs) {
+      st.locked = body.locked;
+      if (inTs) { st.locked_ts = inTs; st.locked_et = body.locked_et || null; if (body.locked_since_ts) st.locked_since_ts = body.locked_since_ts; }
+    }
+  }
   if (body.climate_on != null) st.climate_on = body.climate_on;
   if (body.set_temp_f != null) st.set_temp_f = body.set_temp_f;
   if (pick(body.cabin_f, body.inside_f) != null) st.cabin_f = pick(body.cabin_f, body.inside_f);
