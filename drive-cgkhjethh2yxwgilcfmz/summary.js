@@ -62,11 +62,12 @@
       <div class="su-tiles">
         <div class="su-tile"><span class="k">Bot hours</span><span class="v">${H(comb)} h</span></div>
         <div class="su-tile"><span class="k">Bots</span><span class="v">${bots.length}</span></div>
+      </div>
+      <div class="su-tiles su-costrow">
         <div class="su-tile pay"><span class="k">Tesla API</span><span class="v">${a ? $m(a.after_credit_projected) : '—'}</span></div>
         <div class="su-tile pay"><span class="k">Google API</span><span class="v">${g ? $m(g.projected) : '—'}</span></div>
         ${serverTile(srv())}
       </div>
-      ${monthTotal(a, g, srv())}
     </div>
       ${secHd('Team')}<section class="dr-card">
         ${D.cardHd(I.bots, 'var(--dim)', 'Bot working hours', '')}
@@ -190,18 +191,7 @@
   const CHEV = '<svg class="su-chev su-srvchev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>';
   function serverTile(s) {
     return `<button type="button" class="su-tile pay su-srv" data-su="server" aria-label="Server (DigitalOcean) ${money(srvPrice(s))} a month. Show details">
-          <span class="k">Server (DigitalOcean)${CHEV}</span><span class="v">${money(srvPrice(s))}/mo</span></button>`;
-  }
-  function monthTotal(a, g, s) {
-    const t = a ? (a.after_credit_projected || 0) : null, gp = g ? (g.projected || 0) : null, sv = srvPrice(s);
-    if (t == null && gp == null) return '';
-    const tot = (t || 0) + (gp || 0) + sv;
-    const parts = [];
-    if (t != null) parts.push(`Tesla API ${$m(t)}`);
-    if (gp != null) parts.push(`Google API ${$m(gp)}`);
-    parts.push(`Server ${money(sv)}`);
-    return `<div class="su-mtotal"><div class="su-mtrow"><span>Monthly total</span><b>${$m(tot)}</b></div>
-        <div class="su-mtnote">${parts.join(' + ')} · API amounts are this month's projections</div></div>`;
+          <span class="k">Server${CHEV}</span><span class="v">${money(srvPrice(s))}/mo</span></button>`;
   }
   function serverCards(s) {
     const D = window.DR, P = srvPlan(s);
