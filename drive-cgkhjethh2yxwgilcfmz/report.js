@@ -691,6 +691,7 @@ function renderReport() {
   if (note) { note.hidden = true; note.textContent = ''; }
   if (!REPORT.ready) {
     main.innerHTML = `<div class="rp-empty">${REPORT.error ? 'Could not load this week’s report.' : 'Loading report…'}</div>`;
+    placeSwNotes(main);   // v181
     return;
   }
   if (REPORT.archive) {
@@ -702,6 +703,7 @@ function renderReport() {
   const w = weekOf();
   if (!w) {
     main.innerHTML = `<div class="rp-empty">No ${esc(sourceDisplayName(REPORT.side))} report for this week yet.</div>`;
+    placeSwNotes(main);   // v181
     syncReportChrome();
     return;
   }
@@ -709,6 +711,7 @@ function renderReport() {
   bindMaybePlayer(main.querySelector('.rp-player[data-audio="summary"]'), w.audio && w.audio.summary);
   bindMaybePlayer(main.querySelector('.rp-player[data-audio="deep"]'), w.audio && w.audio.deep);
   bindReportClicks(main);
+  placeSwNotes(main);   // v181: Software update notes card at the top of the weekly glow card
   syncReportChrome();
   if (window.syncPCard) syncPCard();   // v123: date row + players + summary = one umber glow card
 }
@@ -820,9 +823,13 @@ function refreshReportData(force) {
 }
 window.refreshReportData = refreshReportData;
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') refreshReportData(false); });
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') refreshSwNotes(false); });   // v181
 window.addEventListener('pageshow', () => refreshReportData(false));
+window.addEventListener('pageshow', () => refreshSwNotes(false));   // v181
 window.addEventListener('online', () => refreshReportData(true));
+window.addEventListener('online', () => refreshSwNotes(true));   // v181
 setInterval(() => { if (document.visibilityState === 'visible' && typeof S !== 'undefined' && S.mode === 'report') refreshReportData(false); }, 5 * 60 * 1000);
+setInterval(() => { if (document.visibilityState === 'visible' && typeof S !== 'undefined' && S.mode === 'report') refreshSwNotes(false); }, 5 * 60 * 1000);   // v181
 
 function bindMaybePlayer(root, audio) {
   if (!root || !audio) return;
@@ -865,7 +872,195 @@ function wireReport() {
   }
 }
 
+/* v181: "Software update notes" cards in the News tab (approval 675064c2f4767695). Content comes only from
+   report/notes/index.json (a list of notes, each with its markdown inline or in report/notes/<file>.json), so new
+   notes need only a data change. The markdown is rendered by a small allow-list renderer: every character is
+   HTML-escaped first, then only headings, paragraphs, bullet lists, **bold**, *italic* and [text](https://…) links
+   are turned into tags. Links open in a new tab with rel="noopener noreferrer"; other URL schemes stay plain text.
+   The card sits above the weekly audio card, is collapsed by default, and is separate from the weekly weeks
+   (weeks.json is not read or changed). It is re-fetched on the same triggers as the v175 weeks refresh. */
+const SW_NOTES = { list: null, sig: null, loadedAt: 0, open: {}, loading: null };
+const SW_NOTES_URL = 'report/notes/index.json';
+
+function swEsc(s) {
+  return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+
+function swSafeUrl(u) {
+  u = String(u || '').trim();
+  if (!/^https?:\/\/[^\s"'<>`]+$/i.test(u)) return null;
+  return u;
+}
+
+function swLinkAt(s, i) {
+  // markdown link starting at s[i] === '[': [label](url). The URL may contain balanced parentheses.
+  const close = s.indexOf(']', i + 1);
+  if (close < 0 || s[close + 1] !== '(' || s.slice(i + 1, close).includes('\n')) return null;
+  let depth = 1, j = close + 2;
+  for (; j < s.length; j++) {
+    const c = s[j];
+    if (c === '\n' || /\s/.test(c)) return null;
+    if (c === '(') depth++;
+    else if (c === ')') { depth--; if (depth === 0) break; }
+  }
+  if (j >= s.length || depth !== 0) return null;
+  return { label: s.slice(i + 1, close), url: s.slice(close + 2, j), end: j + 1 };
+}
+
+function swInline(src) {
+  // src is raw markdown for one block; output is safe HTML
+  let out = '';
+  let i = 0;
+  let plain = '';
+  const s = String(src ?? '');
+  const flush = () => { if (plain) { out += swInlineNoLink(plain); plain = ''; } };
+  while (i < s.length) {
+    if (s[i] === '[') {
+      const m = swLinkAt(s, i);
+      if (m) {
+        flush();
+        const url = swSafeUrl(m.url);
+        const label = swInlineNoLink(m.label);
+        out += url ? `<a href="${swEsc(url)}" target="_blank" rel="noopener noreferrer">${label}</a>` : label;
+        i = m.end;
+        continue;
+      }
+    }
+    plain += s[i];
+    i++;
+  }
+  flush();
+  return out;
+}
+
+function swInlineNoLink(src) {
+  let t = swEsc(src);
+  t = t.replace(/\*\*([^*\n]+?)\*\*/g, '<strong>$1</strong>');
+  t = t.replace(/(^|[^*\w])\*([^*\n]+?)\*(?!\*)/g, '$1<em>$2</em>');
+  return t;
+}
+
+function swMarkdown(md) {
+  const lines = String(md ?? '').replace(/\r\n?/g, '\n').split('\n');
+  const html = [];
+  let para = [];
+  let list = [];
+  const flushPara = () => { if (para.length) { html.push(`<p>${swInline(para.join(' '))}</p>`); para = []; } };
+  const flushList = () => { if (list.length) { html.push(`<ul>${list.map(x => `<li>${swInline(x)}</li>`).join('')}</ul>`); list = []; } };
+  for (const raw of lines) {
+    const line = raw.replace(/\s+$/, '');
+    if (!line.trim()) { flushPara(); flushList(); continue; }
+    let m;
+    if ((m = /^(#{1,3})\s+(.*)$/.exec(line))) {
+      flushPara(); flushList();
+      const lvl = m[1].length === 1 ? 3 : 4;   // card title is the h-level above; keep document order modest
+      html.push(`<h${lvl} class="swn-h${m[1].length}">${swInline(m[2])}</h${lvl}>`);
+      continue;
+    }
+    if ((m = /^\s*[-*+]\s+(.*)$/.exec(line))) {
+      flushPara();
+      list.push(m[1]);
+      continue;
+    }
+    if (list.length && /^\s{2,}\S/.test(raw)) { list[list.length - 1] += ' ' + line.trim(); continue; }
+    flushList();
+    para.push(line.trim());
+  }
+  flushPara(); flushList();
+  return html.join('');
+}
+
+function swNotesCardHtml() {
+  const notes = SW_NOTES.list || [];
+  if (!notes.length || REPORT.archive) return '';
+  return notes.map(n => {
+    const open = !!SW_NOTES.open[n.id];
+    const sub = n.subtitle ? `<span class="swn-sub">${swEsc(n.subtitle)}</span>` : '';
+    return `<section class="swn-card${open ? ' open' : ''}" data-swn="${swEsc(n.id)}">
+      <button type="button" class="swn-tog" aria-expanded="${open ? 'true' : 'false'}">
+        <span class="swn-txt"><span class="swn-title">${swEsc(n.title || 'Software update notes')}</span>${sub}</span>
+        <span class="swn-more">${open ? 'Show less' : 'Read more'}</span>
+        <span class="chev" aria-hidden="true">${CHEV_ICO}</span>
+      </button>
+      <div class="swn-body"${open ? '' : ' hidden'}>${n._html}</div>
+    </section>`;
+  }).join('');
+}
+
+function placeSwNotes(main) {
+  refreshSwNotes(false);
+  const html = swNotesCardHtml();
+  if (!html) return;
+  const gb = main.querySelector(':scope > .glowbot');
+  if (gb) gb.insertAdjacentHTML('afterbegin', html);   // top of the weekly glow card, right under the date row
+  else main.insertAdjacentHTML('afterbegin', html);
+  bindSwNotes(main);
+}
+
+function bindSwNotes(main) {
+  main.querySelectorAll('.swn-card > .swn-tog').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const card = btn.closest('.swn-card');
+      const id = card.dataset.swn;
+      const open = !card.classList.contains('open');
+      SW_NOTES.open[id] = open;
+      card.classList.toggle('open', open);
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      const more = btn.querySelector('.swn-more');
+      if (more) more.textContent = open ? 'Show less' : 'Read more';
+      const body = card.querySelector('.swn-body');
+      if (body) body.hidden = !open;
+    });
+  });
+}
+
+function swNoteFileOk(f) {
+  return typeof f === 'string' && /^[A-Za-z0-9._-]+\.json$/.test(f) && !f.includes('..');
+}
+
+async function loadSwNotes() {
+  const idx = await fetchJSON(SW_NOTES_URL + '?t=' + Date.now());
+  const entries = Array.isArray(idx) ? idx : (Array.isArray(idx.notes) ? idx.notes : []);
+  const out = [];
+  for (const e of entries.slice(0, 10)) {
+    if (!e || typeof e !== 'object') continue;
+    let md = typeof e.markdown === 'string' ? e.markdown : null;
+    if (md == null && swNoteFileOk(e.file)) {
+      try {
+        const d = await fetchJSON('report/notes/' + e.file + '?t=' + Date.now());
+        md = typeof d.markdown === 'string' ? d.markdown : null;
+      } catch (err) { console.warn('software note', e.file, err); }
+    }
+    if (!md || !md.trim()) continue;
+    const id = String(e.id || e.file || out.length);
+    out.push({ id, title: e.title, subtitle: e.subtitle, _html: swMarkdown(md), _md: md });
+  }
+  const sig = JSON.stringify(out.map(n => [n.id, n.title, n.subtitle, n._md]));
+  const changed = sig !== SW_NOTES.sig;
+  SW_NOTES.list = out;
+  SW_NOTES.sig = sig;
+  SW_NOTES.loadedAt = Date.now();
+  return changed;
+}
+
+function refreshSwNotes(force) {
+  if (!force && Date.now() - SW_NOTES.loadedAt < REPORT_REFRESH_MS) return SW_NOTES.loading;
+  if (SW_NOTES.loading) return SW_NOTES.loading;
+  SW_NOTES.loading = (async () => {
+    try {
+      SW_NOTES.loadedAt = Date.now();
+      const changed = await loadSwNotes();
+      const onNews = typeof S !== 'undefined' && S.mode === 'report';
+      if (changed && onNews && !reportAudioBusy()) renderReport();
+    } catch (e) {
+      console.warn('software notes', e);   // keep whatever was shown before; no card if never loaded
+    } finally { SW_NOTES.loading = null; }
+  })();
+  return SW_NOTES.loading;
+}
+
 (async function initReport() {
+  refreshSwNotes(true);   // v181: software update notes (independent of the weeks index)
   try { await loadReportData(); }
   catch (e) {
     console.warn('report data', e);
