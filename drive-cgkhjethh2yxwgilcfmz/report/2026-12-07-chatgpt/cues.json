@@ -1,0 +1,1521 @@
+{
+ "summary": [
+  {
+   "t": "Automotive UX Weekly Brief, for the week of December 1 through December 7, 2026.",
+   "start": 0.0,
+   "end": 6.688
+  },
+  {
+   "t": "This is the three-minute summary.",
+   "start": 6.688,
+   "end": 8.775
+  },
+  {
+   "t": "The executive take this week is from software-defined vehicles to agent-driven vehicles.",
+   "start": 8.775,
+   "end": 14.188
+  },
+  {
+   "t": "The most interesting development this week is the emergence of automotive AI agents that can coordinate vehicle functions, third-party applications, connected services, and commercial transactions.",
+   "start": 14.188,
+   "end": 25.863
+  },
+  {
+   "t": "This represents a much more fundamental change than replacing a traditional voice assistant with a large language model.",
+   "start": 25.863,
+   "end": 33.038
+  },
+  {
+   "t": "FORVIA announced its technology direction for CES 2027, which will take place January 6 through 9 in Las Vegas.",
+   "start": 33.038,
+   "end": 41.425
+  },
+  {
+   "t": "The company will showcase its Symbiotic Cabin Experience, combining intelligent cockpit electronics, seating, occupant sensing, personalization, and connected services.",
+   "start": 41.425,
+   "end": 52.375
+  },
+  {
+   "t": "The most interesting component is its Appning-based digital ecosystem, with 300-plus certified apps, according to FORVIA, and a model-agnostic AI architecture with OEM-selectable AI models.",
+   "start": 52.375,
+   "end": 64.987
+  },
+  {
+   "t": "These are supplier-announced capabilities that will be demonstrated at CES, not independently verified production results.",
+   "start": 64.987,
+   "end": 72.675
+  },
+  {
+   "t": "The brief's strategic takeaway is that automotive AI needs a customer-interest policy in addition to a safety policy.",
+   "start": 72.675,
+   "end": 79.65
+  },
+  {
+   "t": "NIO introduced NOMI Intelligence 4.0 at NIO IN 2026.",
+   "start": 79.65,
+   "end": 85.025
+  },
+  {
+   "t": "Although announced shortly before this week's coverage window, on November 25, its initial software filing and deployment preparation are scheduled for December.",
+   "start": 85.025,
+   "end": 94.638
+  },
+  {
+   "t": "Unlike conventional voice assistants that execute predefined commands, NOMI 4.0 is designed to understand goals, perceive context, plan actions, and coordinate vehicle functions.",
+   "start": 94.638,
+   "end": 106.3
+  },
+  {
+   "t": "The brief says the competitive benchmark for OnStar should not simply be ChatGPT or Gemini.",
+   "start": 106.3,
+   "end": 112.138
+  },
+  {
+   "t": "It should include vehicle-native agents such as NOMI that are designed around physical vehicle capabilities.",
+   "start": 112.138,
+   "end": 118.35
+  },
+  {
+   "t": "Tesla expanded its Miami Robotaxi operating area, including coverage extending into Miami Beach, reported today, December 7.",
+   "start": 118.35,
+   "end": 127.625
+  },
+  {
+   "t": "Meanwhile, The Wall Street Journal reported that Waymo's freeway restrictions, school-bus safety concerns, and difficulties securing Washington, D.C., testing permissions are complicating its expansion.",
+   "start": 127.625,
+   "end": 139.45
+  },
+  {
+   "t": "Waymo nevertheless reports approximately 4,000-plus vehicles and 500,000 paid rides per week.",
+   "start": 139.45,
+   "end": 146.7
+  },
+  {
+   "t": "These are reported company figures, not independently audited operational statistics.",
+   "start": 146.7,
+   "end": 152.35
+  },
+  {
+   "t": "The contrast highlights the difference between geographic expansion, operational reliability, regulatory acceptance, and customer trust.",
+   "start": 152.35,
+   "end": 161.5
+  },
+  {
+   "t": "New reporting indicates that the Hyundai IONIQ 5 Robotaxi has a rated range of approximately 168 miles, compared with 318 miles for the referenced standard IONIQ 5 configuration, a reported difference of 150 miles, or 47.2 percent.",
+   "start": 161.5,
+   "end": 179.35
+  },
+  {
+   "t": "The entire difference cannot be attributed to autonomous-driving electronics alone; vehicle mass, aerodynamics, battery configuration, and test conditions may contribute.",
+   "start": 179.35,
+   "end": 190.412
+  },
+  {
+   "t": "The emerging design challenge is no longer simply designing how customers operate vehicle functions.",
+   "start": 190.412,
+   "end": 196.475
+  },
+  {
+   "t": "It is designing how much authority customers delegate to vehicle intelligence.",
+   "start": 196.475,
+   "end": 201.275
+  },
+  {
+   "t": "The question the brief would carry into this week is: if customers no longer need to operate every vehicle function themselves, what should they delegate to the vehicle, and what should always remain under their control?",
+   "start": 201.275,
+   "end": 213.384
+  }
+ ],
+ "deep": [
+  {
+   "t": "Automotive UX Weekly Brief, for the week of December 1 through December 7, 2026.",
+   "start": 0.0,
+   "end": 6.838
+  },
+  {
+   "t": "This is the deep dive.",
+   "start": 6.838,
+   "end": 8.525
+  },
+  {
+   "t": "The executive take is from software-defined vehicles to agent-driven vehicles.",
+   "start": 8.525,
+   "end": 13.45
+  },
+  {
+   "t": "The most interesting development this week is the emergence of automotive AI agents that can coordinate vehicle functions, third-party applications, connected services, and commercial transactions.",
+   "start": 13.45,
+   "end": 25.262
+  },
+  {
+   "t": "This represents a much more fundamental change than replacing a traditional voice assistant with a large language model.",
+   "start": 25.262,
+   "end": 32.375
+  },
+  {
+   "t": "The brief's four headline developments are these.",
+   "start": 32.375,
+   "end": 35.212
+  },
+  {
+   "t": "FORVIA previews its next-generation AI cockpit for CES 2027: an integrated, AI-model-agnostic platform combining navigation, applications, payments, personalization, and intelligent service orchestration.",
+   "start": 35.212,
+   "end": 49.938
+  },
+  {
+   "t": "NIO prepares NOMI Intelligence 4.0 for phased deployment: its new vehicle-native AI agent architecture moves beyond predefined voice commands toward goal-oriented planning and execution.",
+   "start": 49.938,
+   "end": 62.263
+  },
+  {
+   "t": "Tesla expands Robotaxi coverage in Miami while Waymo faces expansion challenges: the contrast highlights the difference between geographic expansion, operational reliability, regulatory acceptance, and customer trust.",
+   "start": 62.263,
+   "end": 77.3
+  },
+  {
+   "t": "And Hyundai's autonomous IONIQ 5 exposes the energy cost of autonomy: newly reported range figures highlight why autonomous-driving hardware and energy management need to be evaluated together.",
+   "start": 77.3,
+   "end": 89.537
+  },
+  {
+   "t": "For advanced UX, Super Cruise, OnStar AI, and long-term SDV strategy work at GM, the brief would pay particular attention to the first two developments.",
+   "start": 89.537,
+   "end": 99.75
+  },
+  {
+   "t": "The emerging design challenge is no longer simply designing how customers operate vehicle functions.",
+   "start": 99.75,
+   "end": 105.787
+  },
+  {
+   "t": "It is designing how much authority customers delegate to vehicle intelligence.",
+   "start": 105.787,
+   "end": 110.588
+  },
+  {
+   "t": "First, FORVIA previews CES 2027: the agent-driven cockpit.",
+   "start": 110.588,
+   "end": 115.812
+  },
+  {
+   "t": "December 2, automotive AI, HMI architecture, connected services, and digital revenue.",
+   "start": 115.812,
+   "end": 122.35
+  },
+  {
+   "t": "FORVIA announced its technology direction for CES 2027, which will take place January 6 through 9 in Las Vegas.",
+   "start": 122.35,
+   "end": 130.637
+  },
+  {
+   "t": "The company will showcase its Symbiotic Cabin Experience, combining intelligent cockpit electronics, seating, occupant sensing, personalization, and connected services.",
+   "start": 130.637,
+   "end": 141.775
+  },
+  {
+   "t": "The most interesting component is its Appning-based digital ecosystem.",
+   "start": 141.775,
+   "end": 146.325
+  },
+  {
+   "t": "Integrated applications: 300-plus certified apps, according to FORVIA.",
+   "start": 146.325,
+   "end": 151.713
+  },
+  {
+   "t": "AI architecture: model-agnostic, OEM-selectable AI models.",
+   "start": 151.713,
+   "end": 156.988
+  },
+  {
+   "t": "The announced platform combines navigation, an AI agent, integrated applications, in-car payments, contextual recommendations, and tools for testing new services.",
+   "start": 156.988,
+   "end": 168.025
+  },
+  {
+   "t": "FORVIA also says OEM designers can restyle the interface and preview changes in a running vehicle without rebuilding the software.",
+   "start": 168.025,
+   "end": 176.162
+  },
+  {
+   "t": "These are supplier-announced capabilities that will be demonstrated at CES, not independently verified production results.",
+   "start": 176.162,
+   "end": 183.762
+  },
+  {
+   "t": "Why this matters: automotive UX is becoming service orchestration.",
+   "start": 183.762,
+   "end": 188.775
+  },
+  {
+   "t": "Consider a customer making the following request: find somewhere to charge, get dinner, and stay overnight along my route.",
+   "start": 188.775,
+   "end": 196.363
+  },
+  {
+   "t": "A conventional infotainment system requires the customer to interact with several separate applications.",
+   "start": 196.363,
+   "end": 202.675
+  },
+  {
+   "t": "An agent-driven cockpit could coordinate those services into one journey.",
+   "start": 202.675,
+   "end": 207.238
+  },
+  {
+   "t": "The brief's illustrative experience architecture inspired by FORVIA's announcement runs from customer intention to the vehicle AI agent, which branches to charging, dining, hotel, and navigation, then to permissions and confirmation, and finally to one coordinated experience.",
+   "start": 207.238,
+   "end": 224.4
+  },
+  {
+   "t": "The customer no longer needs to know which application performs each task.",
+   "start": 224.4,
+   "end": 229.025
+  },
+  {
+   "t": "This fundamentally changes the role of the automotive app ecosystem.",
+   "start": 229.025,
+   "end": 233.3
+  },
+  {
+   "t": "The brief contrasts traditional infotainment with agent-driven infotainment.",
+   "start": 233.3,
+   "end": 238.012
+  },
+  {
+   "t": "Application launcher versus intent-driven interface.",
+   "start": 238.012,
+   "end": 241.7
+  },
+  {
+   "t": "Customer selects applications versus AI selects appropriate services.",
+   "start": 241.7,
+   "end": 246.625
+  },
+  {
+   "t": "Independent transactions versus coordinated transactions.",
+   "start": 246.625,
+   "end": 250.725
+  },
+  {
+   "t": "Customer manages workflows versus AI plans workflows.",
+   "start": 250.725,
+   "end": 254.688
+  },
+  {
+   "t": "Screen-centric interaction versus multimodal interaction.",
+   "start": 254.688,
+   "end": 258.7
+  },
+  {
+   "t": "Static application availability versus contextual service availability.",
+   "start": 258.7,
+   "end": 263.85
+  },
+  {
+   "t": "The business opportunity, and risk.",
+   "start": 263.85,
+   "end": 266.387
+  },
+  {
+   "t": "FORVIA is also exploring integrated payments and contextual advertising.",
+   "start": 266.387,
+   "end": 271.5
+  },
+  {
+   "t": "This creates potential revenue opportunities beyond conventional subscriptions, including charging transactions, parking, accommodation, entertainment, and service referrals.",
+   "start": 271.5,
+   "end": 283.295
+  },
+  {
+   "t": "However, the assistant must not prioritize commercial partnerships over the customer's interests without disclosure.",
+   "start": 283.295,
+   "end": 290.182
+  },
+  {
+   "t": "Imagine an AI recommending a charging station because the OEM receives a commission, even though another station is cheaper and more convenient.",
+   "start": 290.182,
+   "end": 298.894
+  },
+  {
+   "t": "That could undermine trust in the entire vehicle intelligence platform.",
+   "start": 298.894,
+   "end": 303.144
+  },
+  {
+   "t": "Strategic takeaway: automotive AI needs a customer-interest policy in addition to a safety policy.",
+   "start": 303.144,
+   "end": 309.795
+  },
+  {
+   "t": "Second, NIO NOMI Intelligence 4.0: one of the most important AI benchmarks for OnStar.",
+   "start": 309.795,
+   "end": 316.695
+  },
+  {
+   "t": "November 25 announcement, December deployment preparation, vehicle-native AI.",
+   "start": 316.695,
+   "end": 322.37
+  },
+  {
+   "t": "Although announced shortly before this week's coverage window, NIO's new AI architecture deserves special attention because its initial software filing and deployment preparation are scheduled for December.",
+   "start": 322.37,
+   "end": 333.782
+  },
+  {
+   "t": "NIO introduced NOMI Intelligence 4.0 at NIO IN 2026.",
+   "start": 333.782,
+   "end": 339.132
+  },
+  {
+   "t": "Unlike conventional voice assistants that execute predefined commands, NOMI 4.0 is designed to understand goals, perceive context, plan actions, and coordinate vehicle functions.",
+   "start": 339.132,
+   "end": 350.995
+  },
+  {
+   "t": "Its architecture integrates NIO's own AI models, an agent framework, vehicle infrastructure, and safety mechanisms.",
+   "start": 350.995,
+   "end": 358.657
+  },
+  {
+   "t": "Three generations of vehicle AI.",
+   "start": 358.657,
+   "end": 361.219
+  },
+  {
+   "t": "Generation 1, command-based.",
+   "start": 361.219,
+   "end": 363.644
+  },
+  {
+   "t": "The customer says, set the temperature to 72 degrees.",
+   "start": 363.644,
+   "end": 367.695
+  },
+  {
+   "t": "The system executes a predefined function.",
+   "start": 367.695,
+   "end": 370.657
+  },
+  {
+   "t": "Generation 2, conversational.",
+   "start": 370.657,
+   "end": 373.357
+  },
+  {
+   "t": "The customer says, it's getting a little cold in here.",
+   "start": 373.357,
+   "end": 376.532
+  },
+  {
+   "t": "The system interprets natural language and adjusts the climate.",
+   "start": 376.532,
+   "end": 380.495
+  },
+  {
+   "t": "Generation 3, goal-oriented agent.",
+   "start": 380.495,
+   "end": 383.607
+  },
+  {
+   "t": "The customer says, help me get comfortable for a 30-minute nap.",
+   "start": 383.607,
+   "end": 387.594
+  },
+  {
+   "t": "The system could coordinate supported climate, seating, lighting, media, notifications, and energy management functions, subject to permissions.",
+   "start": 387.594,
+   "end": 396.532
+  },
+  {
+   "t": "These are illustrative interaction examples, not a verified list of NOMI 4.0 production functions.",
+   "start": 396.532,
+   "end": 403.495
+  },
+  {
+   "t": "The third generation is where automotive UX becomes substantially different.",
+   "start": 403.495,
+   "end": 408.094
+  },
+  {
+   "t": "The designer is no longer defining a single interaction flow.",
+   "start": 408.094,
+   "end": 412.157
+  },
+  {
+   "t": "The designer must define the rules governing potentially thousands of combinations of vehicle functions.",
+   "start": 412.157,
+   "end": 418.219
+  },
+  {
+   "t": "NIO's phased rollout.",
+   "start": 418.219,
+   "end": 420.007
+  },
+  {
+   "t": "December 2026: Cedar 2.0.0 is planned as the first software release incorporating NOMI Intelligence 4.0, following regulatory filing and clearance.",
+   "start": 420.007,
+   "end": 432.007
+  },
+  {
+   "t": "The second quarter of 2027: Cedar S and Banyan systems are expected to receive the technology following adaptation.",
+   "start": 432.007,
+   "end": 440.42
+  },
+  {
+   "t": "Later deployment: planned expansion to ONVO's Coconut and Coconut-plus systems.",
+   "start": 440.42,
+   "end": 446.094
+  },
+  {
+   "t": "Manufacturer-announced roadmap, subject to regulatory clearance and software readiness.",
+   "start": 446.094,
+   "end": 451.982
+  },
+  {
+   "t": "The brief has not verified completed customer deployment this week.",
+   "start": 451.982,
+   "end": 456.182
+  },
+  {
+   "t": "Why this matters for OnStar AI.",
+   "start": 456.182,
+   "end": 458.657
+  },
+  {
+   "t": "The brief would benchmark NOMI against four possible levels of automotive intelligence.",
+   "start": 458.657,
+   "end": 463.782
+  },
+  {
+   "t": "Vehicle knowledge explains functions and vehicle conditions.",
+   "start": 463.782,
+   "end": 467.707
+  },
+  {
+   "t": "Vehicle control executes individual authorized actions.",
+   "start": 467.707,
+   "end": 471.82
+  },
+  {
+   "t": "Experience orchestration coordinates multiple vehicle functions.",
+   "start": 471.82,
+   "end": 476.245
+  },
+  {
+   "t": "Proactive ownership anticipates needs and proposes or performs permitted actions.",
+   "start": 476.245,
+   "end": 481.682
+  },
+  {
+   "t": "The biggest opportunity is the transition from vehicle control to experience orchestration.",
+   "start": 481.682,
+   "end": 487.257
+  },
+  {
+   "t": "For example, a personalized over-the-air strategy could eventually become agent-driven.",
+   "start": 487.257,
+   "end": 492.707
+  },
+  {
+   "t": "Rather than asking customers to manually discover and configure camping features, the vehicle could recognize an upcoming trip and recommend a compatible experience package.",
+   "start": 492.707,
+   "end": 503.295
+  },
+  {
+   "t": "That connects AI, personalization, over-the-air updates, connected services, and hardware capability into one experience.",
+   "start": 503.295,
+   "end": 511.857
+  },
+  {
+   "t": "Strategic takeaway: the competitive benchmark for OnStar should not simply be ChatGPT or Gemini.",
+   "start": 511.857,
+   "end": 518.682
+  },
+  {
+   "t": "It should include vehicle-native agents such as NOMI that are designed around physical vehicle capabilities.",
+   "start": 518.682,
+   "end": 524.769
+  },
+  {
+   "t": "Third, NIO WorldModel 3.0: driving intelligence continues to evolve.",
+   "start": 524.769,
+   "end": 530.444
+  },
+  {
+   "t": "December rollout target, ADAS, AI driving models, and over-the-air updates.",
+   "start": 530.444,
+   "end": 535.532
+  },
+  {
+   "t": "Alongside NOMI, NIO introduced its third-generation driving world model, NWM 3.0.",
+   "start": 535.532,
+   "end": 542.095
+  },
+  {
+   "t": "The company claims significant improvements over its previous architecture.",
+   "start": 542.095,
+   "end": 547.434
+  },
+  {
+   "t": "Driver interventions, minus 40 percent.",
+   "start": 547.434,
+   "end": 550.559
+  },
+  {
+   "t": "Overall vehicle-control latency, minus 54 percent.",
+   "start": 550.559,
+   "end": 554.784
+  },
+  {
+   "t": "Chassis-control latency, minus 78 percent.",
+   "start": 554.784,
+   "end": 558.46
+  },
+  {
+   "t": "These are NIO-reported reductions compared with its previous technology.",
+   "start": 558.46,
+   "end": 562.86
+  },
+  {
+   "t": "Test conditions and independent production-level validation are necessary before making cross-OEM comparisons.",
+   "start": 562.86,
+   "end": 570.072
+  },
+  {
+   "t": "The company also claims fivefold improvement in training efficiency.",
+   "start": 570.072,
+   "end": 574.36
+  },
+  {
+   "t": "Deployment is planned from December across eligible smart systems, subject to regulatory clearance.",
+   "start": 574.36,
+   "end": 580.835
+  },
+  {
+   "t": "Why this matters to ADAS designers.",
+   "start": 580.835,
+   "end": 583.46
+  },
+  {
+   "t": "An improvement in driving intelligence does not necessarily require more visual information.",
+   "start": 583.46,
+   "end": 589.247
+  },
+  {
+   "t": "In fact, as automation becomes more capable, the HMI may become simpler.",
+   "start": 589.247,
+   "end": 594.472
+  },
+  {
+   "t": "Early-generation ADAS interfaces emphasize what the vehicle detects: lanes, nearby vehicles, pedestrians, and other objects.",
+   "start": 594.472,
+   "end": 602.997
+  },
+  {
+   "t": "More mature interfaces could prioritize what customers actually need to understand.",
+   "start": 602.997,
+   "end": 608.235
+  },
+  {
+   "t": "Perception-centric HMI shows vehicle detected, lane detected, multiple objects displayed, and a generic system warning.",
+   "start": 608.235,
+   "end": 616.46
+  },
+  {
+   "t": "Intention-centric HMI says following slower traffic, preparing for a lane change, waiting for a safe gap, and a specific intervention requirement.",
+   "start": 616.46,
+   "end": 625.885
+  },
+  {
+   "t": "The opportunity is to move from showing intelligence toward communicating meaningful behavior.",
+   "start": 625.885,
+   "end": 631.434
+  },
+  {
+   "t": "However, an AI-generated explanation must accurately reflect the driving system's actual state and decisions.",
+   "start": 631.434,
+   "end": 638.71
+  },
+  {
+   "t": "A plausible explanation invented by a language model would be inappropriate for safety-critical communication.",
+   "start": 638.71,
+   "end": 645.322
+  },
+  {
+   "t": "Fourth, Tesla versus Waymo: two different autonomous expansion stories.",
+   "start": 645.322,
+   "end": 650.559
+  },
+  {
+   "t": "December 7, robotaxi, operational design domain, and service reliability.",
+   "start": 650.559,
+   "end": 656.61
+  },
+  {
+   "t": "Tesla expanded its Miami Robotaxi operating area, including coverage extending into Miami Beach.",
+   "start": 656.61,
+   "end": 663.534
+  },
+  {
+   "t": "Waymo continues facing technical, regulatory, and reputational challenges affecting its expansion plans.",
+   "start": 663.534,
+   "end": 670.797
+  },
+  {
+   "t": "Tesla's expansion was reported today, December 7.",
+   "start": 670.797,
+   "end": 674.847
+  },
+  {
+   "t": "Meanwhile, The Wall Street Journal reported that Waymo's freeway restrictions, school-bus safety concerns, and difficulties securing Washington, D.C., testing permissions are complicating its expansion.",
+   "start": 674.847,
+   "end": 687.284
+  },
+  {
+   "t": "Waymo nevertheless reports approximately a fleet size of 4,000-plus vehicles, and 500,000 paid rides per week.",
+   "start": 687.284,
+   "end": 695.235
+  },
+  {
+   "t": "These are reported company figures, not independently audited operational statistics.",
+   "start": 695.235,
+   "end": 700.909
+  },
+  {
+   "t": "Why this matters.",
+   "start": 700.909,
+   "end": 702.397
+  },
+  {
+   "t": "The temptation is to compare autonomous-driving companies using a single metric: miles driven, fleet size, service area, or number of cities.",
+   "start": 702.397,
+   "end": 711.76
+  },
+  {
+   "t": "But these metrics measure different things.",
+   "start": 711.76,
+   "end": 714.247
+  },
+  {
+   "t": "The brief would use a more comprehensive autonomous experience scorecard.",
+   "start": 714.247,
+   "end": 718.597
+  },
+  {
+   "t": "Geographic coverage: where the service operates.",
+   "start": 718.597,
+   "end": 722.072
+  },
+  {
+   "t": "Operational availability: when customers can use it.",
+   "start": 722.072,
+   "end": 726.147
+  },
+  {
+   "t": "Fleet utilization: efficiency of vehicle deployment.",
+   "start": 726.147,
+   "end": 730.222
+  },
+  {
+   "t": "Journey completion: reliability of customer trips.",
+   "start": 730.222,
+   "end": 734.059
+  },
+  {
+   "t": "Safety performance: risk within comparable operating conditions.",
+   "start": 734.059,
+   "end": 738.622
+  },
+  {
+   "t": "Intervention requirements: remaining human involvement.",
+   "start": 738.622,
+   "end": 742.434
+  },
+  {
+   "t": "Regulatory acceptance: permission to operate and expand.",
+   "start": 742.434,
+   "end": 746.784
+  },
+  {
+   "t": "Customer confidence: understanding and trust.",
+   "start": 746.784,
+   "end": 750.434
+  },
+  {
+   "t": "A large operating area does not automatically establish a higher automation level or better safety performance.",
+   "start": 750.434,
+   "end": 757.309
+  },
+  {
+   "t": "Relevance to Super Cruise.",
+   "start": 757.309,
+   "end": 759.335
+  },
+  {
+   "t": "A similar framework could be applied to personally owned vehicles.",
+   "start": 759.335,
+   "end": 763.172
+  },
+  {
+   "t": "Instead of emphasizing supported highway mileage alone, consider measuring the percentage of a customer's actual journeys during which the intended automation experience is available.",
+   "start": 763.172,
+   "end": 773.985
+  },
+  {
+   "t": "That would be a more personally meaningful measure of ADAS value.",
+   "start": 773.985,
+   "end": 777.809
+  },
+  {
+   "t": "Fifth, Hyundai IONIQ 5 Robotaxi: the hidden energy cost of autonomy.",
+   "start": 777.809,
+   "end": 783.022
+  },
+  {
+   "t": "December 7, EV architecture, autonomous-driving hardware, and energy management.",
+   "start": 783.022,
+   "end": 788.76
+  },
+  {
+   "t": "New reporting indicates that the Hyundai IONIQ 5 Robotaxi has a rated range of approximately 168 miles, compared with 318 miles for the referenced standard IONIQ 5 configuration.",
+   "start": 788.76,
+   "end": 801.347
+  },
+  {
+   "t": "Reported range difference: 150 miles.",
+   "start": 801.347,
+   "end": 805.122
+  },
+  {
+   "t": "Relative reduction: 47.2 percent.",
+   "start": 805.122,
+   "end": 808.947
+  },
+  {
+   "t": "These are reported ratings for different configurations.",
+   "start": 808.947,
+   "end": 812.347
+  },
+  {
+   "t": "The entire difference cannot be attributed to autonomous-driving electronics alone; vehicle mass, aerodynamics, battery configuration, and test conditions may contribute.",
+   "start": 812.347,
+   "end": 823.572
+  },
+  {
+   "t": "Why this is particularly relevant to SDV hardware strategy.",
+   "start": 823.572,
+   "end": 828.477
+  },
+  {
+   "t": "When evaluating future autonomous-driving hardware, OEMs typically focus on camera resolution, sensor coverage, compute performance, memory, and networking.",
+   "start": 828.477,
+   "end": 838.89
+  },
+  {
+   "t": "Energy consumption deserves equal attention.",
+   "start": 838.89,
+   "end": 842.077
+  },
+  {
+   "t": "More powerful computing, additional sensors, cooling systems, and always-on connectivity can create additional energy demand.",
+   "start": 842.077,
+   "end": 850.015
+  },
+  {
+   "t": "That affects both driving and stationary experiences.",
+   "start": 850.015,
+   "end": 853.715
+  },
+  {
+   "t": "Interactive concept: the energy cost of always-on intelligence.",
+   "start": 853.715,
+   "end": 858.452
+  },
+  {
+   "t": "The intelligence energy simulator is labeled hypothetical engineering scenarios, not measured Hyundai or GM hardware consumption.",
+   "start": 858.452,
+   "end": 866.653
+  },
+  {
+   "t": "Additional system power, 500 watts.",
+   "start": 866.653,
+   "end": 869.952
+  },
+  {
+   "t": "Operating duration, 8 hours.",
+   "start": 869.952,
+   "end": 872.29
+  },
+  {
+   "t": "Usable battery capacity, 100 kilowatt-hours.",
+   "start": 872.29,
+   "end": 876.215
+  },
+  {
+   "t": "Vehicle efficiency, 3.0 miles per kilowatt-hour.",
+   "start": 876.215,
+   "end": 880.477
+  },
+  {
+   "t": "Additional energy consumed, 4.0 kilowatt-hours.",
+   "start": 880.477,
+   "end": 884.69
+  },
+  {
+   "t": "Equivalent driving range, 12.0 miles.",
+   "start": 884.69,
+   "end": 888.19
+  },
+  {
+   "t": "Battery capacity consumed, 4.0 percent.",
+   "start": 888.19,
+   "end": 891.14
+  },
+  {
+   "t": "Daily energy at this usage, 4.0 kilowatt-hours.",
+   "start": 891.14,
+   "end": 895.19
+  },
+  {
+   "t": "Simple constant-power model.",
+   "start": 895.19,
+   "end": 897.352
+  },
+  {
+   "t": "Excludes cooling variability, power conversion losses, propulsion changes, and other vehicle loads.",
+   "start": 897.352,
+   "end": 904.077
+  },
+  {
+   "t": "The design opportunity: adaptive intelligence power management.",
+   "start": 904.077,
+   "end": 908.503
+  },
+  {
+   "t": "A future SDV could operate different computing and sensing configurations depending on the customer's current activity.",
+   "start": 908.503,
+   "end": 915.865
+  },
+  {
+   "t": "Parked and unoccupied: low-power security and connectivity.",
+   "start": 915.865,
+   "end": 920.102
+  },
+  {
+   "t": "Occupied and stationary: cabin sensing, comfort, entertainment.",
+   "start": 920.102,
+   "end": 924.852
+  },
+  {
+   "t": "Manual driving: safety systems and driver monitoring.",
+   "start": 924.852,
+   "end": 928.778
+  },
+  {
+   "t": "Supervised automation: active driving perception and compute.",
+   "start": 928.778,
+   "end": 933.49
+  },
+  {
+   "t": "Higher automation: additional validated sensing and redundancy.",
+   "start": 933.49,
+   "end": 938.153
+  },
+  {
+   "t": "Any changes to safety-critical hardware availability must remain governed by validated engineering policies.",
+   "start": 938.153,
+   "end": 945.24
+  },
+  {
+   "t": "The UX opportunity is to translate energy consumption into understandable customer value without exposing unnecessary technical complexity.",
+   "start": 945.24,
+   "end": 954.54
+  },
+  {
+   "t": "Strategic takeaway: future SDV hardware decisions should evaluate capability per dollar and capability per watt.",
+   "start": 954.54,
+   "end": 962.29
+  },
+  {
+   "t": "Sixth, connected services: AI-powered commerce becomes a potential revenue layer.",
+   "start": 962.29,
+   "end": 968.028
+  },
+  {
+   "t": "FORVIA's CES announcement deserves a second look from a business-model perspective.",
+   "start": 968.028,
+   "end": 973.227
+  },
+  {
+   "t": "Its platform proposes integrating payments for charging, parking, and content into conversational requests, with customer confirmation.",
+   "start": 973.227,
+   "end": 981.815
+  },
+  {
+   "t": "This introduces a potential alternative to the conventional automotive subscription model.",
+   "start": 981.815,
+   "end": 987.29
+  },
+  {
+   "t": "The brief lists subscription, premium connectivity; capability licensing, advanced driver assistance; one-time purchase, optional digital feature; transaction commission, charging or parking; service referral, hotel or maintenance booking; and business partnership, integrated third-party services.",
+   "start": 987.29,
+   "end": 1006.24
+  },
+  {
+   "t": "The AI commerce revenue simulator is an illustrative gross revenue model for an automotive service ecosystem.",
+   "start": 1006.24,
+   "end": 1013.102
+  },
+  {
+   "t": "Eligible vehicle fleet, 250,000.",
+   "start": 1013.102,
+   "end": 1016.753
+  },
+  {
+   "t": "Active customer participation, 40 percent.",
+   "start": 1016.753,
+   "end": 1020.19
+  },
+  {
+   "t": "Monthly transactions per active user, 6.",
+   "start": 1020.19,
+   "end": 1023.352
+  },
+  {
+   "t": "Average transaction value, 25 dollars.",
+   "start": 1023.352,
+   "end": 1026.878
+  },
+  {
+   "t": "OEM commission, 5 percent.",
+   "start": 1026.878,
+   "end": 1029.152
+  },
+  {
+   "t": "Annual gross commission revenue, 9 million dollars.",
+   "start": 1029.152,
+   "end": 1032.902
+  },
+  {
+   "t": "Five-year gross revenue, 45 million dollars.",
+   "start": 1032.902,
+   "end": 1036.39
+  },
+  {
+   "t": "Annual revenue per eligible vehicle, 36 dollars.",
+   "start": 1036.39,
+   "end": 1040.49
+  },
+  {
+   "t": "Active customers, 100,000.",
+   "start": 1040.49,
+   "end": 1043.178
+  },
+  {
+   "t": "Assumes constant fleet size and usage.",
+   "start": 1043.178,
+   "end": 1046.078
+  },
+  {
+   "t": "Excludes partner costs, payment processing, AI inference, refunds, customer acquisition, and taxes.",
+   "start": 1046.078,
+   "end": 1053.253
+  },
+  {
+   "t": "The benefit of this model is that customers may not need another monthly subscription.",
+   "start": 1053.253,
+   "end": 1058.253
+  },
+  {
+   "t": "The OEM generates revenue when the customer completes a genuinely useful transaction.",
+   "start": 1058.253,
+   "end": 1063.703
+  },
+  {
+   "t": "But the experience must remain transparent.",
+   "start": 1063.703,
+   "end": 1066.703
+  },
+  {
+   "t": "Customers should know what they are buying, how much it costs, and whether commercial partnerships influence recommendations.",
+   "start": 1066.703,
+   "end": 1073.79
+  },
+  {
+   "t": "Seventh, standards watch: AI authority and cybersecurity.",
+   "start": 1073.79,
+   "end": 1078.303
+  },
+  {
+   "t": "December 3 industry update, connected vehicle security, and lifecycle governance.",
+   "start": 1078.303,
+   "end": 1084.053
+  },
+  {
+   "t": "A December automotive industry update from Foley and Lardner highlights a cybersecurity demonstration involving Bluetooth vulnerabilities in the Volkswagen ID.4, potentially exposing vehicle controls and personal information.",
+   "start": 1084.053,
+   "end": 1098.19
+  },
+  {
+   "t": "This is particularly relevant as vehicle AI agents gain access to more connected services and physical functions.",
+   "start": 1098.19,
+   "end": 1105.265
+  },
+  {
+   "t": "A vehicle-native AI agent potentially creates a new interface between external information and vehicle-control systems.",
+   "start": 1105.265,
+   "end": 1113.503
+  },
+  {
+   "t": "That means security cannot be treated solely as a backend engineering responsibility.",
+   "start": 1113.503,
+   "end": 1118.778
+  },
+  {
+   "t": "Standards worth following.",
+   "start": 1118.778,
+   "end": 1120.591
+  },
+  {
+   "t": "ISO/SAE 21434, automotive cybersecurity engineering.",
+   "start": 1120.591,
+   "end": 1126.228
+  },
+  {
+   "t": "UNECE R155, cybersecurity management requirements.",
+   "start": 1126.228,
+   "end": 1130.878
+  },
+  {
+   "t": "UNECE R156, software-update management.",
+   "start": 1130.878,
+   "end": 1134.503
+  },
+  {
+   "t": "ISO 24089, software-update engineering.",
+   "start": 1134.503,
+   "end": 1138.678
+  },
+  {
+   "t": "ISO 21448, SOTIF, risks from limitations of intended functionality.",
+   "start": 1138.678,
+   "end": 1144.853
+  },
+  {
+   "t": "ISO/PAS 8800, AI-related safety in road vehicles.",
+   "start": 1144.853,
+   "end": 1150.14
+  },
+  {
+   "t": "SAE J3016, automation levels and human responsibility.",
+   "start": 1150.14,
+   "end": 1155.128
+  },
+  {
+   "t": "The brief did not identify a major newly finalized automotive AI-agent-specific HMI standard during this week's coverage.",
+   "start": 1155.128,
+   "end": 1162.966
+  },
+  {
+   "t": "These are existing frameworks relevant to the emerging problem.",
+   "start": 1162.966,
+   "end": 1166.828
+  },
+  {
+   "t": "The new UX responsibility.",
+   "start": 1166.828,
+   "end": 1169.053
+  },
+  {
+   "t": "An intelligent assistant must distinguish between four different concepts.",
+   "start": 1169.053,
+   "end": 1173.565
+  },
+  {
+   "t": "Understanding: what does the customer want?",
+   "start": 1173.565,
+   "end": 1176.753
+  },
+  {
+   "t": "Capability: can the vehicle perform the requested action?",
+   "start": 1176.753,
+   "end": 1180.953
+  },
+  {
+   "t": "Authority: is the requester permitted to perform it?",
+   "start": 1180.953,
+   "end": 1184.603
+  },
+  {
+   "t": "Safety: is the action appropriate under current conditions?",
+   "start": 1184.603,
+   "end": 1188.603
+  },
+  {
+   "t": "Understanding a request should never automatically grant authority to execute it.",
+   "start": 1188.603,
+   "end": 1193.565
+  },
+  {
+   "t": "Eighth, research watch: reclined seating and autonomous cabin safety.",
+   "start": 1193.565,
+   "end": 1198.128
+  },
+  {
+   "t": "December 7, occupant safety, interior architecture, and stationary and autonomous experiences.",
+   "start": 1198.128,
+   "end": 1205.091
+  },
+  {
+   "t": "New research coverage published today highlights simulation work investigating how occupant body size influences injury risk in reclined automotive seating positions.",
+   "start": 1205.091,
+   "end": 1215.028
+  },
+  {
+   "t": "The findings are relevant to future autonomous interiors, where customers may expect greater freedom to relax, recline, work, or sleep.",
+   "start": 1215.028,
+   "end": 1223.716
+  },
+  {
+   "t": "However, the brief has not independently verified the complete underlying study methodology or quantitative injury results, so it would treat this as a research lead rather than established production design guidance.",
+   "start": 1223.716,
+   "end": 1236.253
+  },
+  {
+   "t": "Why this matters.",
+   "start": 1236.253,
+   "end": 1237.703
+  },
+  {
+   "t": "A seating position that is comfortable while parked may not be appropriate while driving.",
+   "start": 1237.703,
+   "end": 1242.653
+  },
+  {
+   "t": "This creates a direct relationship between physical interior design, vehicle state, automation capability, restraint systems, and HMI.",
+   "start": 1242.653,
+   "end": 1251.666
+  },
+  {
+   "t": "The conceptual posture illustration, not validated seating angles or safety recommendations, shows three postures: upright, relaxed, and reclined.",
+   "start": 1251.666,
+   "end": 1261.841
+  },
+  {
+   "t": "The line under the panels reads: different postures require different safety evaluations.",
+   "start": 1261.841,
+   "end": 1267.703
+  },
+  {
+   "t": "The brief distinguishes three experience envelopes.",
+   "start": 1267.703,
+   "end": 1271.091
+  },
+  {
+   "t": "Parked relaxation: comfort, energy management, environmental safety.",
+   "start": 1271.091,
+   "end": 1276.241
+  },
+  {
+   "t": "Moving passenger comfort: validated restraint and seating configuration.",
+   "start": 1276.241,
+   "end": 1281.466
+  },
+  {
+   "t": "Driver fallback readiness: appropriate position and readiness for required intervention.",
+   "start": 1281.466,
+   "end": 1287.153
+  },
+  {
+   "t": "Higher automation does not automatically make every seating configuration safe.",
+   "start": 1287.153,
+   "end": 1292.241
+  },
+  {
+   "t": "The restraint architecture must support the intended occupant posture.",
+   "start": 1292.241,
+   "end": 1296.466
+  },
+  {
+   "t": "Strategic takeaway: future autonomous interior concepts need to define the relationship between comfort freedom and validated occupant protection before promising new experiences.",
+   "start": 1296.466,
+   "end": 1308.128
+  },
+  {
+   "t": "This week's design concept: Agent-Defined Vehicle.",
+   "start": 1308.128,
+   "end": 1312.003
+  },
+  {
+   "t": "The FORVIA and NIO announcements suggest a useful evolution of the software-defined vehicle concept.",
+   "start": 1312.003,
+   "end": 1318.091
+  },
+  {
+   "t": "The brief would call it the Agent-Defined Vehicle, or ADV, as a proposed design framework, not an established industry standard.",
+   "start": 1318.091,
+   "end": 1326.015
+  },
+  {
+   "t": "The distinction between SDV and ADV is important.",
+   "start": 1326.015,
+   "end": 1329.728
+  },
+  {
+   "t": "An SDV enables new experiences through software.",
+   "start": 1329.728,
+   "end": 1333.403
+  },
+  {
+   "t": "An agent-driven vehicle could dynamically coordinate existing software capabilities around customer intentions.",
+   "start": 1333.403,
+   "end": 1340.453
+  },
+  {
+   "t": "That creates a new design dimension: levels of delegated authority.",
+   "start": 1340.453,
+   "end": 1345.103
+  },
+  {
+   "t": "Interactive concept: levels of vehicle AI authority.",
+   "start": 1345.103,
+   "end": 1349.241
+  },
+  {
+   "t": "Future vehicle AI, illustrative UX prototype.",
+   "start": 1349.241,
+   "end": 1353.153
+  },
+  {
+   "t": "Prepare my vehicle for tomorrow's camping trip.",
+   "start": 1353.153,
+   "end": 1356.091
+  },
+  {
+   "t": "Customer-selected authority level.",
+   "start": 1356.091,
+   "end": 1358.578
+  },
+  {
+   "t": "Level 1, inform me.",
+   "start": 1358.578,
+   "end": 1360.353
+  },
+  {
+   "t": "Level 2, recommend actions.",
+   "start": 1360.353,
+   "end": 1362.603
+  },
+  {
+   "t": "Level 3, execute with confirmation.",
+   "start": 1362.603,
+   "end": 1365.678
+  },
+  {
+   "t": "Level 4, pre-authorized delegation.",
+   "start": 1365.678,
+   "end": 1368.428
+  },
+  {
+   "t": "The shown response is recommend: I recommend charging tonight, preparing the route, and checking your camping accessories.",
+   "start": 1368.428,
+   "end": 1375.778
+  },
+  {
+   "t": "Permitted workflow in this illustrative scenario: analyze vehicle status, review trip requirements, propose charging plan, recommend camping preparation.",
+   "start": 1375.778,
+   "end": 1385.703
+  },
+  {
+   "t": "AI proposes a coordinated plan.",
+   "start": 1385.703,
+   "end": 1388.942
+  },
+  {
+   "t": "The customer decides what to execute.",
+   "start": 1388.942,
+   "end": 1391.63
+  },
+  {
+   "t": "These are proposed AI permission levels, unrelated to SAE driving-automation levels.",
+   "start": 1391.63,
+   "end": 1397.242
+  },
+  {
+   "t": "Safety-critical controls remain governed by separately validated vehicle systems.",
+   "start": 1397.242,
+   "end": 1402.492
+  },
+  {
+   "t": "This could become a foundational component of an automotive AI design system.",
+   "start": 1402.492,
+   "end": 1407.255
+  },
+  {
+   "t": "Rather than defining whether AI is simply enabled or disabled, customers could determine how proactively it participates in their ownership experience.",
+   "start": 1407.255,
+   "end": 1416.33
+  },
+  {
+   "t": "CES 2027: what the brief would start preparing to benchmark.",
+   "start": 1416.33,
+   "end": 1421.479
+  },
+  {
+   "t": "CES is now approximately one month away.",
+   "start": 1421.479,
+   "end": 1424.692
+  },
+  {
+   "t": "FORVIA's announcement provides an early indication of the themes worth investigating.",
+   "start": 1424.692,
+   "end": 1429.83
+  },
+  {
+   "t": "Automotive AI agents: goal-oriented execution rather than conversational demos.",
+   "start": 1429.83,
+   "end": 1435.892
+  },
+  {
+   "t": "Centralized compute: future AI capability and hardware headroom.",
+   "start": 1435.892,
+   "end": 1440.642
+  },
+  {
+   "t": "Interior sensing: occupant awareness, posture, personalization.",
+   "start": 1440.642,
+   "end": 1446.192
+  },
+  {
+   "t": "ADAS: intention communication and behavioral refinement.",
+   "start": 1446.192,
+   "end": 1450.705
+  },
+  {
+   "t": "Connected services: integrated transactions and customer value.",
+   "start": 1450.705,
+   "end": 1455.554
+  },
+  {
+   "t": "Stationary experiences: energy-aware comfort and productivity.",
+   "start": 1455.554,
+   "end": 1460.505
+  },
+  {
+   "t": "HMI development tools: faster prototyping and reusable experience logic.",
+   "start": 1460.505,
+   "end": 1466.455
+  },
+  {
+   "t": "Over-the-air architecture: modular deployment and hardware compatibility.",
+   "start": 1466.455,
+   "end": 1471.53
+  },
+  {
+   "t": "The brief would evaluate demonstrations against three separate criteria: experience desirability, technical feasibility, and production readiness.",
+   "start": 1471.53,
+   "end": 1480.717
+  },
+  {
+   "t": "A compelling concept demonstration is valuable, but it is not necessarily evidence that the architecture can support the same experience reliably at scale.",
+   "start": 1480.717,
+   "end": 1490.205
+  },
+  {
+   "t": "What the brief would bring into the next GM design review.",
+   "start": 1490.205,
+   "end": 1493.592
+  },
+  {
+   "t": "Very high: should OnStar AI evolve from a conversational assistant into a vehicle-native experience agent?",
+   "start": 1493.592,
+   "end": 1501.142
+  },
+  {
+   "t": "Very high: which vehicle APIs and permissions must be defined before SOP?",
+   "start": 1501.142,
+   "end": 1506.667
+  },
+  {
+   "t": "Very high: can we quantify the energy cost of future AI and autonomous-driving hardware?",
+   "start": 1506.667,
+   "end": 1512.917
+  },
+  {
+   "t": "High: can our SDV architecture support multiple AI models without fragmenting the customer experience?",
+   "start": 1512.917,
+   "end": 1520.017
+  },
+  {
+   "t": "High: should our digital revenue model include AI-mediated service transactions?",
+   "start": 1520.017,
+   "end": 1525.479
+  },
+  {
+   "t": "High: how do stationary and automated-driving experiences affect seating and occupant-safety requirements?",
+   "start": 1525.479,
+   "end": 1532.429
+  },
+  {
+   "t": "Bottom line.",
+   "start": 1532.429,
+   "end": 1533.592
+  },
+  {
+   "t": "This week's most important developments point toward a new automotive experience architecture.",
+   "start": 1533.592,
+   "end": 1539.08
+  },
+  {
+   "t": "FORVIA is connecting AI with applications, navigation, and commercial services.",
+   "start": 1539.08,
+   "end": 1544.642
+  },
+  {
+   "t": "NIO is moving from conversational assistance toward vehicle-native agents.",
+   "start": 1544.642,
+   "end": 1549.367
+  },
+  {
+   "t": "Autonomous-driving operators continue confronting the realities of scaling safely.",
+   "start": 1549.367,
+   "end": 1554.617
+  },
+  {
+   "t": "And Hyundai's robotaxi range figures raise important questions about the energy cost of increasingly intelligent hardware.",
+   "start": 1554.617,
+   "end": 1561.88
+  },
+  {
+   "t": "For 2029 to 2035 SDV strategy, the brief would organize future requirements around five dimensions: hardware capability, software services, AI intelligence, delegated authority, and customer experience.",
+   "start": 1561.88,
+   "end": 1577.054
+  },
+  {
+   "t": "The question it would carry into this week is: if customers no longer need to operate every vehicle function themselves, what should they delegate to the vehicle, and what should always remain under their control?",
+   "start": 1577.054,
+   "end": 1588.817
+  },
+  {
+   "t": "That could become one of the defining automotive UX questions of the next decade.",
+   "start": 1588.817,
+   "end": 1593.667
+  },
+  {
+   "t": "Coverage note.",
+   "start": 1593.667,
+   "end": 1595.054
+  },
+  {
+   "t": "This week's verified news was stronger in supplier AI platforms, autonomous mobility, and connected-service architecture than in new production cockpit launches.",
+   "start": 1595.054,
+   "end": 1604.78
+  },
+  {
+   "t": "The brief included NIO's late-November announcement because of its planned December rollout, and clearly distinguished manufacturer claims, future deployment plans, research leads, and its own proposed design frameworks.",
+   "start": 1604.78,
+   "end": 1617.36
+  }
+ ]
+}

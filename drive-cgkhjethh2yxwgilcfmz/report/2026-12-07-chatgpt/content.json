@@ -1,0 +1,376 @@
+{
+  "headlines": [
+    {
+      "h": "FORVIA previews CES 2027: The agent-driven cockpit",
+      "t": "FORVIA announced its technology direction for CES 2027, which will take place January 6–9 in Las Vegas. The company will showcase its Symbiotic Cabin Experience, combining intelligent cockpit electronics, seating, occupant sensing, personalization, and connected services. The most interesting component is its Appning-based digital ecosystem. Integrated applications: 300+ certified apps, according to FORVIA. AI architecture: model-agnostic, OEM-selectable AI models. The announced platform combines navigation, an AI agent, integrated applications, in-car payments, contextual recommendations, and tools for testing new services. FORVIA also says OEM designers can restyle the interface and preview changes in a running vehicle without rebuilding the software. These are supplier-announced capabilities that will be demonstrated at CES, not independently verified production results.",
+      "why": "Consider a customer making the following request: “Find somewhere to charge, get dinner, and stay overnight along my route.” A conventional infotainment system requires the customer to interact with several separate applications. An agent-driven cockpit could coordinate those services into one journey. The customer no longer needs to know which application performs each task. This fundamentally changes the role of the automotive app ecosystem. Strategic takeaway: Automotive AI needs a customer-interest policy in addition to a safety policy.",
+      "s": [
+        "forvia_ces"
+      ],
+      "tags": [
+        "FORVIA"
+      ]
+    },
+    {
+      "h": "NIO NOMI Intelligence 4.0: One of the most important AI benchmarks for OnStar",
+      "t": "Although announced shortly before this week's coverage window, NIO's new AI architecture deserves special attention because its initial software filing and deployment preparation are scheduled for December. NIO introduced NOMI Intelligence 4.0 at NIO IN 2026. Unlike conventional voice assistants that execute predefined commands, NOMI 4.0 is designed to understand goals, perceive context, plan actions, and coordinate vehicle functions. Its architecture integrates NIO's own AI models, an agent framework, vehicle infrastructure, and safety mechanisms.",
+      "why": "The third generation is where automotive UX becomes substantially different. The designer is no longer defining a single interaction flow. The designer must define the rules governing potentially thousands of combinations of vehicle functions. Strategic takeaway: The competitive benchmark for OnStar should not simply be ChatGPT or Gemini. It should include vehicle-native agents such as NOMI that are designed around physical vehicle capabilities.",
+      "s": [
+        "nio_nomi"
+      ],
+      "tags": [
+        "NIO"
+      ]
+    },
+    {
+      "h": "Tesla versus Waymo: Two different autonomous expansion stories",
+      "t": "Tesla expanded its Miami Robotaxi operating area, including coverage extending into Miami Beach. Waymo continues facing technical, regulatory, and reputational challenges affecting its expansion plans. Tesla's expansion was reported today, December 7. Meanwhile, The Wall Street Journal reported that Waymo's freeway restrictions, school-bus safety concerns, and difficulties securing Washington, D.C., testing permissions are complicating its expansion. Waymo nevertheless reports approximately a fleet size of 4,000+ vehicles and 500,000 paid rides per week. These are reported company figures, not independently audited operational statistics.",
+      "why": "The contrast highlights the difference between geographic expansion, operational reliability, regulatory acceptance, and customer trust. A large operating area does not automatically establish a higher automation level or better safety performance.",
+      "s": [
+        "ev_tesla_miami",
+        "wsj_waymo"
+      ],
+      "tags": [
+        "Tesla",
+        "Waymo"
+      ]
+    },
+    {
+      "h": "Hyundai IONIQ 5 Robotaxi: The hidden energy cost of autonomy",
+      "t": "New reporting indicates that the Hyundai IONIQ 5 Robotaxi has a rated range of approximately 168 miles, compared with 318 miles for the referenced standard IONIQ 5 configuration. Reported range difference: 150 miles. Relative reduction: 47.2%. Reported ratings for different configurations. The entire difference cannot be attributed to autonomous-driving electronics alone; vehicle mass, aerodynamics, battery configuration, and test conditions may contribute.",
+      "why": "Newly reported range figures highlight why autonomous-driving hardware and energy management need to be evaluated together. Strategic takeaway: Future SDV hardware decisions should evaluate capability per dollar and capability per watt.",
+      "s": [
+        "ev_ioniq"
+      ],
+      "tags": [
+        "Hyundai"
+      ]
+    }
+  ],
+  "watch": [
+    {
+      "t": "FORVIA will showcase its Symbiotic Cabin Experience at CES 2027, January 6–9 in Las Vegas. These are supplier-announced capabilities that will be demonstrated at CES, not independently verified production results.",
+      "s": [
+        "forvia_ces"
+      ],
+      "tags": [
+        "FORVIA"
+      ]
+    },
+    {
+      "t": "December 2026: Cedar 2.0.0 is planned as the first software release incorporating NOMI Intelligence 4.0, following regulatory filing and clearance. Q2 2027: Cedar S and Banyan systems are expected to receive the technology following adaptation. Later deployment: planned expansion to ONVO's Coconut and Coconut+ systems. Manufacturer-announced roadmap, subject to regulatory clearance and software readiness. I have not verified completed customer deployment this week.",
+      "s": [
+        "nio_nomi"
+      ],
+      "tags": [
+        "NIO"
+      ]
+    },
+    {
+      "t": "NIO WorldModel 3.0 deployment is planned from December across eligible smart systems, subject to regulatory clearance.",
+      "tags": [
+        "NIO"
+      ]
+    },
+    {
+      "t": "Coverage note: This week's verified news was stronger in supplier AI platforms, autonomous mobility, and connected-service architecture than in new production cockpit launches. I included NIO's late-November announcement because of its planned December rollout, and clearly distinguished manufacturer claims, future deployment plans, research leads, and my own proposed design frameworks.",
+      "tags": [
+        "NIO"
+      ]
+    }
+  ],
+  "robotaxi_table": {
+    "columns": [
+      "Operator",
+      "This week",
+      "Notes"
+    ],
+    "rows": [
+      [
+        {
+          "t": "Tesla",
+          "operator_id": "tesla"
+        },
+        {
+          "t": "Expanded its Miami Robotaxi operating area, including coverage extending into Miami Beach.",
+          "s": [
+            "ev_tesla_miami"
+          ]
+        },
+        {
+          "t": "Tesla's expansion was reported today, December 7."
+        }
+      ],
+      [
+        {
+          "t": "Waymo",
+          "operator_id": "waymo"
+        },
+        {
+          "t": "Continues facing technical, regulatory, and reputational challenges affecting its expansion plans.",
+          "s": [
+            "wsj_waymo"
+          ]
+        },
+        {
+          "t": "The Wall Street Journal reported that Waymo's freeway restrictions, school-bus safety concerns, and difficulties securing Washington, D.C., testing permissions are complicating its expansion. Waymo nevertheless reports approximately 4,000+ vehicles and 500,000 paid rides per week. These are reported company figures, not independently audited operational statistics."
+        }
+      ],
+      [
+        {
+          "t": "Hyundai IONIQ 5 Robotaxi"
+        },
+        {
+          "t": "Rated range of approximately 168 miles, compared with 318 miles for the referenced standard IONIQ 5 configuration.",
+          "s": [
+            "ev_ioniq"
+          ]
+        },
+        {
+          "t": "Reported range difference 150 miles; relative reduction 47.2%. The entire difference cannot be attributed to autonomous-driving electronics alone; vehicle mass, aerodynamics, battery configuration, and test conditions may contribute."
+        }
+      ]
+    ]
+  },
+  "adas_table": {
+    "columns": [
+      "Platform",
+      "This week",
+      "Notes"
+    ],
+    "rows": [
+      [
+        {
+          "t": "NIO WorldModel 3.0"
+        },
+        {
+          "t": "NIO introduced its third-generation driving world model, NWM 3.0. The company claims significant improvements over its previous architecture."
+        },
+        {
+          "t": "NIO-reported reductions compared with its previous technology: driver interventions −40%, overall vehicle-control latency −54%, chassis-control latency −78%. The company also claims fivefold improvement in training efficiency. Deployment is planned from December across eligible smart systems, subject to regulatory clearance. Test conditions and independent production-level validation are necessary before making cross-OEM comparisons."
+        }
+      ]
+    ]
+  },
+  "deep": [
+    {
+      "h": "Automotive UX is becoming service orchestration",
+      "tags": [
+        "FORVIA"
+      ],
+      "items": [
+        {
+          "t": "Consider a customer making the following request: “Find somewhere to charge, get dinner, and stay overnight along my route.” A conventional infotainment system requires the customer to interact with several separate applications. An agent-driven cockpit could coordinate those services into one journey. The brief's illustrative experience architecture inspired by FORVIA's announcement runs from customer intention to the vehicle AI agent, which branches to charging, dining, hotel, and navigation, then to permissions and confirmation, and finally to one coordinated experience. The customer no longer needs to know which application performs each task.",
+          "s": [
+            "forvia_ces"
+          ]
+        },
+        {
+          "t": "The brief contrasts traditional infotainment with agent-driven infotainment: application launcher versus intent-driven interface; customer selects applications versus AI selects appropriate services; independent transactions versus coordinated transactions; customer manages workflows versus AI plans workflows; screen-centric interaction versus multimodal interaction; static application availability versus contextual service availability.",
+          "s": [
+            "forvia_ces"
+          ]
+        }
+      ]
+    },
+    {
+      "h": "The business opportunity—and risk",
+      "tags": [
+        "FORVIA"
+      ],
+      "items": [
+        {
+          "t": "FORVIA is also exploring integrated payments and contextual advertising. This creates potential revenue opportunities beyond conventional subscriptions, including charging transactions, parking, accommodation, entertainment, and service referrals. However, the assistant must not prioritize commercial partnerships over the customer's interests without disclosure. Imagine an AI recommending a charging station because the OEM receives a commission, even though another station is cheaper and more convenient. That could undermine trust in the entire vehicle intelligence platform. Strategic takeaway: Automotive AI needs a customer-interest policy in addition to a safety policy.",
+          "s": [
+            "forvia_ces"
+          ]
+        }
+      ]
+    },
+    {
+      "h": "Three generations of vehicle AI",
+      "tags": [
+        "NIO"
+      ],
+      "items": [
+        {
+          "t": "Generation 1 — Command-based. Customer: “Set the temperature to 72 degrees.” The system executes a predefined function. Generation 2 — Conversational. Customer: “It's getting a little cold in here.” The system interprets natural language and adjusts the climate. Generation 3 — Goal-oriented agent. Customer: “Help me get comfortable for a 30-minute nap.” The system could coordinate supported climate, seating, lighting, media, notifications, and energy management functions, subject to permissions. Illustrative interaction examples, not a verified list of NOMI 4.0 production functions.",
+          "s": [
+            "nio_nomi"
+          ]
+        }
+      ]
+    },
+    {
+      "h": "Why this matters for OnStar AI",
+      "tags": [
+        "NIO"
+      ],
+      "items": [
+        {
+          "t": "The brief would benchmark NOMI against four possible levels of automotive intelligence. Vehicle knowledge: explains functions and vehicle conditions. Vehicle control: executes individual authorized actions. Experience orchestration: coordinates multiple vehicle functions. Proactive ownership: anticipates needs and proposes or performs permitted actions. The biggest opportunity is the transition from vehicle control to experience orchestration. For example, a personalized OTA strategy could eventually become agent-driven. Rather than asking customers to manually discover and configure camping features, the vehicle could recognize an upcoming trip and recommend a compatible experience package. That connects AI, personalization, OTA, connected services, and hardware capability into one experience.",
+          "s": [
+            "nio_nomi"
+          ]
+        }
+      ]
+    },
+    {
+      "h": "NIO WorldModel 3.0: Driving intelligence continues to evolve",
+      "tags": [
+        "NIO"
+      ],
+      "items": [
+        {
+          "t": "Alongside NOMI, NIO introduced its third-generation driving world model, NWM 3.0. The company claims significant improvements over its previous architecture: driver interventions −40%, overall vehicle-control latency −54%, and chassis-control latency −78%. NIO-reported reductions compared with its previous technology. Test conditions and independent production-level validation are necessary before making cross-OEM comparisons. The company also claims fivefold improvement in training efficiency. Deployment is planned from December across eligible smart systems, subject to regulatory clearance."
+        },
+        {
+          "t": "An improvement in driving intelligence does not necessarily require more visual information. In fact, as automation becomes more capable, the HMI may become simpler. Early-generation ADAS interfaces emphasize what the vehicle detects: lanes, nearby vehicles, pedestrians, and other objects. More mature interfaces could prioritize what customers actually need to understand. The brief contrasts perception-centric HMI (vehicle detected; lane detected; multiple objects displayed; generic system warning) with intention-centric HMI (following slower traffic; preparing for a lane change; waiting for a safe gap; specific intervention requirement). The opportunity is to move from showing intelligence toward communicating meaningful behavior. However, an AI-generated explanation must accurately reflect the driving system's actual state and decisions. A plausible explanation invented by a language model would be inappropriate for safety-critical communication."
+        }
+      ]
+    },
+    {
+      "h": "Autonomous experience scorecard",
+      "tags": [
+        "Tesla",
+        "Waymo"
+      ],
+      "items": [
+        {
+          "t": "The temptation is to compare autonomous-driving companies using a single metric: miles driven, fleet size, service area, or number of cities. But these metrics measure different things. The brief would use a more comprehensive autonomous experience scorecard: geographic coverage (where the service operates); operational availability (when customers can use it); fleet utilization (efficiency of vehicle deployment); journey completion (reliability of customer trips); safety performance (risk within comparable operating conditions); intervention requirements (remaining human involvement); regulatory acceptance (permission to operate and expand); and customer confidence (understanding and trust). A large operating area does not automatically establish a higher automation level or better safety performance.",
+          "s": [
+            "ev_tesla_miami",
+            "wsj_waymo"
+          ]
+        },
+        {
+          "t": "Relevance to Super Cruise: a similar framework could be applied to personally owned vehicles. Instead of emphasizing supported highway mileage alone, consider measuring the percentage of a customer's actual journeys during which the intended automation experience is available. That would be a more personally meaningful measure of ADAS value."
+        }
+      ]
+    },
+    {
+      "h": "The energy cost of always-on intelligence",
+      "tags": [
+        "Hyundai"
+      ],
+      "items": [
+        {
+          "t": "When evaluating future autonomous-driving hardware, OEMs typically focus on camera resolution, sensor coverage, compute performance, memory, and networking. Energy consumption deserves equal attention. More powerful computing, additional sensors, cooling systems, and always-on connectivity can create additional energy demand. That affects both driving and stationary experiences.",
+          "s": [
+            "ev_ioniq"
+          ]
+        },
+        {
+          "t": "The brief's interactive concept, the intelligence energy simulator, is labeled hypothetical engineering scenarios — not measured Hyundai or GM hardware consumption. Additional system power 500 W, operating duration 8 hours, usable battery capacity 100 kWh, and vehicle efficiency 3.0 mi/kWh give additional energy consumed 4.0 kWh, equivalent driving range 12.0 mi, battery capacity consumed 4.0%, and daily energy at this usage 4.0 kWh. Simple constant-power model. Excludes cooling variability, power conversion losses, propulsion changes, and other vehicle loads.",
+          "s": [
+            "ev_ioniq"
+          ]
+        },
+        {
+          "t": "A future SDV could operate different computing and sensing configurations depending on the customer's current activity: parked and unoccupied (low-power security and connectivity); occupied and stationary (cabin sensing, comfort, entertainment); manual driving (safety systems and driver monitoring); supervised automation (active driving perception and compute); higher automation (additional validated sensing and redundancy). Any changes to safety-critical hardware availability must remain governed by validated engineering policies. The UX opportunity is to translate energy consumption into understandable customer value without exposing unnecessary technical complexity. Strategic takeaway: Future SDV hardware decisions should evaluate capability per dollar and capability per watt."
+        }
+      ]
+    },
+    {
+      "h": "Connected services: AI-powered commerce becomes a potential revenue layer",
+      "tags": [
+        "FORVIA"
+      ],
+      "items": [
+        {
+          "t": "FORVIA's CES announcement deserves a second look from a business-model perspective. Its platform proposes integrating payments for charging, parking, and content into conversational requests, with customer confirmation. This introduces a potential alternative to the conventional automotive subscription model. Revenue models in the brief: subscription (premium connectivity); capability licensing (advanced driver assistance); one-time purchase (optional digital feature); transaction commission (charging or parking); service referral (hotel or maintenance booking); business partnership (integrated third-party services).",
+          "s": [
+            "forvia_ces"
+          ]
+        },
+        {
+          "t": "The brief's AI commerce revenue simulator is an illustrative gross revenue model for an automotive service ecosystem. Eligible vehicle fleet 250000, active customer participation 40%, monthly transactions per active user 6, average transaction value $25, and OEM commission 5% give annual gross commission revenue $9.00M, five-year gross revenue $45.00M, annual revenue per eligible vehicle $36.00, and active customers 100,000. Assumes constant fleet size and usage. Excludes partner costs, payment processing, AI inference, refunds, customer acquisition, and taxes. The benefit of this model is that customers may not need another monthly subscription. The OEM generates revenue when the customer completes a genuinely useful transaction. But the experience must remain transparent. Customers should know what they are buying, how much it costs, and whether commercial partnerships influence recommendations."
+        }
+      ]
+    },
+    {
+      "h": "Standards watch: AI authority and cybersecurity",
+      "tags": [
+        "Volkswagen"
+      ],
+      "items": [
+        {
+          "t": "A December automotive industry update from Foley & Lardner highlights a cybersecurity demonstration involving Bluetooth vulnerabilities in the Volkswagen ID.4, potentially exposing vehicle controls and personal information. This is particularly relevant as vehicle AI agents gain access to more connected services and physical functions. A vehicle-native AI agent potentially creates a new interface between external information and vehicle-control systems. That means security cannot be treated solely as a backend engineering responsibility."
+        },
+        {
+          "t": "Standards worth following, as listed in the brief: ISO/SAE 21434 (automotive cybersecurity engineering); UNECE R155 (cybersecurity management requirements); UNECE R156 (software-update management); ISO 24089 (software-update engineering); ISO 21448 — SOTIF (risks from limitations of intended functionality); ISO/PAS 8800 (AI-related safety in road vehicles); SAE J3016 (automation levels and human responsibility). The brief did not identify a major newly finalized automotive AI-agent-specific HMI standard during this week's coverage. These are existing frameworks relevant to the emerging problem."
+        },
+        {
+          "t": "An intelligent assistant must distinguish between four different concepts. Understanding: What does the customer want? Capability: Can the vehicle perform the requested action? Authority: Is the requester permitted to perform it? Safety: Is the action appropriate under current conditions? Understanding a request should never automatically grant authority to execute it."
+        }
+      ]
+    },
+    {
+      "h": "Research watch: Reclined seating and autonomous cabin safety",
+      "tags": [],
+      "items": [
+        {
+          "t": "New research coverage published today highlights simulation work investigating how occupant body size influences injury risk in reclined automotive seating positions. The findings are relevant to future autonomous interiors, where customers may expect greater freedom to relax, recline, work, or sleep. However, the brief has not independently verified the complete underlying study methodology or quantitative injury results, so it would treat this as a research lead rather than established production design guidance."
+        },
+        {
+          "t": "A seating position that is comfortable while parked may not be appropriate while driving. This creates a direct relationship between physical interior design, vehicle state, automation capability, restraint systems, and HMI. The brief's conceptual posture illustration, not validated seating angles or safety recommendations, shows three postures — upright, relaxed, and reclined — with the line “Different postures require different safety evaluations.” The brief distinguishes three experience envelopes: parked relaxation (comfort, energy management, environmental safety); moving passenger comfort (validated restraint and seating configuration); and driver fallback readiness (appropriate position and readiness for required intervention). Higher automation does not automatically make every seating configuration safe. The restraint architecture must support the intended occupant posture. Strategic takeaway: Future autonomous interior concepts need to define the relationship between comfort freedom and validated occupant protection before promising new experiences."
+        }
+      ]
+    },
+    {
+      "h": "Design concept in the brief: Agent-Defined Vehicle",
+      "tags": [
+        "FORVIA",
+        "NIO"
+      ],
+      "items": [
+        {
+          "t": "The FORVIA and NIO announcements suggest a useful evolution of the software-defined vehicle concept. The brief would call it the Agent-Defined Vehicle (ADV) as a proposed design framework—not an established industry standard. The distinction between SDV and ADV is important. An SDV enables new experiences through software. An agent-driven vehicle could dynamically coordinate existing software capabilities around customer intentions. That creates a new design dimension: levels of delegated authority."
+        },
+        {
+          "t": "The interactive concept, levels of vehicle AI authority, is an illustrative UX prototype: “Prepare my vehicle for tomorrow's camping trip.” Customer-selected authority levels: Level 1 — Inform me; Level 2 — Recommend actions; Level 3 — Execute with confirmation; Level 4 — Pre-authorized delegation. The shown level is Recommend: “I recommend charging tonight, preparing the route, and checking your camping accessories.” Permitted workflow in this illustrative scenario: analyze vehicle status; review trip requirements; propose charging plan; recommend camping preparation. AI proposes a coordinated plan. The customer decides what to execute. These are proposed AI permission levels, unrelated to SAE driving-automation levels. Safety-critical controls remain governed by separately validated vehicle systems."
+        }
+      ]
+    },
+    {
+      "h": "CES 2027: What I would start preparing to benchmark",
+      "tags": [
+        "FORVIA"
+      ],
+      "items": [
+        {
+          "t": "CES is now approximately one month away. FORVIA's announcement provides an early indication of the themes worth investigating. Benchmark categories: automotive AI agents (goal-oriented execution rather than conversational demos); centralized compute (future AI capability and hardware headroom); interior sensing (occupant awareness, posture, personalization); ADAS (intention communication and behavioral refinement); connected services (integrated transactions and customer value); stationary experiences (energy-aware comfort and productivity); HMI development tools (faster prototyping and reusable experience logic); OTA architecture (modular deployment and hardware compatibility). The brief would evaluate demonstrations against three separate criteria: experience desirability, technical feasibility, and production readiness. A compelling concept demonstration is valuable, but it is not necessarily evidence that the architecture can support the same experience reliably at scale.",
+          "s": [
+            "forvia_ces"
+          ]
+        }
+      ]
+    },
+    {
+      "h": "What I would bring into your next GM design review",
+      "tags": [],
+      "items": [
+        {
+          "t": "Very high: Should OnStar AI evolve from a conversational assistant into a vehicle-native experience agent? Very high: Which vehicle APIs and permissions must be defined before SOP? Very high: Can we quantify the energy cost of future AI and autonomous-driving hardware? High: Can our SDV architecture support multiple AI models without fragmenting the customer experience? High: Should our digital revenue model include AI-mediated service transactions? High: How do stationary and automated-driving experiences affect seating and occupant-safety requirements?"
+        }
+      ]
+    }
+  ],
+  "before": [
+    {
+      "t": "NIO introduced NOMI Intelligence 4.0 at NIO IN 2026, announced November 25, shortly before this week's coverage window. The brief includes it because its initial software filing and deployment preparation are scheduled for December.",
+      "s": [
+        "nio_nomi"
+      ],
+      "tags": [
+        "NIO"
+      ]
+    }
+  ],
+  "analysis": [
+    "This week's most important developments point toward a new automotive experience architecture.",
+    "FORVIA is connecting AI with applications, navigation, and commercial services. NIO is moving from conversational assistance toward vehicle-native agents. Autonomous-driving operators continue confronting the realities of scaling safely. And Hyundai's robotaxi range figures raise important questions about the energy cost of increasingly intelligent hardware.",
+    "For your 2029–2035 SDV strategy, I would organize future requirements around five dimensions: Hardware capability → Software services → AI intelligence → Delegated authority → Customer experience.",
+    "The question I would carry into this week is: If customers no longer need to operate every vehicle function themselves, what should they delegate to the vehicle—and what should always remain under their control? That could become one of the defining automotive UX questions of the next decade."
+  ]
+}

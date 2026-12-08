@@ -103,6 +103,16 @@
     {
       "date": "2026-12-07",
       "window": "Dec 1 – Dec 7, 2026",
+      "title": "Automotive UX Weekly Brief",
+      "source": "chatgpt",
+      "source_label": "ChatGPT · Automotive UX Weekly Brief",
+      "folder": "2026-12-07-chatgpt",
+      "group": "2026-12-07",
+      "group_window": "Dec 1 – Dec 7, 2026"
+    },
+    {
+      "date": "2026-12-07",
+      "window": "Dec 1 – Dec 7, 2026",
       "title": "Autonomy Weekly: AV, automotive AI & SDV",
       "source": "cio",
       "source_label": "CIO · Autonomy Weekly",

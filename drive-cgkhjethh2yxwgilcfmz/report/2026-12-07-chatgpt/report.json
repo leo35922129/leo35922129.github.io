@@ -1,0 +1,44 @@
+{
+  "date": "2026-12-07",
+  "window": "Dec 1 – Dec 7, 2026",
+  "title": "Automotive UX Weekly Brief",
+  "source": "chatgpt",
+  "source_label": "ChatGPT · Automotive UX Weekly Brief",
+  "lead": "From software-defined vehicles to agent-driven vehicles. The most interesting development this week is the emergence of automotive AI agents that can coordinate vehicle functions, third-party applications, connected services, and commercial transactions. This represents a much more fundamental change than replacing a traditional voice assistant with a large language model. FORVIA previews its next-generation AI cockpit for CES 2027; NIO prepares NOMI Intelligence 4.0 for phased deployment; Tesla expands Robotaxi coverage in Miami while Waymo faces expansion challenges; and Hyundai's autonomous IONIQ 5 exposes the energy cost of autonomy. The emerging design challenge is no longer simply designing how customers operate vehicle functions. It is designing how much authority customers delegate to vehicle intelligence.",
+  "src": {
+    "forvia_ces": [
+      "FORVIA HELLA, Dec 2",
+      "https://www.hella.com/en/Newsroom/Press-Releases/2026-12-02-CES-2027-10017/"
+    ],
+    "nio_nomi": [
+      "NIO",
+      "https://www.nio.com/news/20261125001"
+    ],
+    "ev_tesla_miami": [
+      "EV, Dec 7",
+      "https://eletric-vehicles.com/tesla/tesla-robotaxi-more-than-doubles-miami-area-crosses-into-miami-beach/"
+    ],
+    "wsj_waymo": [
+      "The Wall Street Journal, Dec 7",
+      "https://www.wsj.com/business/autos/waymos-robotaxi-rollout-is-losing-momentum-df25e809"
+    ],
+    "ev_ioniq": [
+      "EV, Dec 7",
+      "https://eletric-vehicles.com/hyundai/hyundai-ioniq-5-robotaxi-rated-at-168-miles-150-fewer-than-standard-model/"
+    ]
+  },
+  "audio": {
+    "summary": {
+      "file": "summary.mp3",
+      "duration_s": 213.384,
+      "label": "3:33",
+      "title": "3-min summary"
+    },
+    "deep": {
+      "file": "deep-dive.mp3",
+      "duration_s": 1617.36,
+      "label": "26:57",
+      "title": "Deep dive"
+    }
+  }
+}
