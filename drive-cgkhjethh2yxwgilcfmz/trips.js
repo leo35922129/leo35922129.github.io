@@ -718,7 +718,18 @@
     const n = Math.max(1, Math.round((new Date(t.dates.end + 'T12:00') - new Date(t.dates.start + 'T12:00')) / 864e5) + 1);
     const plan = (t.charging_plans || {})[t.plan || 'balanced'] || {};
     const r = t.route || {}, bud = t.budget || {};
-    const tiles = [tile(t.round_trip ? 'Round trip' : 'Miles', r.miles != null ? Math.round(r.miles * (t.round_trip ? 2 : 1)) : '–', 'mi'), tile('Stops', r.stops ?? (plan.stops || []).length), tile('Energy', bud.energy != null ? usd(bud.energy) : '–', bud.energy != null ? ' est' : ''), tile('Arrive', r.arrive_soc_pct != null ? Math.round(r.arrive_soc_pct) : '–', r.arrive_soc_pct != null ? '%' : '')].join('');
+    /* v193: approved Team Daily Reports item ec08e9d184efd1c4 - Travel Planner trip files have no legacy route/budget, so fall
+       back to totals / card_summary (totals.miles is already the whole-trip miles, never doubled) and Day 1's last leg arrival. */
+    const tot = t.totals || {}, cs = t.card_summary || {};
+    const fbMiles = tot.miles ?? cs.miles;
+    const miles = r.miles != null ? Math.round(r.miles * (t.round_trip ? 2 : 1)) : fbMiles != null ? Math.round(fbMiles) : '–';
+    const stops = r.stops != null ? r.stops : (plan.stops || []).length ? plan.stops.length : (tot.charging_stops ?? cs.charging_stops ?? 0);
+    const fbEnergy = tot.cost_incl_home_usd ?? cs.cost_usd;
+    const energy = bud.energy != null ? bud.energy : fbEnergy;
+    const energyEst = bud.energy != null ? true : tot.estimated != null ? tot.estimated !== false : cs.cost_estimated !== false;
+    const d1legs = ((t.days || [])[0] || {}).legs || [];
+    const arrive = r.arrive_soc_pct != null ? r.arrive_soc_pct : d1legs.length ? d1legs[d1legs.length - 1].arrive_battery_pct : null;
+    const tiles = [tile(t.round_trip ? 'Round trip' : 'Miles', miles, 'mi'), tile('Stops', stops), tile('Energy', energy != null ? usd(energy) : '–', energy != null && energyEst ? ' est' : ''), tile('Arrive', arrive != null ? Math.round(arrive) : '–', arrive != null ? '%' : '')].join('');
     const days = n > 1 ? `<div class="auto-cats trp-days">${Array.from({ length: n }, (_, i) => `<button type="button" class="auto-cat${T.day === i + 1 ? ' on' : ''}" data-day1="${i + 1}">Day ${i + 1}</button>`).join('')}</div>` : '';
     const ico = k => k === 'charge' ? fast() : k === 'hotel' ? P.bed : k === 'depart' || k === 'arrive' ? tripP() : P.star;
     const items = (t.items || []).filter(it => (it.day || 1) === T.day);
