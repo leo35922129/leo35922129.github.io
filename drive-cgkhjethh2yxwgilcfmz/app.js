@@ -2105,7 +2105,7 @@ function autoCardHTML(f, expanded) {
       </div>
       <div class="auto-lab">Trigger:</div>
       <ol>${(f.triggers || []).map(t => `<li>${esc(t)}</li>`).join('')}</ol>
-      ${f.id === 'smart-comfort' && f.trigger_status ? `<p class="auto-sched"><b>Active schedule:</b> ${esc(f.trigger_status.summary)}</p>${(f.trigger_status.warnings || []).length ? `<div class="auto-warn" role="status">${f.trigger_status.warnings.map(w => `<div>${esc(w)}</div>`).join('')}</div>` : ''}` : ''}
+      ${f.id === 'smart-comfort' && f.trigger_status ? `<p class="auto-sched"><b>Active schedule:</b> ${esc(f.trigger_status.summary)}</p>` : ''}
       ${f.id === 'smart-comfort' ? '<p class="auto-small">The iPhone shortcut also starts climate directly.</p>' : ''}
       ${autoRunsBlock(f)}
       ${f.id === 'login-fresh' ? lrHTML(true) : ''}
@@ -2207,6 +2207,7 @@ const SC_T24 = /(^|[^\d:.])([01]?\d|2[0-3]):([0-5]\d)(?![\d:])/g;
 const SC_WAKE = /\bwak(?:e|es|ed|ing)\b|\bwoke\b|\bwake-?up\b|\bapple\s*watch\b|\bwatch\b/i;
 const SC_LOC = /\bleav(?:e|es|ing)\b|\bleft\b|\blocation\b|\bgeofence\b|\biphone\b/i;
 const SC_DUR = /(\d+(?:\.\d+)?)\s*(hours?|hrs?|h|minutes?|mins?|m)\b/gi;
+const SC_WX = /\b(?:weather|forecasts?|temperature|temp|cold|hot|mild|freeze|freezing|warm)\b/i;   /* = _RE_WEATHER in the newer box automation.py */
 const SC_SLOTS = ['morning_mode', 'wake_offset_min', 'depart_1', 'evening_mode', 'depart_2'];
 function scHasTriggerForm(f) { return !!(f && f.id === 'smart-comfort' && f.trigger_schema); }
 function scHm(x) { const m = /^([01]?\d|2[0-3]):([0-5]\d)$/.exec(String(x == null ? '' : x)); return m ? [+m[1], +m[2]] : null; }
@@ -2266,6 +2267,8 @@ function scParse(triggers, base) {
       if (per == null) { per = i === 0 ? 'am' : 'pm'; if (per === 'pm' && +hm.slice(0, 2) < 12) hm = String(+hm.slice(0, 2) + 12).padStart(2, '0') + hm.slice(2); }
       if (per === 'am') { out.morning_mode = 'fixed'; out.depart_1 = hm; seen.morning++; }
       else { out.evening_mode = 'fixed'; out.depart_2 = hm; seen.evening++; }
+    } else if (SC_WX.test(line)) {
+      /* v192: a weather / forecast check with no wake/location/clock trigger is a built-in Smart Comfort condition (cold_below_f / hot_above_f): no schedule change, no warning */
     } else {
       warns.push('"' + line.slice(0, 60) + '" was not recognized automatically, so the schedule for it is unchanged. It needs bot wiring.');
     }
@@ -2317,7 +2320,7 @@ function scPreview(src) {
   el.innerHTML = `<div class="auto-sched"><b>Active schedule:</b> ${esc(st.summary)}</div>`
     + (fixed ? `<p class="auto-small">Clock times are departure times: the climate starts ${esc(Number(((inp('lead_min') || {}).value) || 15))} min earlier.</p>` : '')
     + (st.em === 'location' ? '<p class="auto-small">The iPhone “Leave Work” Shortcut’s location zone and time window are edited in the Shortcuts app on your iPhone, not here.</p>' : '')
-    + (st.warnings.length ? `<div class="auto-warn" role="status">${st.warnings.map(w => `<div>${esc(w)}</div>`).join('')}${changed ? '<div class="auto-warn-sub">Your wording is saved as typed either way.</div>' : ''}</div>` : '');
+    + (st.warnings.length ? `<div class="auto-note-quiet" role="status">${st.warnings.map(w => `<div>${esc(w)}</div>`).join('')}${changed ? '<div class="auto-note-quiet-sub">Your wording is saved as typed either way.</div>' : ''}</div>` : '');
   const m = { mm: st.mm, em: st.em };
   root.querySelectorAll('[data-sc-dep]').forEach(x => { x.textContent = scDepLabel(x.dataset.scDep, m); });
 }

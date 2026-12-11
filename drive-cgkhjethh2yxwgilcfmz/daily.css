@@ -736,8 +736,8 @@ button.su-tile{border:0;font:inherit;color:inherit;text-align:left;cursor:pointe
 /* ---- v191: Smart Comfort trigger text (Automation > Edit, and the card's Active schedule line) ---- */
 .auto-sched{margin:8px 0 0;line-height:var(--lh);color:var(--tx2);font-size:var(--fs-cap)}
 .auto-sched b{color:var(--tx);font-weight:var(--fw-semi)}
-.auto-warn{margin:8px 0 0;padding:10px 12px;border-radius:var(--r-md);background:var(--amb-soft);border:1px solid var(--amb-line);color:var(--amb);font-size:var(--fs-cap);line-height:var(--lh);display:flex;flex-direction:column;gap:4px}
-.auto-warn-sub{color:var(--amb-mut)}
+.auto-note-quiet{margin:8px 0 0;color:var(--mut);font-size:var(--fs-cap);line-height:var(--lh);display:flex;flex-direction:column;gap:3px}
+.auto-note-quiet-sub{color:var(--dim)}
 .auto-prev{background:var(--card);border-radius:var(--r-lg);padding:12px 14px;margin:0 0 4px}
 .auto-prev .auto-sched{margin:0}
 .auto-prev .auto-small{margin:8px 0 0}
