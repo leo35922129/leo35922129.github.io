@@ -1005,7 +1005,7 @@ function viewWeekSaving() {
     <div class="wl"><span>${x.n} trip${x.n === 1 ? '' : 's'}</span><span>${num(x.mi || 0, 1)} mi</span></div></div>
     <div class="wc"><span>${ELEC_ICO} ${money(x.elec || 0)}</span><span class="pump">${PUMP_ICO} ${money(x.gas || 0)}</span><span class="g">${DBADGE} ${money(x.save || 0)}<span class="sv">saved</span></span></div></div>`;
   }
-  return h;
+  return `<div class="wrows">${h}</div>`;   // v186: query container for the row layout (no mileage / cost overlap at any width)
 }
 
 function viewYearSaving() {

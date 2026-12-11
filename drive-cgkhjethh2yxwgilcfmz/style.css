@@ -590,6 +590,18 @@ footer a{color:var(--acc)}
   .wl{font-size:var(--fs-cap)}.wtk b{font-size:14px;flex-basis:46px}.wrow .wm{--pr:50px}
 }
 
+/* v186: Week rows stack (date | FSD + trips/mi, then costs underneath) whenever the ROW is narrow, not only on narrow phones.
+   The v165 framed desktop column (430px) used the 3-column row and the trips/mi line ran under the electric cost. Phones keep the
+   same stacked rule as before (the max-width:520px query above); this repeats it for any .wrows container under 520px. */
+.wrows{container:wrows / inline-size}
+@container wrows (max-width: 519.98px){
+  .row.wrow{grid-template-columns:44px minmax(0,1fr);grid-template-areas:"d m" "d c";gap:8px 12px;padding-bottom:12px}
+  .row.wrow.nod{grid-template-columns:44px 1fr;padding-bottom:8px}
+  .row.wrow .d{width:44px}
+  .wc{gap:8px}
+  .wl{font-size:var(--fs-cap)}.wtk b{font-size:14px;flex-basis:46px}.wrow .wm{--pr:50px}
+}
+
 .mcol[data-day],.ewk[data-day],.cell[data-day]{cursor:pointer}
 
 

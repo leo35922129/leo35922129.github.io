@@ -1,0 +1,127 @@
+/* v186: wide desktop layout. Only real desktop browsers (html.ht-desktop: >=600px, hover + fine pointer, no touch, not a Home Screen app)
+   AND a window at least 960px wide. Phones, iPhone Duo, iPad, Home Screen apps and narrow desktop windows (600-959px, still the v165
+   framed column) are untouched: every rule here is inside this media query and keyed on html.ht-desktop.
+   Layout: fixed left sidebar (the tab bar, restyled) + a centred content area up to ~1140px.
+   Savings / Energy: two panes (period tabs + date + stat tiles pinned on the left, rows/timeline on the right).
+   Other tabs: one wide area with per-page card grids. #app stays the scroller (htScroller() contract from v165). */
+@media (min-width: 960px) and (hover: hover) and (pointer: fine) {
+  html.ht-desktop { --nav-w: 228px; --side-w: 380px; --pane-gap: 28px; --main-w: 728px; --wide-w: 1136px; --top-pad: 24px; }
+  html.ht-desktop body { padding: 0; }
+  html.ht-desktop #app {
+    width: 100%; max-width: none; height: 100dvh; margin: 0;
+    background: transparent; border: 0; border-radius: 0; box-shadow: none;
+    display: grid;
+    grid-template-columns: var(--nav-w) minmax(24px, 1fr) minmax(0, var(--side-w)) var(--pane-gap) minmax(0, var(--main-w)) minmax(24px, 1fr);
+    grid-template-rows: auto auto auto auto;
+    align-content: start;
+    padding-top: var(--top-pad);
+    box-sizing: border-box;
+  }
+  html.ht-desktop #app > * { min-width: 0; }
+  html.ht-desktop #app > header,
+  html.ht-desktop #app > #statcard,
+  html.ht-desktop #app > main,
+  html.ht-desktop #app > footer { max-width: none; width: auto; margin-left: 0; margin-right: 0; }
+
+  /* ---------- sidebar (the tab bar) ---------- */
+  html.ht-desktop .tabbar {
+    position: fixed; top: 0; bottom: 0; left: 0; right: auto; width: var(--nav-w); margin: 0;
+    box-sizing: border-box; flex-direction: column; align-items: stretch; justify-content: flex-start; gap: 4px;
+    padding: 22px 14px 18px; border-radius: 0; border-top: 0; border-right: 1px solid var(--line);
+    background: rgba(255,255,255,.025); backdrop-filter: none; -webkit-backdrop-filter: none; z-index: 8;
+  }
+  html.ht-desktop .tabbar::before {
+    content: "Happy Truck"; display: block; padding: 4px 12px 18px; color: var(--tx);
+    font-size: 19px; font-weight: 600; letter-spacing: -.02em;
+  }
+  html.ht-desktop .tabbar.tabs-5 button,
+  html.ht-desktop .tabbar button {
+    flex: none; flex-direction: row; justify-content: flex-start; align-items: center; gap: 12px;
+    min-height: 44px; padding: 0 12px; border-radius: 12px; text-align: left;
+  }
+  html.ht-desktop .tabbar button:hover { background: rgba(255,255,255,.045); }
+  html.ht-desktop .tabbar button.on { background: rgba(255,255,255,.075); }
+  html.ht-desktop .tabbar.tabs-5 .tab-lab,
+  html.ht-desktop .tabbar .tab-lab { font-size: 15px; line-height: 1.2; text-align: left; }
+  html.ht-desktop .tabbar .tab-ico { flex: none; }
+
+  /* ---------- shared header / footer ---------- */
+  html.ht-desktop #app > header { position: sticky; top: 0; z-index: 5; border-radius: 0; padding: 0; background: transparent; backdrop-filter: none; -webkit-backdrop-filter: none; }
+  html.ht-desktop #app > footer { padding: 8px 0 24px; }
+  html.ht-desktop #app main { padding: 0 0 32px; }
+  html.ht-desktop footer { padding-bottom: 24px; }
+
+  /* One-pane pages (Control, Trips, News, Report): header + content across the whole content area. */
+  html.ht-desktop #app:not(.tab-saving) > header { grid-column: 3 / 6; grid-row: 1; padding-bottom: 4px; background: rgba(9,11,14,.82); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); top: calc(-1 * var(--top-pad)); padding-top: var(--top-pad); margin-top: calc(-1 * var(--top-pad)); }
+  html.ht-desktop #app:not(.tab-saving) > #statcard { grid-column: 3 / 6; grid-row: 2; }
+  html.ht-desktop #app:not(.tab-saving) > main { grid-column: 3 / 6; grid-row: 3; }
+  html.ht-desktop #app:not(.tab-saving) > footer { grid-column: 3 / 6; grid-row: 4; }
+
+  /* Savings / Energy: two panes. Header and tiles are pinned in the left pane (both span every row so sticky has room). */
+  html.ht-desktop #app.tab-saving > header { grid-column: 3; grid-row: 1 / -1; align-self: start; top: var(--top-pad); }
+  html.ht-desktop #app.tab-saving > #statcard {
+    grid-column: 3; grid-row: 1 / -1; align-self: start; position: sticky; top: calc(var(--top-pad) + var(--hdh, 166px));
+    margin: var(--hdh, 166px) 0 0; z-index: 4; box-sizing: border-box;
+  }
+  html.ht-desktop #app.tab-saving > main { grid-column: 5; grid-row: 1 / 4; }
+  html.ht-desktop #app.tab-saving > footer { grid-column: 5; grid-row: 4; }
+  /* the pinned #pcard never "unsticks" from the tiles under it here, so keep the joined card look */
+  html.ht-desktop #app.tab-saving .pcardtop.stuck { border-radius: 20px 20px 0 0; box-shadow: none; }
+
+  /* ---------- sheets and toasts ---------- */
+  html.ht-desktop #sheet.sheet { align-items: center; justify-content: center; padding: 24px 24px 24px calc(var(--nav-w) + 24px); box-sizing: border-box; }
+  html.ht-desktop #sheet .sheetbody { max-width: 560px; border-radius: var(--r-lg); padding-bottom: 18px; }
+  html.ht-desktop .trp-toast { left: calc(50% + var(--nav-w) / 2); bottom: 28px; width: min(520px, calc(100vw - var(--nav-w) - 64px)); }
+  html.ht-desktop .ctl-overlay { padding-left: var(--nav-w); box-sizing: border-box; }
+
+  /* ---------- per-page grids ---------- */
+  /* Control: live status card pinned on the left, controls on the right in three columns. */
+  html.ht-desktop #app.mode-control main { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: 24px; row-gap: 0; align-items: start; }
+  html.ht-desktop #app.mode-control main > * { grid-column: 2; }
+  html.ht-desktop #app.mode-control main > .ctl-status { grid-column: 1; grid-row: 1 / span 12; position: sticky; top: calc(var(--hdh, 60px) + 8px); }
+  html.ht-desktop #app.mode-control .ctl-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* Customization: light-show cards two-up. */
+  html.ht-desktop #ls-page { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 20px; align-items: start; }
+  html.ht-desktop #ls-page > * { margin: 0; }
+  html.ht-desktop #ls-page > :not(.ls-card) { grid-column: 1 / -1; }
+  /* News: headline cards and weekly items two-up; players, section heads and deep-dive boxes full width. */
+  html.ht-desktop #app.mode-report:not(.rpt-arch) main { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 20px; align-items: stretch; }
+  html.ht-desktop #app.mode-report:not(.rpt-arch) main > * { grid-column: 1 / -1; }
+  html.ht-desktop #app.mode-report:not(.rpt-arch) main > :is(.rp-hcard, .rp-witem) { grid-column: auto; }
+  html.ht-desktop #app.mode-report main > .glowbot { margin-top: 0; }
+  /* Trips > Explore: search form pinned on the left, suggestions / route results on the right. */
+  html.ht-desktop #app.mode-trips .trp:has(> .trp-search) { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: 24px; row-gap: 0; align-items: start; }
+  html.ht-desktop #app.mode-trips .trp:has(> .trp-search) > * { grid-column: 2; }
+  html.ht-desktop #app.mode-trips .trp:has(> .trp-search) > .trp-search { grid-column: 1; grid-row: 1 / span 40; position: sticky; top: calc(var(--hdh, 60px) + 8px); margin: 0; }
+  html.ht-desktop #app.mode-trips .trp:has(> .trp-search) > :nth-child(2) { margin-top: 0; }
+  /* Trips > Trip list: trip cards two-up. */
+  html.ht-desktop #app.mode-trips .trp:has(> .auto-cats) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 20px; align-items: stretch; }
+  html.ht-desktop #app.mode-trips .trp:has(> .auto-cats) > * { grid-column: 1 / -1; }
+  html.ht-desktop #app.mode-trips .trp:has(> .auto-cats) > .card { grid-column: auto; }
+  /* Trip detail (back button + title): a comfortable reading width, centred. */
+  html.ht-desktop #app.mode-trips .trp:has(> .trp-dt) { max-width: 920px; margin: 0 auto; }
+  /* Report > Summary: top card across, then two columns: Team + Tesla Fleet API | Google Places API + Server (forced break at the
+     3rd section heading, so no section is split across columns). The Daily time sub-view keeps one column. */
+  html.ht-desktop #app.mode-daily .su-wrap:has(> .su-top) { display: block; columns: 2; column-gap: 20px; }
+  html.ht-desktop #app.mode-daily .su-wrap:has(> .su-top) > * { break-inside: avoid; margin: 0 0 10px; }
+  html.ht-desktop #app.mode-daily .su-wrap:has(> .su-top) > .rp-sec { break-after: avoid; margin: 14px 2px 8px; }
+  html.ht-desktop #app.mode-daily .su-wrap:has(> .su-top) > .rp-sec:nth-child(1 of .rp-sec) { margin-top: 4px; }
+  html.ht-desktop #app.mode-daily .su-wrap:has(> .su-top) > .rp-sec:nth-child(3 of .rp-sec) { break-before: column; margin-top: 4px; }
+  html.ht-desktop #app.mode-daily .su-wrap:has(> .su-top) > .glowbot.su-top { column-span: all; margin: 0 0 14px; }
+  html.ht-desktop #app.mode-daily.dr-summ .su-wrap:not(:has(> .su-top)) { max-width: 900px; margin: 0 auto; }
+  /* Team Daily Reports (day view / archive): reading width, centred. */
+  html.ht-desktop #app.mode-daily:not(.dr-summ) main { max-width: 900px; width: 100%; justify-self: center; }
+  /* News archive: reading width too. */
+  html.ht-desktop #app.mode-report.rpt-arch main { max-width: 900px; width: 100%; justify-self: center; }
+  /* Automation: the rule lists two-up. */
+  html.ht-desktop #auto-root { columns: 2; column-gap: 20px; }
+  html.ht-desktop #auto-root > * { break-inside: avoid; }
+  html.ht-desktop #auto-root > .auto-sec { break-after: avoid; }
+  html.ht-desktop #auto-root > .auto-master { column-span: all; }
+  /* Page switches (Control / Automation / Customization, Explore / Trip, Grok / ChatGPT, Summary / Reports) don't need 1100px. */
+  html.ht-desktop #app:not(.tab-saving) > header > .seg.dr-viewseg, html.ht-desktop #app.mode-trips .trp > .auto-cats { max-width: 560px; }
+  /* Route maps get a little more height in the wider right pane (MapLibre tracks its container size). */
+  html.ht-desktop #app.tab-saving .map { height: 340px; }
+  /* Savings Year: four months per row in the right pane would be tight; three is balanced. */
+  html.ht-desktop #app.tab-saving .year { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+}
