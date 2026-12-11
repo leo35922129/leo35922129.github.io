@@ -1008,9 +1008,23 @@ function viewWeekSaving() {
   return `<div class="wrows">${h}</div>`;   // v186: query container for the row layout (no mileage / cost overlap at any width)
 }
 
+// v188: Savings > Year starts at the first month with tracked data in that year (2026 -> Sep), so the empty
+// pre-tracking months above it are left out. A year with no tracked data shows all 12 months as before.
+function yearFirstTrackedMonth(y) {
+  const p = `${y}-`; let first = 12;
+  const note = m => { if (m >= 0 && m < 12 && m < first) first = m; };
+  for (const ym of (S.meta.months || [])) if (typeof ym === 'string' && ym.startsWith(p)) note(+ym.slice(5, 7) - 1);
+  for (const k in (S.meta.days || {})) {
+    if (!k.startsWith(p)) continue;
+    const d = S.meta.days[k] || {};
+    if (d.n || d.mi || d.chg || d.elec || d.charge_added) note(+k.slice(5, 7) - 1);
+  }
+  return first === 12 ? 0 : first;
+}
+
 function viewYearSaving() {
   const y = S.cur.getFullYear(); let h = '<div class="year">';
-  for (let m = 0; m < 12; m++) {
+  for (let m = yearFirstTrackedMonth(y); m < 12; m++) {
     const first = new Date(y, m, 1), last = new Date(y, m + 1, 0), t = sumDays(rangeKeys(first, last));
     let mini = DOW.map(d => `<i>${d[0]}</i>`).join('') + '<i></i>'.repeat(first.getDay());
     for (let d = 1; d <= last.getDate(); d++) { const x = S.meta.days[keyOf(new Date(y, m, d))]; mini += `<i class="${x && x.n ? 'has' : ''}">${d}</i>`; }

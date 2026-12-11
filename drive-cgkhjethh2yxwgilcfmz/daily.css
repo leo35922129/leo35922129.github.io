@@ -716,3 +716,19 @@ button.su-tile{border:0;font:inherit;color:inherit;text-align:left;cursor:pointe
 .glowbot.su-top .su-tile.su-srv .k{display:flex;align-items:center;gap:4px;overflow:visible;text-overflow:clip}
 .su-srvchev{width:15px;height:15px;flex:none;color:var(--t-lab-c);opacity:.85}
 #su-server{scroll-margin-top:calc(var(--hh, 0px) + 12px)}
+
+/* v188: Lei - Savings > Year month cards: the green saved-money figure is bigger and bolder (12px/400 -> 18px/700;
+   17px/700 on phones up to 430px). The cost/miles text stays 12px on the left, baseline-aligned with the saved figure.
+   On the narrowest phones (<=379px) both cannot fit on one line, so the saved figure sits on its own line at the
+   bottom right. */
+#app .year>.mon{min-width:0}   /* keep the two columns equal; the bigger saved figure must not widen a column */
+#app .mon .t{align-items:baseline;gap:6px}
+#app .mon .t>span:first-child{white-space:nowrap}
+#app .mon .t .g{font-size:18px;font-weight:var(--fw-bold);line-height:1.1;letter-spacing:-.01em;white-space:nowrap}
+@media (max-width:430px){
+  #app .mon .t .g{font-size:17px}
+}
+@media (max-width:379px){   /* too narrow for both on one line: saved figure goes on its own line, bottom right */
+  #app .mon .t{flex-wrap:wrap;row-gap:1px}
+  #app .mon .t .g{flex:0 0 100%;text-align:right}
+}
