@@ -733,14 +733,12 @@ button.su-tile{border:0;font:inherit;color:inherit;text-align:left;cursor:pointe
   #app .mon .t .g{flex:0 0 100%;text-align:right}
 }
 
-/* ---- v189: Smart Comfort editable triggers (Automation > Edit). Same tokens as the other edit fields. ---- */
-.auto-tg{background:var(--card);border-radius:var(--r-lg);padding:14px 14px 2px;margin-bottom:14px}
-.auto-tg>.auto-lab{margin-bottom:10px}
-.auto-tg label{margin-bottom:12px}
-.auto-tg label input{background:var(--card2)}
-.auto-seg{display:flex;background:var(--card2);border-radius:var(--r-md);padding:3px;margin-bottom:14px}
-.auto-segb{flex:1;min-width:0;min-height:var(--tap);padding:0 8px;border:0;border-radius:var(--r-sm);background:transparent;color:var(--mut);
-  font-size:var(--fs-body);font-weight:var(--fw-med);line-height:var(--lh-tight);white-space:nowrap}
-.auto-segb.on{background:var(--card3);color:var(--tx);font-weight:var(--fw-semi)}
-.auto-tg .auto-small{margin:0 0 12px}
-.auto-tg .sc-off,.auto-edit .sc-off{display:none!important}
+/* ---- v191: Smart Comfort trigger text (Automation > Edit, and the card's Active schedule line) ---- */
+.auto-sched{margin:8px 0 0;line-height:var(--lh);color:var(--tx2);font-size:var(--fs-cap)}
+.auto-sched b{color:var(--tx);font-weight:var(--fw-semi)}
+.auto-warn{margin:8px 0 0;padding:10px 12px;border-radius:var(--r-md);background:var(--amb-soft);border:1px solid var(--amb-line);color:var(--amb);font-size:var(--fs-cap);line-height:var(--lh);display:flex;flex-direction:column;gap:4px}
+.auto-warn-sub{color:var(--amb-mut)}
+.auto-prev{background:var(--card);border-radius:var(--r-lg);padding:12px 14px;margin:0 0 4px}
+.auto-prev .auto-sched{margin:0}
+.auto-prev .auto-small{margin:8px 0 0}
+.auto-edit #sc-hint{margin:0 0 10px}

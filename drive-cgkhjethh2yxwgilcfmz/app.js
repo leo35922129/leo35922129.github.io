@@ -1865,10 +1865,10 @@ function scModes(f) {
   return { mm: mm === 'fixed' ? 'fixed' : 'watch', off, em: em === 'fixed' ? 'fixed' : 'location' };
 }
 function scDepLabel(k, mode) {
-  return (k === 'depart_1' ? mode.mm === 'watch' : mode.em === 'location') ? 'Fallback departure' : 'Departure time';
+  return (k === 'depart_1' ? 'Morning ' : 'Evening ') + ((k === 'depart_1' ? mode.mm === 'watch' : mode.em === 'location') ? 'fallback departure' : 'departure time');
 }
 function scParamLabel(k, fallback, f) {
-  if (k === 'depart_1' || k === 'depart_2') return (k === 'depart_1' ? 'Morning ' : 'Evening ') + scDepLabel(k, scModes(f)).toLowerCase();   /* card Settings list shows both times, so name the slot */
+  if (k === 'depart_1' || k === 'depart_2') return scDepLabel(k, scModes(f));
   return fallback || k;
 }
 function scFallbackFire(f, which) {
@@ -2105,6 +2105,7 @@ function autoCardHTML(f, expanded) {
       </div>
       <div class="auto-lab">Trigger:</div>
       <ol>${(f.triggers || []).map(t => `<li>${esc(t)}</li>`).join('')}</ol>
+      ${f.id === 'smart-comfort' && f.trigger_status ? `<p class="auto-sched"><b>Active schedule:</b> ${esc(f.trigger_status.summary)}</p>${(f.trigger_status.warnings || []).length ? `<div class="auto-warn" role="status">${f.trigger_status.warnings.map(w => `<div>${esc(w)}</div>`).join('')}</div>` : ''}` : ''}
       ${f.id === 'smart-comfort' ? '<p class="auto-small">The iPhone shortcut also starts climate directly.</p>' : ''}
       ${autoRunsBlock(f)}
       ${f.id === 'login-fresh' ? lrHTML(true) : ''}
@@ -2197,52 +2198,134 @@ function autoAlertsHTML() {
 function autoTriggerRow(i, value) {
   return `<div class="auto-trow"><span class="n">${i + 1}.</span><input data-trig value="${esc(value)}"><button type="button" class="auto-rm" aria-label="Remove trigger">${autoSvg('minus', '#8b94a1')}</button></div>`;
 }
-/* v189: Smart Comfort trigger controls (only when the server sends trigger_schema). depart_1 / depart_2 live inside these blocks. */
-function scHasTriggerForm(f) { return f && f.id === 'smart-comfort' && f.trigger_schema && f.trigger_schema.morning_mode && f.trigger_schema.evening_mode; }
-function scSeg(key, val, opts) {
-  return `<div class="auto-seg" role="radiogroup"><input type="hidden" data-param="${key}" value="${esc(val)}">${opts.map(o =>
-    `<button type="button" class="auto-segb${o[0] === val ? ' on' : ''}" role="radio" aria-checked="${o[0] === val}" data-sc-key="${key}" data-v="${o[0]}">${esc(o[1])}</button>`).join('')}</div>`;
+/* v191: Smart Comfort trigger TEXT drives the schedule. scParse mirrors parse_smart_comfort_triggers() in automation.py
+   (the server is authoritative; this is only the live preview). Server rules: submitted params apply first, then the parsed
+   text overlays them; text identical to what the card shows is not re-parsed. */
+const SC_FB1 = '07:50', SC_FB2 = '18:15', SC_DEF = { morning_mode: 'watch', wake_offset_min: 45, evening_mode: 'location' };
+const SC_T12 = /(^|[^\d:])(\d{1,2})(?::([0-5]\d))?\s*([ap])\.?m\b\.?/gi;
+const SC_T24 = /(^|[^\d:.])([01]?\d|2[0-3]):([0-5]\d)(?![\d:])/g;
+const SC_WAKE = /\bwak(?:e|es|ed|ing)\b|\bwoke\b|\bwake-?up\b|\bapple\s*watch\b|\bwatch\b/i;
+const SC_LOC = /\bleav(?:e|es|ing)\b|\bleft\b|\blocation\b|\bgeofence\b|\biphone\b/i;
+const SC_DUR = /(\d+(?:\.\d+)?)\s*(hours?|hrs?|h|minutes?|mins?|m)\b/gi;
+const SC_SLOTS = ['morning_mode', 'wake_offset_min', 'depart_1', 'evening_mode', 'depart_2'];
+function scHasTriggerForm(f) { return !!(f && f.id === 'smart-comfort' && f.trigger_schema); }
+function scHm(x) { const m = /^([01]?\d|2[0-3]):([0-5]\d)$/.exec(String(x == null ? '' : x)); return m ? [+m[1], +m[2]] : null; }
+function scClockLabel(hm) { const p = scHm(hm); return p ? ((p[0] % 12 || 12) + ':' + String(p[1]).padStart(2, '0') + ' ' + (p[0] < 12 ? 'AM' : 'PM')) : ''; }
+function scPyRound(x) { const f = Math.floor(x), d = x - f; return d > 0.5 ? f + 1 : d < 0.5 ? f : (f % 2 === 0 ? f : f + 1); }
+function scTrigParams(p) {
+  p = p || {};
+  const off = p.wake_offset_min;
+  return { mm: p.morning_mode === 'watch' || p.morning_mode === 'fixed' ? p.morning_mode : SC_DEF.morning_mode,
+    off: Number.isInteger(off) && off >= 5 && off <= 180 ? off : SC_DEF.wake_offset_min,
+    em: p.evening_mode === 'location' || p.evening_mode === 'fixed' ? p.evening_mode : SC_DEF.evening_mode };
 }
-function scTriggerBlocks(f) {
-  const p = f.params || {}, sch = f.trigger_schema, m = scModes(f);
-  const tsch = (f.params_schema || {});
-  const tf = k => `<input data-param="${k}" type="time" value="${esc(p[k] || '')}" required>`;
-  const ofs = sch.wake_offset_min || { min: 5, max: 180 };
-  return `<div class="auto-tg" id="sc-morning">
-      <div class="auto-lab">Morning trigger</div>
-      ${scSeg('morning_mode', m.mm, [['watch', 'Apple Watch wake'], ['fixed', 'Fixed time']])}
-      <label data-sc-only="watch"><span>Wake offset (min)</span><input data-param="wake_offset_min" type="number" min="${ofs.min}" max="${ofs.max}" step="1" inputmode="numeric" value="${esc(m.off)}"></label>
-      <label><span data-sc-dep="depart_1">${esc(scDepLabel('depart_1', m))}</span>${tf('depart_1')}</label>
-      <p class="auto-small" data-sc-only="watch">Starts this many minutes after your Apple Watch wake time. The fallback departure is used if no wake is detected.</p>
-    </div>
-    <div class="auto-tg" id="sc-evening">
-      <div class="auto-lab">Evening trigger</div>
-      ${scSeg('evening_mode', m.em, [['location', 'iPhone location'], ['fixed', 'Fixed time']])}
-      <label><span data-sc-dep="depart_2">${esc(scDepLabel('depart_2', m))}</span>${tf('depart_2')}</label>
-      <p class="auto-small" data-sc-only="location">Starts when your iPhone “Leave Work” Shortcut fires. Its location zone and time window are edited in the Shortcuts app on your iPhone, not here.</p>
-    </div>`;
+function scClockOf(text) {
+  const c = [], pad = n => String(n).padStart(2, '0');
+  for (const m of text.matchAll(SC_T12)) {
+    const h = +m[2], mi = +(m[3] || 0), ap = m[4].toLowerCase();
+    if (h >= 1 && h <= 12) { const hh = h % 12 + (ap === 'p' ? 12 : 0); c.push({ a: m.index + m[1].length, b: m.index + m[0].length, hm: pad(hh) + ':' + pad(mi), per: hh >= 12 ? 'pm' : 'am' }); }
+  }
+  for (const m of text.matchAll(SC_T24)) {
+    const a = m.index + m[1].length;
+    if (c.some(x => x.a <= a && a < x.b)) continue;
+    const h = +m[2], definite = h >= 12 || m[2] === '00';
+    c.push({ a, b: m.index + m[0].length, hm: pad(h) + ':' + m[3], per: definite ? (h >= 12 ? 'pm' : 'am') : null });
+  }
+  if (!c.length) return null;
+  c.sort((x, y) => x.a - y.a || x.b - y.b);
+  return c[0];
 }
-function scSyncForm() {
-  const root = document.querySelector('.auto-edit'); if (!root) return;
-  const val = k => { const i = root.querySelector(`input[data-param="${k}"]`); return i ? i.value : ''; };
-  const m = { mm: val('morning_mode') === 'fixed' ? 'fixed' : 'watch', em: val('evening_mode') === 'fixed' ? 'fixed' : 'location' };
-  root.querySelectorAll('.auto-segb').forEach(b => { const on = val(b.dataset.scKey) === b.dataset.v; b.classList.toggle('on', on); b.setAttribute('aria-checked', String(on)); });
-  root.querySelectorAll('[data-sc-only]').forEach(el => {
-    const w = el.dataset.scOnly;
-    el.classList.toggle('sc-off', !(w === 'watch' ? m.mm === 'watch' : m.em === 'location'));
+function scMinutes(text) {
+  const hits = [...text.matchAll(SC_DUR)];
+  if (hits.length) { let t = 0; hits.forEach(m => { const n = parseFloat(m[1]); t += m[2].toLowerCase().startsWith('h') ? n * 60 : n; }); return scPyRound(t); }
+  const m = /\+\s*(\d+(?:\.\d+)?)/.exec(text) || /(\d+(?:\.\d+)?)\s*(?:after|following)\b/i.exec(text);
+  return m ? scPyRound(parseFloat(m[1])) : null;
+}
+function scParse(triggers, base) {
+  base = base || {};
+  const t = scTrigParams(base);
+  const out = { morning_mode: t.mm, wake_offset_min: t.off, depart_1: base.depart_1, evening_mode: t.em, depart_2: base.depart_2 };
+  const warns = [], seen = { morning: 0, evening: 0 };
+  const lines = (triggers || []).map(x => String(x).trim()).filter(Boolean);
+  lines.forEach((line, i) => {
+    const clock = scClockOf(line);
+    const rest = clock ? line.slice(0, clock.a) + ' ' + line.slice(clock.b) : line;
+    if (SC_WAKE.test(line)) {
+      let mins = scMinutes(rest);
+      if (mins == null) mins = SC_DEF.wake_offset_min;
+      else if (mins < 5 || mins > 180) { const cl = Math.min(180, Math.max(5, mins)); warns.push('"' + line.slice(0, 60) + '": ' + mins + ' min is outside 5–180, so ' + cl + ' min is used.'); mins = cl; }
+      out.morning_mode = 'watch'; out.wake_offset_min = mins;
+      if (clock) out.depart_1 = clock.hm;
+      seen.morning++;
+    } else if (SC_LOC.test(line)) {
+      out.evening_mode = 'location';
+      if (clock) out.depart_2 = clock.hm;
+      seen.evening++;
+    } else if (clock) {
+      let per = clock.per, hm = clock.hm;
+      if (per == null) { per = i === 0 ? 'am' : 'pm'; if (per === 'pm' && +hm.slice(0, 2) < 12) hm = String(+hm.slice(0, 2) + 12).padStart(2, '0') + hm.slice(2); }
+      if (per === 'am') { out.morning_mode = 'fixed'; out.depart_1 = hm; seen.morning++; }
+      else { out.evening_mode = 'fixed'; out.depart_2 = hm; seen.evening++; }
+    } else {
+      warns.push('"' + line.slice(0, 60) + '" was not recognized automatically, so the schedule for it is unchanged. It needs bot wiring.');
+    }
   });
-  root.querySelectorAll('[data-sc-dep]').forEach(el => { el.textContent = scDepLabel(el.dataset.scDep, m); });
+  Object.keys(seen).forEach(k => { if (seen[k] > 1) warns.push('More than one ' + k + ' line was found; the last one is used.'); });
+  return { params: out, warnings: warns };
+}
+function scStatus(params, triggers, custom) {
+  const p = Object.assign({}, SC_DEF, params || {});
+  const t = scTrigParams(p);
+  const d1 = scHm(p.depart_1) ? scClockLabel(p.depart_1) : scClockLabel(SC_FB1);
+  const d2 = scHm(p.depart_2) ? scClockLabel(p.depart_2) : scClockLabel(SC_FB2);
+  const morning = t.mm === 'watch' ? 'Morning = Apple Watch wake + ' + t.off + ' min (fallback ' + d1 + ')' : 'Morning = Weekdays for ' + d1 + ' departure';
+  const evening = t.em === 'location' ? 'Evening = iPhone location (fallback ' + d2 + ')' : 'Evening = Weekdays for ' + d2 + ' departure';
+  let warns = [];
+  if (custom && triggers && triggers.length) {
+    const res = scParse(triggers, p);
+    warns = res.warnings.slice();
+    const diff = SC_SLOTS.filter(k => res.params[k] !== p[k]);
+    if (diff.length) warns.push('The trigger text no longer matches the live schedule (' + diff.map(k => k + ': text ' + res.params[k] + ' vs live ' + p[k]).join(', ') + '). Save the text again to apply it.');
+  }
+  return { summary: morning + ' · ' + evening, warnings: warns, mm: t.mm, em: t.em };
+}
+function scSameLines(a, b) { return a.length === b.length && a.every((x, i) => x === b[i]); }
+/* Live preview. src = the element that changed: a trigger box (text drives Settings times) or anything else. */
+function scPreview(src) {
+  const root = document.querySelector('.auto-edit[data-sc="1"]'); if (!root) return;
+  const base = JSON.parse(root.dataset.scBase || '{}'), orig = JSON.parse(root.dataset.scOrig || '[]'), custom0 = root.dataset.scCustom === '1';
+  const inp = k => root.querySelector(`input[data-param="${k}"]`);
+  const params = Object.assign({}, SC_DEF, base);
+  ['depart_1', 'depart_2'].forEach(k => { const i = inp(k); if (i && scHm(i.value)) params[k] = i.value; });
+  const lines = [...root.querySelectorAll('#auto-trigs input[data-trig]')].map(i => i.value.trim()).filter(Boolean).map(x => x.slice(0, 160)).slice(0, 8);
+  let eff = params, custom = custom0, trig = orig, changed = false;
+  if (scSameLines(lines, orig)) { /* unchanged text: not re-parsed; Settings edits stand */ }
+  else if (!lines.length) { custom = false; trig = []; changed = true; }
+  else { changed = true; const res = scParse(lines, params); eff = Object.assign({}, params); Object.keys(res.params).forEach(k => { if (res.params[k] != null) eff[k] = res.params[k]; }); custom = true; trig = lines; }
+  /* text-stated departure times show up in Settings; going back to the saved text restores what the user had */
+  if (src && src.matches && src.matches('input[data-trig]') || src === 'rows') {
+    ['depart_1', 'depart_2'].forEach(k => {
+      const i = inp(k); if (!i) return;
+      if (changed && eff[k] && i.value !== eff[k]) { if (!i.dataset.scOrig) i.dataset.scOrig = i.value; i.value = eff[k]; }
+      else if (!changed && i.dataset.scOrig != null) { i.value = i.dataset.scOrig; delete i.dataset.scOrig; }
+    });
+  }
+  const st = scStatus(eff, trig, custom);
+  const lead = Number(eff.lead_min != null ? eff.lead_min : ((inp('lead_min') || {}).value || 15)) || 15;
+  const el = document.getElementById('sc-prev'); if (!el) return;
+  const fixed = st.mm === 'fixed' || st.em === 'fixed';
+  el.innerHTML = `<div class="auto-sched"><b>Active schedule:</b> ${esc(st.summary)}</div>`
+    + (fixed ? `<p class="auto-small">Clock times are departure times: the climate starts ${esc(Number(((inp('lead_min') || {}).value) || 15))} min earlier.</p>` : '')
+    + (st.em === 'location' ? '<p class="auto-small">The iPhone “Leave Work” Shortcut’s location zone and time window are edited in the Shortcuts app on your iPhone, not here.</p>' : '')
+    + (st.warnings.length ? `<div class="auto-warn" role="status">${st.warnings.map(w => `<div>${esc(w)}</div>`).join('')}${changed ? '<div class="auto-warn-sub">Your wording is saved as typed either way.</div>' : ''}</div>` : '');
+  const m = { mm: st.mm, em: st.em };
+  root.querySelectorAll('[data-sc-dep]').forEach(x => { x.textContent = scDepLabel(x.dataset.scDep, m); });
 }
 function scFormError(data, form) {
-  if (!form || !form.querySelector('#sc-morning')) return '';
-  const p = data.params, m = p.morning_mode;
-  if (m === 'fixed' && !(Number.isInteger(p.wake_offset_min) && p.wake_offset_min >= 5 && p.wake_offset_min <= 180)) delete p.wake_offset_min;   /* hidden + unused: keep the server value */
-  if (m === 'watch') {
-    const o = p.wake_offset_min;
-    if (!Number.isInteger(o) || o < 5 || o > 180) return 'Wake offset must be a whole number from 5 to 180 minutes.';
-  }
-  if (!/^\d{1,2}:\d{2}$/.test(p.depart_1 || '')) return 'Enter the morning ' + (m === 'watch' ? 'fallback departure' : 'departure time') + '.';
-  if (!/^\d{1,2}:\d{2}$/.test(p.depart_2 || '')) return 'Enter the evening ' + (p.evening_mode === 'location' ? 'fallback departure' : 'departure time') + '.';
+  if (!form || form.dataset.sc !== '1') return '';
+  const p = data.params;
+  if (!/^\d{1,2}:\d{2}$/.test(p.depart_1 || '')) return 'Enter the morning departure time.';
+  if (!/^\d{1,2}:\d{2}$/.test(p.depart_2 || '')) return 'Enter the evening departure time.';
   return '';
 }
 function autoEditHTML(f) {
@@ -2250,20 +2333,22 @@ function autoEditHTML(f) {
   const scForm = scHasTriggerForm(f);
   const triggers = (f.triggers && f.triggers.length) ? f.triggers : [''];
   const sch = f.params_schema || {};
-  const params = Object.keys(sch).filter(k => !(scForm && (k === 'depart_1' || k === 'depart_2'))).map(k => {
+  const scm = scModes(f);
+  const params = Object.keys(sch).map(k => {
     const s = sch[k], v = (f.params || {})[k];
     const lab = f.id === 'smart-comfort' ? scParamLabel(k, s.label, f) : s.label;
-    return `<label><span>${esc(lab)}</span><input data-param="${esc(k)}" type="${s.type === 'time' ? 'time' : 'number'}"${s.type === 'int' ? ` min="${s.min}" max="${s.max}" inputmode="numeric"` : ''} value="${esc(v)}"></label>`;
+    return `<label><span${scForm && (k === 'depart_1' || k === 'depart_2') ? ` data-sc-dep="${k}"` : ''}>${esc(lab)}</span><input data-param="${esc(k)}" type="${s.type === 'time' ? 'time' : 'number'}"${s.type === 'int' ? ` min="${s.min}" max="${s.max}" inputmode="numeric"` : ''} value="${esc(v)}"></label>`;
   }).join('');
-  return `<div class="auto-edit" data-id="${esc(f.id || '')}" data-new="${isNew ? '1' : '0'}">
+  return `<div class="auto-edit" data-id="${esc(f.id || '')}" data-new="${isNew ? '1' : '0'}"${scForm ? ` data-sc="1" data-sc-base="${esc(JSON.stringify(f.params || {}))}" data-sc-orig="${esc(JSON.stringify(f.triggers || []))}" data-sc-custom="${f.triggers_custom ? '1' : '0'}"` : ''}>
     <label><span>Name</span><input id="auto-name" value="${esc(f.name || '')}" placeholder="Name"></label>
     <label><span>Category</span><select id="auto-cat">${AUTO_CATS.map(c => `<option${c === (f.cat || 'Comfort') ? ' selected' : ''}>${esc(c)}</option>`).join('')}</select></label>
     <label><span>Action</span><textarea id="auto-action" placeholder="What should happen?">${esc(f.action || '')}</textarea></label>
-    ${scForm ? scTriggerBlocks(f) : `<div style="margin-bottom:18px">
+    <div style="margin-bottom:${scForm ? '10' : '18'}px">
       <span class="auto-lab" style="display:block;margin-bottom:6px">Triggers</span>
       <div id="auto-trigs">${triggers.map((t, i) => autoTriggerRow(i, t)).join('')}</div>
-      <button type="button" class="auto-addtrig">${autoSvg('plus', '#3e8bff', 18)} Add trigger</button>
-    </div>`}
+      <button type="button" class="auto-addtrig"${scForm ? ' style="margin-bottom:8px"' : ''}>${autoSvg('plus', '#3e8bff', 18)} Add trigger</button>
+      ${scForm ? '<p class="auto-small" id="sc-hint">Examples: “30 min after you wake (Apple Watch)”, “Weekdays at 7:45 AM”, “When you leave work (iPhone location)”, “6:00 PM”. Clock times are departure times.</p><div class="auto-prev" id="sc-prev" aria-live="polite"></div>' : ''}
+    </div>
     ${params ? `<div class="auto-lab" style="margin-bottom:8px">Settings</div>${params}` : ''}
     ${isNew ? '<p class="auto-small" style="margin:0 0 14px">New cards are saved and synced, but they don’t run until the engine has a rule for them. Tell me what it should do.</p>' : ''}
     ${f.rule ? `<p class="auto-small" style="margin:0 0 14px">What this card is allowed to send is fixed on the server and can’t be changed here.</p>` : ''}
@@ -2294,7 +2379,7 @@ function renderAutomation() {
       : (AUTO.features.find(x => x.id === AUTO.editing) || { id: AUTO.editing, cat: 'Comfort', name: '', icon: 'plus', on: true, action: '', triggers: [''] });
     if (AUTO.editing === '__new__') { AUTO.editing = f.id; }
     main.innerHTML = autoEditHTML(f);
-    if (scHasTriggerForm(f)) scSyncForm();
+    if (scHasTriggerForm(f)) scPreview();
   } else if (AUTO.view === 'log') {
     main.innerHTML = autoLogHTML();
   } else if (AUTO.view === 'alerts') {
@@ -2318,7 +2403,7 @@ function readAutoForm() {
     params[i.dataset.param] = i.type === 'number' ? (i.value.trim() === '' ? NaN : Number(i.value)) : i.value;
   });
   const out = { name, cat, action, params };
-  if (trigBox) out.triggers = triggers;   /* v189: Smart Comfort trigger form has no free-text triggers; the server derives them from the params */
+  if (trigBox) out.triggers = triggers;   /* v191: Smart Comfort sends its trigger text + Settings params (never morning_mode / wake_offset_min / evening_mode: the server parses the text) */
   return out;
 }
 function defaultIcon(cat) {
@@ -2379,19 +2464,14 @@ function handleAutoClick(e) {
   if (pen) { AUTO.editing = pen.closest('.auto-card').dataset.id; AUTO.editErr = ''; renderAutomation(); return; }
   const chev = e.target.closest('.auto-chev') || e.target.closest('.auto-hit');
   if (chev) { const id = chev.closest('.auto-card').dataset.id; AUTO.open = AUTO.open === id ? null : id; renderAutomation(); return; }
-  const segb = e.target.closest('.auto-segb');
-  if (segb) {
-    const inp = document.querySelector(`.auto-edit input[data-param="${segb.dataset.scKey}"]`);
-    if (inp) { inp.value = segb.dataset.v; scSyncForm(); const er = $('#sc-err'); if (er) er.hidden = true; }
-    return;
-  }
   if (e.target.closest('.auto-addtrig')) {
     const box = $('#auto-trigs');
-    if (box) box.insertAdjacentHTML('beforeend', autoTriggerRow(box.querySelectorAll('.auto-trow').length, ''));
+    if (box) { box.insertAdjacentHTML('beforeend', autoTriggerRow(box.querySelectorAll('.auto-trow').length, '')); const ni = box.querySelector('.auto-trow:last-child input'); if (ni) ni.focus(); }
+    scPreview('rows');
     return;
   }
   const rm = e.target.closest('.auto-rm');
-  if (rm) { const row = rm.closest('.auto-trow'); if (row) row.remove(); renumberTriggers(); return; }
+  if (rm) { const row = rm.closest('.auto-trow'); if (row) row.remove(); renumberTriggers(); scPreview('rows'); return; }
   if (e.target.closest('.auto-btn.save')) {
     const form = $('.auto-edit');
     const data = readAutoForm();
@@ -2595,6 +2675,7 @@ function wire() {
     };
   });
   $('#autoback').onclick = () => { if (AUTO.editing != null) AUTO.editing = null; else AUTO.view = 'list'; render(); };
+  $('#main').addEventListener('input', e => { if (S.mode === 'automation' && e.target.closest && e.target.closest('.auto-edit[data-sc="1"]')) { scPreview(e.target); const er = $('#sc-err'); if (er) er.hidden = true; } });
   $('#main').addEventListener('click', e => {
     if (S.mode === 'automation') { handleAutoClick(e); return; }
     if (S.mode === 'control') { if (window.handleControlClick) { handleControlClick(e); } return; }
