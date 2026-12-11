@@ -1145,7 +1145,7 @@ html::-webkit-scrollbar, body::-webkit-scrollbar, *::-webkit-scrollbar { display
 .lr-box .auto-small{margin:6px 0 0}
 @media (max-width:340px){.lr-two{grid-template-columns:1fr}}
 
-/* v181: "Software update notes" card in News, at the top of the weekly audio/lead glow card (approval 675064c2f4767695).
+/* v181: "Software update notes" card (approval 675064c2f4767695). Moved from News to the bottom of Control, under "Needs confirm".
    Content from report/notes/index.json. Does not touch .card-edge, --switch-gap, v142 titles or the phone tab bar. */
 .swn-card{background:var(--rpt-card);border-radius:var(--r-lg);margin:0 0 14px;overflow:hidden}
 .swn-tog{
@@ -1169,3 +1169,8 @@ html::-webkit-scrollbar, body::-webkit-scrollbar, *::-webkit-scrollbar { display
 .swn-body em{color:var(--mut)}
 .swn-body a{color:var(--acc-tx);text-decoration:underline;text-underline-offset:2px;overflow-wrap:anywhere}
 .glowbot > .swn-card{background:rgba(255,255,255,.065);border-radius:var(--r-md);margin:0}
+
+/* Moved from News: "Software update notes" card at the bottom of the Control tab, right under the "Needs confirm" section.
+   Same card look as the Control cards (.sw-notes). Does not touch .card-edge, --switch-gap, v142 titles or the phone tab bar. */
+#app.mode-control main > .swn-card{background:var(--card);border-radius:var(--r-lg);margin:18px 0 12px}
+#app.mode-control main > .swn-card .swn-tog:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}

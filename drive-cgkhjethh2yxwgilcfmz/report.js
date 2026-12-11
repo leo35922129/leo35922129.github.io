@@ -691,7 +691,6 @@ function renderReport() {
   if (note) { note.hidden = true; note.textContent = ''; }
   if (!REPORT.ready) {
     main.innerHTML = `<div class="rp-empty">${REPORT.error ? 'Could not load this week’s report.' : 'Loading report…'}</div>`;
-    placeSwNotes(main);   // v181
     return;
   }
   if (REPORT.archive) {
@@ -703,7 +702,6 @@ function renderReport() {
   const w = weekOf();
   if (!w) {
     main.innerHTML = `<div class="rp-empty">No ${esc(sourceDisplayName(REPORT.side))} report for this week yet.</div>`;
-    placeSwNotes(main);   // v181
     syncReportChrome();
     return;
   }
@@ -711,7 +709,6 @@ function renderReport() {
   bindMaybePlayer(main.querySelector('.rp-player[data-audio="summary"]'), w.audio && w.audio.summary);
   bindMaybePlayer(main.querySelector('.rp-player[data-audio="deep"]'), w.audio && w.audio.deep);
   bindReportClicks(main);
-  placeSwNotes(main);   // v181: Software update notes card at the top of the weekly glow card
   syncReportChrome();
   if (window.syncPCard) syncPCard();   // v123: date row + players + summary = one umber glow card
 }
@@ -829,7 +826,7 @@ window.addEventListener('pageshow', () => refreshSwNotes(false));   // v181
 window.addEventListener('online', () => refreshReportData(true));
 window.addEventListener('online', () => refreshSwNotes(true));   // v181
 setInterval(() => { if (document.visibilityState === 'visible' && typeof S !== 'undefined' && S.mode === 'report') refreshReportData(false); }, 5 * 60 * 1000);
-setInterval(() => { if (document.visibilityState === 'visible' && typeof S !== 'undefined' && S.mode === 'report') refreshSwNotes(false); }, 5 * 60 * 1000);   // v181
+setInterval(() => { if (document.visibilityState === 'visible' && typeof S !== 'undefined' && (S.mode === 'report' || S.mode === 'control')) refreshSwNotes(false); }, 5 * 60 * 1000);   // v181; moved to Control
 
 function bindMaybePlayer(root, audio) {
   if (!root || !audio) return;
@@ -972,7 +969,7 @@ function swMarkdown(md) {
 
 function swNotesCardHtml() {
   const notes = SW_NOTES.list || [];
-  if (!notes.length || REPORT.archive) return '';
+  if (!notes.length) return '';
   return notes.map(n => {
     const open = !!SW_NOTES.open[n.id];
     const sub = n.subtitle ? `<span class="swn-sub">${swEsc(n.subtitle)}</span>` : '';
@@ -987,15 +984,40 @@ function swNotesCardHtml() {
   }).join('');
 }
 
+/* Moved from News to the bottom of the Control tab, right under the "Needs confirm" section (Lei via Chief of
+   Staff). Same data (report/notes/index.json), same sanitized markdown, collapsed by default with "Read more".
+   The toggle is a plain button with no data-act, so the Control click handler ignores it: read-only, no truck command. */
 function placeSwNotes(main) {
+  if (!main) return;
+  main.querySelectorAll(':scope > .swn-card').forEach(el => el.remove());
   refreshSwNotes(false);
   const html = swNotesCardHtml();
   if (!html) return;
-  const gb = main.querySelector(':scope > .glowbot');
-  if (gb) gb.insertAdjacentHTML('afterbegin', html);   // top of the weekly glow card, right under the date row
-  else main.insertAdjacentHTML('afterbegin', html);
+  const risk = main.querySelector(':scope > .ctl-risk');
+  if (!risk) return;   // only the Control home view has the "Needs confirm" section
+  risk.insertAdjacentHTML('afterend', html);
   bindSwNotes(main);
 }
+
+function placeControlSwNotes() {
+  if (typeof S === 'undefined' || S.mode !== 'control') return;
+  if (window.CONTROL && CONTROL.view && CONTROL.view !== 'home') return;
+  placeSwNotes(document.getElementById('main'));
+}
+
+function hookControlSwNotes() {
+  if (typeof window.renderControl !== 'function' || window.renderControl._swn) return;
+  const orig = window.renderControl;
+  const wrapped = function () {
+    const out = orig.apply(this, arguments);
+    try { placeControlSwNotes(); } catch (e) { console.warn('software notes', e); }
+    return out;
+  };
+  wrapped._swn = true;
+  window.renderControl = wrapped;
+}
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', hookControlSwNotes);
+else hookControlSwNotes();
 
 function bindSwNotes(main) {
   main.querySelectorAll('.swn-card > .swn-tog').forEach(btn => {
@@ -1050,8 +1072,7 @@ function refreshSwNotes(force) {
     try {
       SW_NOTES.loadedAt = Date.now();
       const changed = await loadSwNotes();
-      const onNews = typeof S !== 'undefined' && S.mode === 'report';
-      if (changed && onNews && !reportAudioBusy()) renderReport();
+      if (changed) placeControlSwNotes();   // moved to Control: refresh the card in place
     } catch (e) {
       console.warn('software notes', e);   // keep whatever was shown before; no card if never loaded
     } finally { SW_NOTES.loading = null; }
