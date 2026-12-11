@@ -1868,7 +1868,7 @@ function scDepLabel(k, mode) {
   return (k === 'depart_1' ? mode.mm === 'watch' : mode.em === 'location') ? 'Fallback departure' : 'Departure time';
 }
 function scParamLabel(k, fallback, f) {
-  if (k === 'depart_1' || k === 'depart_2') return scDepLabel(k, scModes(f));
+  if (k === 'depart_1' || k === 'depart_2') return (k === 'depart_1' ? 'Morning ' : 'Evening ') + scDepLabel(k, scModes(f)).toLowerCase();   /* card Settings list shows both times, so name the slot */
   return fallback || k;
 }
 function scFallbackFire(f, which) {
