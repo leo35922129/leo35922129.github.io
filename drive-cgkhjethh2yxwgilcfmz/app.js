@@ -1856,9 +1856,19 @@ function hmMinus(hm, min) {
   t = ((t % (24 * 60)) + 24 * 60) % (24 * 60);
   return String(Math.floor(t / 60)).padStart(2, '0') + ':' + String(t % 60).padStart(2, '0');
 }
-function scParamLabel(k, fallback) {
-  if (k === 'depart_1') return 'Fallback departure (no Watch data)';
-  if (k === 'depart_2') return 'Fallback leave-work time';
+/* v189: live trigger modes. morning_mode watch|fixed, wake_offset_min 5-180, evening_mode location|fixed (server: automation.py). */
+function scModes(f) {
+  const p = (f && f.params) || {}, t = (f && f.today) || {};
+  const mm = p.morning_mode || t.morning_mode, em = p.evening_mode || t.evening_mode;
+  let off = Number(p.wake_offset_min != null ? p.wake_offset_min : t.wake_offset_min);
+  if (!Number.isInteger(off) || off < 5 || off > 180) off = 45;
+  return { mm: mm === 'fixed' ? 'fixed' : 'watch', off, em: em === 'fixed' ? 'fixed' : 'location' };
+}
+function scDepLabel(k, mode) {
+  return (k === 'depart_1' ? mode.mm === 'watch' : mode.em === 'location') ? 'Fallback departure' : 'Departure time';
+}
+function scParamLabel(k, fallback, f) {
+  if (k === 'depart_1' || k === 'depart_2') return scDepLabel(k, scModes(f));
   return fallback || k;
 }
 function scFallbackFire(f, which) {
@@ -1867,16 +1877,16 @@ function scFallbackFire(f, which) {
   const lead = Number(p.lead_min || 0);
   return dep ? hmToLabel(hmMinus(dep, lead)) : '';
 }
-function scTriggers(f) {
-  if (f.id !== 'smart-comfort') return f.triggers || [];
-  return ['45 min after you wake (Apple Watch)', 'When you leave work (iPhone location)'];
-}
 function scFootnote(f) {
   if (f.id !== 'smart-comfort') return f.params_source || '';
-  if (f.params_source && /45 min after you wake/.test(f.params_source)) return f.params_source;
+  if (f.params_source) return f.params_source;   /* server text follows the live trigger modes */
+  const m = scModes(f);
   const fbM = scFallbackFire(f, 'morning') || '7:35 AM';
   const fbE = scFallbackFire(f, 'evening') || '6:00 PM';
-  return 'Fallback times are the median of your last 30 weekday trips — edit if they are wrong. Morning starts 45 min after you wake, or at ' + fbM + ' with no Watch data. Evening starts when you leave work, or at ' + fbE + '. The iPhone shortcut also starts climate directly.';
+  return 'Fallback times are the median of your last 30 weekday trips — edit if they are wrong. '
+    + (m.mm === 'watch' ? 'Morning starts ' + m.off + ' min after you wake, or at ' + fbM + ' with no Watch data. ' : 'Morning starts at ' + fbM + ' on weekdays. ')
+    + (m.em === 'location' ? 'Evening starts when you leave work, or at ' + fbE + '. ' : 'Evening starts at ' + fbE + ' on weekdays. ')
+    + 'The iPhone shortcut also starts climate directly.';
 }
 function scNextParts(f) {
   const t = f.today || {};
@@ -1884,11 +1894,12 @@ function scNextParts(f) {
   const eve = t.evening || {};
   const fbM = scFallbackFire(f, 'morning');
   const fbE = scFallbackFire(f, 'evening');
-  const evNote = fbE ? 'Then ' + fbE + ', when you leave work' : '';
-  if (mor.mode === 'hold' && !mor.ran && !mor.hold_expired) {
+  const m = scModes(f);
+  const evNote = fbE ? 'Then ' + fbE + (m.em === 'location' ? ', when you leave work' : '') : '';
+  if (m.mm === 'watch' && mor.mode === 'hold' && !mor.ran && !mor.hold_expired) {
     return { head: 'On hold, waiting for wake', sub: evNote, meta: 'On hold, waiting for wake' };
   }
-  if (mor.hold_expired && !mor.ran) {
+  if (m.mm === 'watch' && mor.hold_expired && !mor.ran) {
     const head = f.next_run ? autoWhen(f.next_run.ts) : 'Morning hold ended';
     const sub = f.next_run ? 'Morning hold ended — no morning run today' : 'No morning run today';
     return { head, sub, meta: f.next_run ? ('Next ' + autoWhen(f.next_run.ts)) : 'Morning hold ended' };
@@ -1898,22 +1909,22 @@ function scNextParts(f) {
     if (f.next_run) return { head: autoWhen(f.next_run.ts), sub: missed, meta: 'Next ' + autoWhen(f.next_run.ts) };
     return { head: 'Morning start missed', sub: missed, meta: 'Morning start missed' };
   }
-  if (mor.mode === 'override' && mor.start_hhmm && !mor.ran && !mor.missed) {
+  if (m.mm === 'watch' && mor.mode === 'override' && mor.start_hhmm && !mor.ran && !mor.missed) {
     const start = hmToLabel(mor.start_hhmm);
-    const wake = hmToLabel(mor.wake_hhmm || hmMinus(mor.start_hhmm, 45));
-    const sub = '45 min after wake at ' + wake;
+    const wake = hmToLabel(mor.wake_hhmm || hmMinus(mor.start_hhmm, m.off));
+    const sub = m.off + ' min after wake at ' + wake;
     return { head: start, sub, meta: start + ', ' + sub };
   }
-  if (eve.now === 'pending') {
+  if (m.em === 'location' && eve.now === 'pending') {
     const head = f.next_run ? autoWhen(f.next_run.ts) : 'Next tick';
     return { head, sub: 'When you leave work (on-demand)', meta: 'Next ' + head };
   }
   if (f.next_run) {
     let sub = f.next_run.label || '';
     if (/before leaving for work/i.test(sub) && !/override|wake/i.test(sub)) {
-      sub = fbM ? ('45 min after you wake · fallback ' + fbM) : '45 min after you wake (Apple Watch)';
+      sub = m.mm === 'watch' ? (fbM ? (m.off + ' min after you wake · fallback ' + fbM) : (m.off + ' min after you wake (Apple Watch)')) : 'Weekday departure schedule';
     } else if (/^before leaving work/i.test(sub) || /before leaving work · fallback/i.test(sub)) {
-      sub = fbE ? ('When you leave work · fallback ' + fbE) : 'When you leave work (iPhone location)';
+      sub = m.em === 'location' ? (fbE ? ('When you leave work · fallback ' + fbE) : 'When you leave work (iPhone location)') : 'Weekday departure schedule';
     }
     if (eve.now === 'fired' && /fallback|leave work/i.test(sub || '') === false && !mor.mode) {
       /* keep server label; mention evening already ran only when next is later */
@@ -1938,7 +1949,7 @@ function autoParamText(f) {
   return `<div class="auto-lab">Settings:</div><ul class="auto-kv">${ks.map(k => {
     let v = (f.params || {})[k];
     if (sch[k].type === 'time' && v) { const [h, m] = v.split(':').map(Number); v = new Date(2000, 0, 1, h, m).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }); }
-    const lab = f.id === 'smart-comfort' ? scParamLabel(k, sch[k].label) : sch[k].label;
+    const lab = f.id === 'smart-comfort' ? scParamLabel(k, sch[k].label, f) : sch[k].label;
     return `<li><span>${esc(lab)}</span><b>${esc(v)}</b></li>`;
   }).join('')}</ul>${note ? `<p class="auto-small">${esc(note)}</p>` : ''}`;
 }
@@ -2093,7 +2104,7 @@ function autoCardHTML(f, expanded) {
         ${autoToken() ? `<button type="button" class="auto-pen" aria-label="Edit">${autoSvg('pencil', '#e9edf2', 18)}</button>` : ''}
       </div>
       <div class="auto-lab">Trigger:</div>
-      <ol>${scTriggers(f).map(t => `<li>${esc(t)}</li>`).join('')}</ol>
+      <ol>${(f.triggers || []).map(t => `<li>${esc(t)}</li>`).join('')}</ol>
       ${f.id === 'smart-comfort' ? '<p class="auto-small">The iPhone shortcut also starts climate directly.</p>' : ''}
       ${autoRunsBlock(f)}
       ${f.id === 'login-fresh' ? lrHTML(true) : ''}
@@ -2186,27 +2197,77 @@ function autoAlertsHTML() {
 function autoTriggerRow(i, value) {
   return `<div class="auto-trow"><span class="n">${i + 1}.</span><input data-trig value="${esc(value)}"><button type="button" class="auto-rm" aria-label="Remove trigger">${autoSvg('minus', '#8b94a1')}</button></div>`;
 }
+/* v189: Smart Comfort trigger controls (only when the server sends trigger_schema). depart_1 / depart_2 live inside these blocks. */
+function scHasTriggerForm(f) { return f && f.id === 'smart-comfort' && f.trigger_schema && f.trigger_schema.morning_mode && f.trigger_schema.evening_mode; }
+function scSeg(key, val, opts) {
+  return `<div class="auto-seg" role="radiogroup"><input type="hidden" data-param="${key}" value="${esc(val)}">${opts.map(o =>
+    `<button type="button" class="auto-segb${o[0] === val ? ' on' : ''}" role="radio" aria-checked="${o[0] === val}" data-sc-key="${key}" data-v="${o[0]}">${esc(o[1])}</button>`).join('')}</div>`;
+}
+function scTriggerBlocks(f) {
+  const p = f.params || {}, sch = f.trigger_schema, m = scModes(f);
+  const tsch = (f.params_schema || {});
+  const tf = k => `<input data-param="${k}" type="time" value="${esc(p[k] || '')}" required>`;
+  const ofs = sch.wake_offset_min || { min: 5, max: 180 };
+  return `<div class="auto-tg" id="sc-morning">
+      <div class="auto-lab">Morning trigger</div>
+      ${scSeg('morning_mode', m.mm, [['watch', 'Apple Watch wake'], ['fixed', 'Fixed time']])}
+      <label data-sc-only="watch"><span>Wake offset (min)</span><input data-param="wake_offset_min" type="number" min="${ofs.min}" max="${ofs.max}" step="1" inputmode="numeric" value="${esc(m.off)}"></label>
+      <label><span data-sc-dep="depart_1">${esc(scDepLabel('depart_1', m))}</span>${tf('depart_1')}</label>
+      <p class="auto-small" data-sc-only="watch">Starts this many minutes after your Apple Watch wake time. The fallback departure is used if no wake is detected.</p>
+    </div>
+    <div class="auto-tg" id="sc-evening">
+      <div class="auto-lab">Evening trigger</div>
+      ${scSeg('evening_mode', m.em, [['location', 'iPhone location'], ['fixed', 'Fixed time']])}
+      <label><span data-sc-dep="depart_2">${esc(scDepLabel('depart_2', m))}</span>${tf('depart_2')}</label>
+      <p class="auto-small" data-sc-only="location">Starts when your iPhone “Leave Work” Shortcut fires. Its location zone and time window are edited in the Shortcuts app on your iPhone, not here.</p>
+    </div>`;
+}
+function scSyncForm() {
+  const root = document.querySelector('.auto-edit'); if (!root) return;
+  const val = k => { const i = root.querySelector(`input[data-param="${k}"]`); return i ? i.value : ''; };
+  const m = { mm: val('morning_mode') === 'fixed' ? 'fixed' : 'watch', em: val('evening_mode') === 'fixed' ? 'fixed' : 'location' };
+  root.querySelectorAll('.auto-segb').forEach(b => { const on = val(b.dataset.scKey) === b.dataset.v; b.classList.toggle('on', on); b.setAttribute('aria-checked', String(on)); });
+  root.querySelectorAll('[data-sc-only]').forEach(el => {
+    const w = el.dataset.scOnly;
+    el.classList.toggle('sc-off', !(w === 'watch' ? m.mm === 'watch' : m.em === 'location'));
+  });
+  root.querySelectorAll('[data-sc-dep]').forEach(el => { el.textContent = scDepLabel(el.dataset.scDep, m); });
+}
+function scFormError(data, form) {
+  if (!form || !form.querySelector('#sc-morning')) return '';
+  const p = data.params, m = p.morning_mode;
+  if (m === 'fixed' && !(Number.isInteger(p.wake_offset_min) && p.wake_offset_min >= 5 && p.wake_offset_min <= 180)) delete p.wake_offset_min;   /* hidden + unused: keep the server value */
+  if (m === 'watch') {
+    const o = p.wake_offset_min;
+    if (!Number.isInteger(o) || o < 5 || o > 180) return 'Wake offset must be a whole number from 5 to 180 minutes.';
+  }
+  if (!/^\d{1,2}:\d{2}$/.test(p.depart_1 || '')) return 'Enter the morning ' + (m === 'watch' ? 'fallback departure' : 'departure time') + '.';
+  if (!/^\d{1,2}:\d{2}$/.test(p.depart_2 || '')) return 'Enter the evening ' + (p.evening_mode === 'location' ? 'fallback departure' : 'departure time') + '.';
+  return '';
+}
 function autoEditHTML(f) {
   const isNew = !f.id || String(f.id).startsWith('new-');
-  const triggers = (f.id === 'smart-comfort' ? scTriggers(f) : (f.triggers && f.triggers.length) ? f.triggers : ['']);
+  const scForm = scHasTriggerForm(f);
+  const triggers = (f.triggers && f.triggers.length) ? f.triggers : [''];
   const sch = f.params_schema || {};
-  const params = Object.keys(sch).map(k => {
+  const params = Object.keys(sch).filter(k => !(scForm && (k === 'depart_1' || k === 'depart_2'))).map(k => {
     const s = sch[k], v = (f.params || {})[k];
-    const lab = f.id === 'smart-comfort' ? scParamLabel(k, s.label) : s.label;
+    const lab = f.id === 'smart-comfort' ? scParamLabel(k, s.label, f) : s.label;
     return `<label><span>${esc(lab)}</span><input data-param="${esc(k)}" type="${s.type === 'time' ? 'time' : 'number'}"${s.type === 'int' ? ` min="${s.min}" max="${s.max}" inputmode="numeric"` : ''} value="${esc(v)}"></label>`;
   }).join('');
   return `<div class="auto-edit" data-id="${esc(f.id || '')}" data-new="${isNew ? '1' : '0'}">
     <label><span>Name</span><input id="auto-name" value="${esc(f.name || '')}" placeholder="Name"></label>
     <label><span>Category</span><select id="auto-cat">${AUTO_CATS.map(c => `<option${c === (f.cat || 'Comfort') ? ' selected' : ''}>${esc(c)}</option>`).join('')}</select></label>
     <label><span>Action</span><textarea id="auto-action" placeholder="What should happen?">${esc(f.action || '')}</textarea></label>
-    <div style="margin-bottom:18px">
+    ${scForm ? scTriggerBlocks(f) : `<div style="margin-bottom:18px">
       <span class="auto-lab" style="display:block;margin-bottom:6px">Triggers</span>
       <div id="auto-trigs">${triggers.map((t, i) => autoTriggerRow(i, t)).join('')}</div>
       <button type="button" class="auto-addtrig">${autoSvg('plus', '#3e8bff', 18)} Add trigger</button>
-    </div>
+    </div>`}
     ${params ? `<div class="auto-lab" style="margin-bottom:8px">Settings</div>${params}` : ''}
     ${isNew ? '<p class="auto-small" style="margin:0 0 14px">New cards are saved and synced, but they don’t run until the engine has a rule for them. Tell me what it should do.</p>' : ''}
     ${f.rule ? `<p class="auto-small" style="margin:0 0 14px">What this card is allowed to send is fixed on the server and can’t be changed here.</p>` : ''}
+    ${scForm ? '<p class="auto-err" id="sc-err" hidden></p>' : ''}
     ${AUTO.editErr ? `<p class="auto-err">${esc(AUTO.editErr)}</p>` : ''}
     <div class="auto-rowbtns">
       <button type="button" class="auto-btn save"${AUTO.busy ? ' disabled' : ''}>Save</button>
@@ -2233,6 +2294,7 @@ function renderAutomation() {
       : (AUTO.features.find(x => x.id === AUTO.editing) || { id: AUTO.editing, cat: 'Comfort', name: '', icon: 'plus', on: true, action: '', triggers: [''] });
     if (AUTO.editing === '__new__') { AUTO.editing = f.id; }
     main.innerHTML = autoEditHTML(f);
+    if (scHasTriggerForm(f)) scSyncForm();
   } else if (AUTO.view === 'log') {
     main.innerHTML = autoLogHTML();
   } else if (AUTO.view === 'alerts') {
@@ -2249,10 +2311,15 @@ function readAutoForm() {
   const name = ($('#auto-name') && $('#auto-name').value || '').trim();
   const cat = ($('#auto-cat') && $('#auto-cat').value) || 'Comfort';
   const action = ($('#auto-action') && $('#auto-action').value || '').trim();
+  const trigBox = document.getElementById('auto-trigs');
   const triggers = [...document.querySelectorAll('#auto-trigs input[data-trig]')].map(i => i.value.trim()).filter(Boolean);
   const params = {};
-  document.querySelectorAll('.auto-edit input[data-param]').forEach(i => { params[i.dataset.param] = i.type === 'number' ? Number(i.value) : i.value; });
-  return { name, cat, action, triggers, params };
+  document.querySelectorAll('.auto-edit input[data-param]').forEach(i => {
+    params[i.dataset.param] = i.type === 'number' ? (i.value.trim() === '' ? NaN : Number(i.value)) : i.value;
+  });
+  const out = { name, cat, action, params };
+  if (trigBox) out.triggers = triggers;   /* v189: Smart Comfort trigger form has no free-text triggers; the server derives them from the params */
+  return out;
 }
 function defaultIcon(cat) {
   return { Comfort: 'comfort', Security: 'lock', Charging: 'bolt', 'Trips & Calendar': 'trip', Insights: 'brief', System: 'refresh' }[cat] || 'plus';
@@ -2312,6 +2379,12 @@ function handleAutoClick(e) {
   if (pen) { AUTO.editing = pen.closest('.auto-card').dataset.id; AUTO.editErr = ''; renderAutomation(); return; }
   const chev = e.target.closest('.auto-chev') || e.target.closest('.auto-hit');
   if (chev) { const id = chev.closest('.auto-card').dataset.id; AUTO.open = AUTO.open === id ? null : id; renderAutomation(); return; }
+  const segb = e.target.closest('.auto-segb');
+  if (segb) {
+    const inp = document.querySelector(`.auto-edit input[data-param="${segb.dataset.scKey}"]`);
+    if (inp) { inp.value = segb.dataset.v; scSyncForm(); const er = $('#sc-err'); if (er) er.hidden = true; }
+    return;
+  }
   if (e.target.closest('.auto-addtrig')) {
     const box = $('#auto-trigs');
     if (box) box.insertAdjacentHTML('beforeend', autoTriggerRow(box.querySelectorAll('.auto-trow').length, ''));
@@ -2323,6 +2396,8 @@ function handleAutoClick(e) {
     const form = $('.auto-edit');
     const data = readAutoForm();
     if (!data.name) { const el = $('#auto-name'); if (el) el.focus(); return; }
+    const scErr = scFormError(data, form);
+    if (scErr) { const el = $('#sc-err'); if (el) { el.textContent = scErr; el.hidden = false; el.scrollIntoView({ block: 'nearest' }); } return; }
     const isNew = form.dataset.new === '1';
     const body = isNew ? { name: data.name, cat: data.cat, action: data.action, triggers: data.triggers, on: true, icon: defaultIcon(data.cat) }
       : { id: form.dataset.id, ...data };
