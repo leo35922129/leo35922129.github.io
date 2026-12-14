@@ -1,0 +1,348 @@
+{
+ "date": "2026-12-14",
+ "window": "Dec 8 – Dec 14, 2026",
+ "title": "Autonomy Weekly: AV, automotive AI & SDV",
+ "lead": "Tesla had the week's two biggest items for you. FSD v15.1.1 began reaching Cybertrucks with the Holiday Update on Dec 13 and 14, under 1% of cars so far and still without tap-to-drive in the notes, and Cybercab opened in Miami on Dec 10 at $5 a ride with about 200 cars. Waymo widened five Sun Belt zones the same week and published a Swiss Re claims study. Rivian said its hands-free Point to Point starts next week and showed a D2 robotaxi for Uber. The EU votes on Tesla Assisted Driving tomorrow, and the House passed a ban on Chinese vehicles.",
+ "src": {
+  "evwire_tracker": [
+   "EVwire Texas tracker, Nov 23 (5:44 a.m. CT)",
+   "https://tracker.evwire.com/charts/operators"
+  ],
+  "zoox_uber": [
+   "Zoox journal, Nov 16",
+   "https://zoox.com/journal/zoox-uber-partnership"
+  ],
+  "pony_q3": [
+   "Pony.ai Q3 2026 release, Nov 18",
+   "https://ir.pony.ai/news-releases/news-release-details/pony-ai-inc-reports-third-quarter-2026-financial-results-total"
+  ],
+  "weride_q3": [
+   "WeRide Q3 2026 release, Nov 20",
+   "https://ir.weride.ai/news-releases/news-release-details/overseas-revenue-1715-yoy-contributing-nearly-half-total-revenue"
+  ],
+  "baidu_q3": [
+   "Baidu Q3 2026 release, Nov 16",
+   "https://www.prnewswire.com/news-releases/baidu-announces-third-quarter-2026-results-302940183.html"
+  ],
+  "sc_eu": [
+   "InsideEVs, Nov 9",
+   "https://insideevs.com/news/814815/gm-super-cruise-cadillac-europe/"
+  ],
+  "gm_eyesoff": [
+   "CNBC, Oct 12",
+   "https://www.cnbc.com/2026/10/12/cramer-gm-eyes-off-driving-2028.html"
+  ],
+  "pony_toyota": [
+   "Pony.ai blog, Nov 16",
+   "https://blog.pony.ai/pony-ai-and-toyota-launch-fully-driverless-commercial-services-with-gen-7-bz4x-robotaxi/"
+  ],
+  "nio_in": [
+   "NIO press release, NIO IN 2026, Nov 25",
+   "https://www.nio.com/news/20261125001"
+  ],
+  "cnev_xingchi": [
+   "CnEVPost, Huawei Xingchi, Nov 26",
+   "https://cnevpost.com/2026/11/26/huawei-unveils-xingchi-brand-l2-assisted-driving/"
+  ],
+  "huawei_xc": [
+   "Huawei Auto, Xingchi announcement, Nov 26",
+   "https://auto.huawei.com/cn/news/2026/2026-11-26"
+  ],
+  "li93": [
+   "SUPERCRZY, Li Auto OTA 9.3 target",
+   "https://supercrzy.com/news/li-auto-targets-a-250-ms-response-in-its-next-driving-update-2"
+  ],
+  "nata_tap": [
+   "Not a Tesla App, Tap to Drive coming to V15",
+   "https://www.notateslaapp.com/news/5102/tesla-fsd-v15-to-get-point-to-drive-in-upcoming-update"
+  ],
+  "elec_cn": [
+   "Electrek, Tesla China partial approval, Dec 4",
+   "https://electrek.co/2026/12/04/tesla-china-partial-approval-assisted-driving-vs-fsd/"
+  ],
+  "evxl_fr": [
+   "EVXL, France to vote yes on Dec 15, Dec 5",
+   "https://evxl.co/2026/12/05/france-tesla-fsd-yes-vote-december-15-eu-21-points-short/"
+  ],
+  "nhtsa_26e086r": [
+   "NHTSA recall report 26E086 (Waymo), submitted Nov 19",
+   "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26E086-1357.pdf"
+  ],
+  "annenberg": [
+   "Annenberg Media, Waymo suspends US freeway rides, Dec 1",
+   "https://www.uscannenbergmedia.com/2026/12/01/waymo-suspends-its-vehicles-from-operating-on-us-freeways/"
+  ],
+  "tc_teens": [
+   "TechCrunch, Waymo teen accounts in six more cities, Dec 2",
+   "https://techcrunch.com/2026/12/02/waymo-is-opening-its-robotaxi-services-to-teens-in-six-more-cities/"
+  ],
+  "waymo_amd": [
+   "Waymo, AMD multiyear compute partnership, Dec 1",
+   "https://waymo.com/blog/2026/12/waymoxamd/"
+  ],
+  "motional": [
+   "Motional, fully driverless on Uber in Las Vegas, Dec 2",
+   "https://motional.com/news/motional-robotaxis-now-fully-driverless-uber-las-vegas"
+  ],
+  "elec_motional": [
+   "Electrek, Motional driverless on Uber, Dec 2",
+   "https://electrek.co/2026/12/02/motional-driverless-robotaxi-uber-las-vegas/"
+  ],
+  "rr_zoox": [
+   "The Robotaxi Report, Zoox covers nearly all of San Francisco, Dec 1",
+   "https://therobotaxireport.com/news/zoox-san-francisco-nearly-entire-city-expansion"
+  ],
+  "avwhere": [
+   "AVwhere, December 2026 updates (checked Dec 14)",
+   "https://avwhere.com/updates/"
+  ],
+  "tc_fathom": [
+   "TechCrunch, Ford hands-free driving on Fathom, Dec 3",
+   "https://techcrunch.com/2026/12/03/ford-rethinks-hands-free-driving-from-the-chip-up-starting-with-its-fathom-electric-truck/"
+  ],
+  "fortune_fathom": [
+   "Fortune, Ford puts hands-free hardware on every Fathom, Dec 3",
+   "https://fortune.com/2026/12/03/ford-fathom-hands-free-bluecruise-sammy-omari-latitude-ai/"
+  ],
+  "bmw_ma": [
+   "BMW Group, Motorway Assistant expands via OTA, Dec 7",
+   "https://newsroom.bmwgroup.com/global/more-roads-more-countries-bmw-expands-the-motorway-assistant-via-an-over-the-air-software-update/"
+  ],
+  "mb_usa": [
+   "Mercedes-Benz USA, MB.DRIVE ASSIST PRO and hands-free highway",
+   "https://media.mbusa.com/news/mercedes-benz-to-bring-hands-free-highway-driving-and-point-to-point-driving-assistance-to-the-us"
+  ],
+  "nio_q3": [
+   "Motley Fool, NIO Q3 2026 earnings call transcript, Dec 1",
+   "https://www.fool.com/earnings/call-transcripts/2026/12/01/nio-nio-q3-2026-earnings-call-transcript/"
+  ],
+  "scope_2556": [
+   "Teslascope, 2026.44.25.6 (FSD v15.1.1) page (checked Dec 14)",
+   "https://teslascope.com/software/2026.44.25.6"
+  ],
+  "scope_ct3": [
+   "Teslascope, Cybertruck update history (checked Dec 14)",
+   "https://teslascope.com/software/history?model=cybertruck"
+  ],
+  "scope_sw3": [
+   "Teslascope, active software updates (checked Dec 14)",
+   "https://teslascope.com/software"
+  ],
+  "oracle_1511": [
+   "Tesla Oracle, Holiday Update with FSD v15.1.1 starts rolling out, Dec 14",
+   "https://www.teslaoracle.com/2026/12/14/tesla-starts-the-rollout-of-the-2026-holiday-update-with-fsd-v15-1-1-to-hw4-ai4-cars-first-impressions-release-notes/"
+  ],
+  "oracle_holiday": [
+   "Tesla Oracle, 2026 Holiday Update official notes, Dec 9",
+   "https://www.teslaoracle.com/2026/12/09/feature-packed-2026-tesla-holiday-update-with-fsd-v15-is-here-official-release-notes/"
+  ],
+  "x_tosv_ct": [
+   "X, Tesla Owners Silicon Valley: v15.1.1 downloading on Cybertruck, Dec 14",
+   "https://x.com/teslaownersSV/status/2132348085649195329"
+  ],
+  "x_timdoes_ct": [
+   "X, TimDOES: Cybertruck getting FSD v15.1.1, Dec 14",
+   "https://x.com/TimDOES/status/2132364796242846091"
+  ],
+  "x_timdoes_garage": [
+   "X, TimDOES: Cybertruck parks in garage on v15.1.1, Dec 14",
+   "https://x.com/TimDOES/status/2132419694275760513"
+  ],
+  "x_sawyer_m3": [
+   "X, Sawyer Merritt: v15 and Holiday Update reach customer Model 3s, Dec 14",
+   "https://x.com/SawyerMerritt/status/2132340048968171953"
+  ],
+  "nata_miami": [
+   "Not a Tesla App, Cybercab rides in Miami for $5, Dec 11",
+   "https://www.notateslaapp.com/news/5177/tesla-launches-cybercab-rides-in-miami-for-just-5"
+  ],
+  "evxl_miami": [
+   "EVXL, Cybercab opens in Miami, Dec 10",
+   "https://evxl.co/2026/12/10/tesla-cybercab-miami-rides-start-third-city-first-outside-texas/"
+  ],
+  "nbc_miami": [
+   "NBC 6 South Florida, Cybercab launches in Miami, Dec 10",
+   "https://www.nbcmiami.com/news/local/tesla-launches-cybercab-service-in-miami-with-5-rides/3899184/"
+  ],
+  "x_robotaxi_open": [
+   "X, @robotaxi: Cybercab is all yours, Miami, Dec 10",
+   "https://x.com/robotaxi/status/2131056484650037700"
+  ],
+  "x_robotaxi_5": [
+   "X, @robotaxi: all Miami Cybercab rides currently $5, Dec 10",
+   "https://x.com/robotaxi/status/2131063801030336881"
+  ],
+  "x_robotaxi_area": [
+   "X, @robotaxi: Serving more of Miami, Dec 7",
+   "https://x.com/robotaxi/status/2130010287076180298"
+  ],
+  "tn_fleet": [
+   "Tesla North, Robotaxi wait times, fleet and next cities, Dec 13",
+   "https://teslanorth.com/2026/12/13/tesla-robotaxi-wait-times-cybercab-fleet-expansion/"
+  ],
+  "tarati_ai4": [
+   "Teslarati, Musk: all AI4 cars capable of being a Robotaxi, Dec 13",
+   "https://www.teslarati.com/every-tesla-owner-with-ai4-just-got-big-robotaxi-news-from-elon-musk/"
+  ],
+  "gt_cybercab": [
+   "GetTesla, Cybercab delivery prep shows up in buyers apps, Dec 13",
+   "https://gettesla.com/articles/tesla-cybercab-delivery-prep-car-shows-up-in-buyers-tesla-apps"
+  ],
+  "nata_sa": [
+   "Not a Tesla App, FSD for four South American countries, Dec 12",
+   "https://www.notateslaapp.com/news/5179/tesla-announces-its-launching-fsd-in-four-south-american-countries"
+  ],
+  "evxl_sa": [
+   "EVXL, FSD coming to Chile, Colombia, Uruguay, Argentina, Dec 12",
+   "https://evxl.co/2026/12/12/tesla-fsd-south-america-chile-colombia-uruguay-argentina/"
+  ],
+  "tn_sa": [
+   "Tesla North, FSD coming to four South American countries, Dec 12",
+   "https://teslanorth.com/2026/12/12/tesla-fsd-supervised-south-america-four-countries/"
+  ],
+  "rt_waymo": [
+   "Robotaxi Tracker, Waymo expands five zones by 241 sq mi, Dec 8",
+   "https://robotaxitracker.com/news/waymo-expands-miami-orlando-tampa-dallas-houston"
+  ],
+  "ev_waymo": [
+   "EV, Waymo adds 230 square miles in Texas and Florida, Dec 8",
+   "https://eletric-vehicles.com/waymo/waymo-adds-230-square-miles-across-five-texas-and-florida-cities/"
+  ],
+  "tn_waymo": [
+   "Tesla North, Waymo expands in five cities, Dec 8",
+   "https://teslanorth.com/2026/12/08/waymo-expands-in-five-cities-as-teslas-miami-cybercab-launch-nears/"
+  ],
+  "waymo_swissre": [
+   "Waymo blog, Swiss Re 220 million mile study, Dec 10",
+   "https://waymo.com/blog/2026/12/swissre220milestudy/"
+  ],
+  "autowire_davis": [
+   "The Auto Wire, Waymo test car hit on I-80 near Davis, Dec 10",
+   "https://theautowire.com/2026/12/10/waymo-i-80-davis-hit-and-run-safety-driver-freeway-ban/"
+  ],
+  "rivian_story": [
+   "Rivian, Autonomy and AI Day 2026 recap, Dec 9",
+   "https://rivian.com/stories/rivian-autonomy-and-ai-day-2026"
+  ],
+  "cnbc_rivian_day": [
+   "CNBC, Rivian Autonomy and AI Day, Dec 9",
+   "https://www.cnbc.com/2026/12/09/rivian-autonomy-ai-day.html"
+  ],
+  "tc_rivian": [
+   "TechCrunch, Point to Point unlocks $250M from Uber, Dec 9",
+   "https://techcrunch.com/2026/12/09/rivians-answer-to-tesla-fsd-unlocks-an-investment-from-uber/"
+  ],
+  "nata_rivian": [
+   "Not a Tesla App, Rivian Autonomy Day recap, Dec 9",
+   "https://www.notateslaapp.com/news/5165/rivian-autonomy-ai-day-2026-recap-point-to-point-self-driving-d2-robotaxis-claude-more"
+  ],
+  "tc_mob1213": [
+   "TechCrunch Mobility newsletter, Dec 13",
+   "https://techcrunch.com/2026/12/13/techcrunch-mobility-rivians-big-autonomy-bet-is-starting-to-pay-off/"
+  ],
+  "fsdeu": [
+   "FSD Europe Tracker, news log (checked Dec 14)",
+   "https://fsd-eu-tracker.de/en/"
+  ],
+  "tad_scen": [
+   "TAD Tracker Europe, Dec 15 vote scenarios (checked Dec 8)",
+   "https://tad-tracker.eu/en/eu-vote-scenarios.html"
+  ],
+  "reuters_poll": [
+   "Reuters, Europeans split on Tesla self-driving as vote nears, Dec 11",
+   "https://www.reuters.com/business/autos-transportation/europeans-split-teslas-self-driving-tech-eu-vote-nears-2026-12-11/"
+  ],
+  "evxl_korea": [
+   "EVXL, Korea ties FSD review to US crash-probe data, Dec 13",
+   "https://evxl.co/2026/12/13/korea-minister-tesla-fsd-china-built-us-crash-data/"
+  ],
+  "cnbc_cvsa": [
+   "CNBC, House passes bill to ban Chinese vehicles, Dec 9",
+   "https://www.cnbc.com/2026/12/09/connected-vehicle-security-act-china-cars.html"
+  ],
+  "evxl_cvsa": [
+   "EVXL, House passes Chinese car ban through 2042, Dec 10",
+   "https://evxl.co/2026/12/10/house-passes-chinese-car-ban-2042-senate-rand-paul/"
+  ],
+  "momenta_mb": [
+   "Momenta, Mercedes-Benz, Momenta and LUMO robolimousine milestone, Dec 11",
+   "https://momenta.ai/en/article/652.html"
+  ],
+  "arabian_mb": [
+   "Arabian Post, Yas Island robolimousine debut, Dec 12",
+   "https://thearabianpost.com/partners-choose-yas-island-for-abu-dhabi-robolimousine-debut/"
+  ],
+  "zawya_mb": [
+   "Reuters via Zawya, Momenta joins Mercedes and LUMO in Abu Dhabi, Dec 11",
+   "https://www.zawya.com/en/business/chinas-momenta-joins-mercedes-benz-lumo-to-launch-robolimousine-service-in-abu-dhabi-2909409"
+  ],
+  "aw_valeo": [
+   "Automotive World, Valeo and Wayve pair AI driving and parking, Dec 10",
+   "https://www.automotiveworld.com/news/valeo-and-wayve-pair-ai-driving-and-parking-for-automakers/"
+  ],
+  "valeo_wayve": [
+   "Valeo press release, Valeo and Wayve partner, Dec 10",
+   "https://www.valeo.com/en/valeo-and-wayve-partner-to-deliver-production-ready-point-to-point-driver-assistance-parking-software-to-oems/"
+  ],
+  "tn_weride": [
+   "TechNode, WeRide GENESIS 2.0, Dec 10",
+   "https://technode.com/2026/12/10/weride-launches-genesis-2-0-to-train-autonomous-vehicles-in-controllable-parallel-worlds/"
+  ],
+  "gf_weride": [
+   "Global Fleet, WeRide to triple Middle East fleet, Dec 10",
+   "https://www.globalfleet.com/en/manufacturers/africa-middle-east/news/weride-triple-its-middle-east-robotaxi-fleet"
+  ],
+  "kt_apollo": [
+   "Khaleej Times, Apollo Go expands in Dubai, Dec 8",
+   "https://www.khaleejtimes.com/uae/transport/driverless-taxis-available-jlt-dubai-hills-al-barsha"
+  ],
+  "gasgoo_byd": [
+   "Gasgoo, BYD: God's Eye software standard, no fees, Dec 11",
+   "https://autonews.gasgoo.com/articles/news/byds-du-guozhong-gods-eye-software-standard-across-the-lineup-no-subscription-fees-2131288460153249793"
+  ],
+  "ev_cnfees": [
+   "EV, Chinese automakers split over charging for assisted driving, Dec 9",
+   "https://eletric-vehicles.com/general/chinese-carmakers-split-over-charging-for-assisted-driving-software/"
+  ],
+  "autoexec_vw": [
+   "TheAutoExec, VW board split over XPeng-built software for Europe, Dec 10",
+   "https://www.theautoexec.com/theautoexec/2026/12/10/volkswagens-board-splits-over-bringing-xpengs-cheap-chinese-software-to-europe/"
+  ],
+  "dw_qcom": [
+   "Defense World, Qualcomm on automotive AI at Barclays conference, Dec 12",
+   "https://www.defenseworld.net/2026/12/12/qualcomm-sees-automotive-ai-growth-despite-memory-crunch-targets-data-centers-and-robotics.html"
+  ],
+  "mb_gm": [
+   "MotorBiscuit, why GM quit robotaxis, Dec 11",
+   "https://www.motorbiscuit.com/why-gm-abandoned-its-10-billion-robotaxi-bet-while-tesla-and-waymo-kept-going/"
+  ],
+  "avwhere_xp": [
+   "AVwhere, XPeng operator page (checked Dec 14)",
+   "https://avwhere.com/operators/xpeng/"
+  ],
+  "elec_ct": [
+   "Electrek, Musk leaves door open on Cybertruck, Dec 3",
+   "https://electrek.co/2026/12/03/musk-cybertruck-door-open-shareholder-meeting/"
+  ],
+  "cnbc_ct": [
+   "CNBC, Tesla to wind down Cybertruck production, Nov 6",
+   "https://www.cnbc.com/2026/11/06/tesla-cybertruck-texas-musk.html"
+  ]
+ },
+ "audio": {
+  "summary": {
+   "file": "summary.mp3",
+   "duration_s": 187.68,
+   "label": "3:07",
+   "title": "3-min summary"
+  },
+  "deep": {
+   "file": "deep-dive.mp3",
+   "duration_s": 1957.512,
+   "label": "32:37",
+   "title": "Deep dive"
+  }
+ },
+ "source": "cio",
+ "source_label": "CIO · Autonomy Weekly"
+}

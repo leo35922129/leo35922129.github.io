@@ -1,0 +1,17 @@
+Autonomy Weekly, for the week of December 8 to 14, 2026. This is the three-minute summary.
+Headline one. FSD version 15.1.1 reaches Cybertruck with the Holiday Update.
+Teslascope lists build 2026.44.25.6 with FSD (Supervised) version 15.1.1 for A I 4 cars, released December 13; when we checked on December 14 it had 7 recorded installs, 2 of them Cybertrucks.
+This is the first confirmed version 15 on Cybertruck, which we could not find last week. Your truck is A I 4, so it is eligible, but the rollout was under 1% of Teslascope's fleet on December 14. Tap-to-drive, which Musk on November 27 said would come in a week or two, is not named in the version 15.1.1 notes.
+Headline two. Cybercab opens in Miami at $5 a ride with about 200 cars.
+Tesla's Robotaxi account opened Cybercab rides in Miami at 11 AM Eastern on December 10 and said all Miami Cybercab rides are currently $5.
+Miami is the first Cybercab city outside Texas, 21 days after Dallas. The fleet figures are Tesla's own and registrations are not riders. Waymo still covers more of Miami, about 217 square miles to Tesla's 125 by Robotaxi Tracker's count.
+Headline three. Rivian ships Point to Point next week and shows a D 2 robotaxi for Uber.
+At its December 9 Autonomy and AI Day, Rivian said Point to Point, its supervised hands-free address-to-address driving, starts rolling out to early access customers next week, with all Autonomy+ customers on R 2 and second-generation R 1 expected by mid-2027.
+Headline four. Waymo widens five Sun Belt zones and publishes a Swiss Re claims study.
+On December 8 Waymo said it added more than 230 square miles across Dallas, Houston, Miami, Orlando and Tampa.
+Headline five. EU vote is tomorrow; Germany sounds hopeful while polls split.
+The Commission submitted its draft decision on Tesla Assisted Driving to the committee on December 9 for the December 15 meeting, where the agenda lists a possible vote.
+Headline six. House passes a Chinese-vehicle ban as Chinese AV tech expands in the Gulf.
+The House passed the Connected Vehicle Security Act by voice vote on December 9, barring vehicles from China, Russia, Iran and North Korea until at least 2042.
+What to watch. December 15, 10:40 to 11:10 Brussels time (4:40 to 5:10 AM Eastern): the EU committee may vote on Tesla Assisted Driving. Tesla: wider version 15.1.1 rollout to Cybertruck, and whether a tap-to-drive release finally ships. Tesla: first personal Cybercab handovers (buyer paperwork is dated December 15), plus dates for Las Vegas, Jacksonville and Phoenix.
+That is the summary.
