@@ -1,0 +1,1586 @@
+{
+ "summary": [
+  {
+   "t": "Automotive UX Weekly Brief, for the week of December 8 through December 14, 2026.",
+   "start": 0.0,
+   "end": 6.562
+  },
+  {
+   "t": "This is the three-minute summary.",
+   "start": 6.562,
+   "end": 8.613
+  },
+  {
+   "t": "The executive take this week is that Rivian is becoming a much more serious software competitor.",
+   "start": 8.613,
+   "end": 14.312
+  },
+  {
+   "t": "This week's most consequential event was Rivian's second Autonomy and AI Day on December 9.",
+   "start": 14.312,
+   "end": 20.238
+  },
+  {
+   "t": "Its announcements extend well beyond autonomous driving, encompassing custom silicon, AI assistants, personalized interfaces, intelligent diagnostics and commercial services.",
+   "start": 20.238,
+   "end": 31.837
+  },
+  {
+   "t": "For GM, Rivian is increasingly worth benchmarking as a software and intelligence company, not simply an electric vehicle manufacturer.",
+   "start": 31.837,
+   "end": 40.625
+  },
+  {
+   "t": "Rivian introduces Point to Point driving, supervised destination-to-destination driving assistance, with limited early access beginning this week.",
+   "start": 40.625,
+   "end": 49.85
+  },
+  {
+   "t": "Rivian announced Point to Point, a supervised driving-assistance system designed to navigate toward a selected destination across highways and urban roads, while requiring continuous driver supervision.",
+   "start": 49.85,
+   "end": 61.837
+  },
+  {
+   "t": "December 2026 brings phased early access for selected Autonomy-plus customers, mid-2027 broader customer availability expected, and 2028 a planned driverless rideshare deployment through Uber.",
+   "start": 61.837,
+   "end": 75.2
+  },
+  {
+   "t": "Manufacturer targets, not guaranteed deployment dates.",
+   "start": 75.2,
+   "end": 79.275
+  },
+  {
+   "t": "Reuters reported several remaining driving errors, including lane-selection problems and situations requiring driver intervention.",
+   "start": 79.275,
+   "end": 87.388
+  },
+  {
+   "t": "The brief's strategic takeaway is that the next generation of ADAS differentiation is likely to center on journey-level assistance rather than isolated driving features.",
+   "start": 87.388,
+   "end": 97.3
+  },
+  {
+   "t": "Rivian introduces an AI-first home screen and intelligent ownership services: voice-configurable instruments, Claude integration, predictive service assistance and contextual commerce.",
+   "start": 97.3,
+   "end": 109.35
+  },
+  {
+   "t": "Rivian previewed a future home screen organized around each driver's frequently used applications, AI agents and contacts.",
+   "start": 109.35,
+   "end": 117.237
+  },
+  {
+   "t": "Some of these capabilities are planned for early 2027, with others following later.",
+   "start": 117.237,
+   "end": 122.875
+  },
+  {
+   "t": "The brief's strategic takeaway is to personalize the experience without destabilizing the customer's mental model of the vehicle.",
+   "start": 122.875,
+   "end": 130.363
+  },
+  {
+   "t": "Tesla FSD 15.1.1 enters early distribution.",
+   "start": 130.363,
+   "end": 135.188
+  },
+  {
+   "t": "Tesla's evolving Reality View and hardware-dependent software branches deserve close HMI benchmarking.",
+   "start": 135.188,
+   "end": 141.738
+  },
+  {
+   "t": "Tesla software trackers identified FSD 15.1.1 in firmware 2026.44.25.6 beginning December 13, and as of December 14, distribution remained very limited in tracked vehicles.",
+   "start": 141.738,
+   "end": 157.137
+  },
+  {
+   "t": "This raises a fundamental ADAS HMI question: should the interface visualize everything the vehicle perceives, or only what the customer needs to understand?",
+   "start": 157.137,
+   "end": 167.05
+  },
+  {
+   "t": "AUMOVIO brings physical interaction back into the digital cockpit, with a CES 2027 concept combining analog instruments, tactile controls, microLED and ePaper.",
+   "start": 167.05,
+   "end": 178.8
+  },
+  {
+   "t": "The brief's strategic takeaway is that a more intelligent cockpit does not necessarily need more screens.",
+   "start": 178.8,
+   "end": 184.975
+  },
+  {
+   "t": "It needs better allocation of interaction methods.",
+   "start": 184.975,
+   "end": 188.312
+  },
+  {
+   "t": "This week's central design question: what happens when the vehicle's intelligence can personalize not only its behavior, but also the interface through which customers experience it?",
+   "start": 188.312,
+   "end": 198.95
+  },
+  {
+   "t": "The question worth carrying into the next design strategy discussion is: if every customer lives differently, why should every customer experience the same vehicle interface?",
+   "start": 198.95,
+   "end": 209.475
+  },
+  {
+   "t": "The opportunity is to make the vehicle more personal without making it less predictable.",
+   "start": 209.475,
+   "end": 214.968
+  }
+ ],
+ "deep": [
+  {
+   "t": "Automotive UX Weekly Brief, for the week of December 8 through December 14, 2026.",
+   "start": 0.0,
+   "end": 6.737
+  },
+  {
+   "t": "This is the deep dive.",
+   "start": 6.737,
+   "end": 8.425
+  },
+  {
+   "t": "The executive take is that Rivian is becoming a much more serious software competitor.",
+   "start": 8.425,
+   "end": 13.688
+  },
+  {
+   "t": "This week's most consequential event was Rivian's second Autonomy and AI Day on December 9.",
+   "start": 13.688,
+   "end": 19.625
+  },
+  {
+   "t": "Its announcements extend well beyond autonomous driving, encompassing custom silicon, AI assistants, personalized interfaces, intelligent diagnostics and commercial services.",
+   "start": 19.625,
+   "end": 31.075
+  },
+  {
+   "t": "For GM, Rivian is increasingly worth benchmarking as a software and intelligence company, not simply an electric vehicle manufacturer.",
+   "start": 31.075,
+   "end": 39.825
+  },
+  {
+   "t": "The brief's four headline developments are these.",
+   "start": 39.825,
+   "end": 42.65
+  },
+  {
+   "t": "Rivian introduces Point to Point driving: supervised destination-to-destination driving assistance, with limited early access beginning this week.",
+   "start": 42.65,
+   "end": 51.938
+  },
+  {
+   "t": "Rivian introduces an AI-first home screen and intelligent ownership services: voice-configurable instruments, Claude integration, predictive service assistance and contextual commerce.",
+   "start": 51.938,
+   "end": 63.625
+  },
+  {
+   "t": "Tesla FSD 15.1.1 enters early distribution: Tesla's evolving Reality View and hardware-dependent software branches deserve close HMI benchmarking.",
+   "start": 63.625,
+   "end": 74.95
+  },
+  {
+   "t": "And AUMOVIO brings physical interaction back into the digital cockpit: a CES 2027 concept combining analog instruments, tactile controls, microLED and ePaper.",
+   "start": 74.95,
+   "end": 86.9
+  },
+  {
+   "t": "This week's central design question: what happens when the vehicle's intelligence can personalize not only its behavior, but also the interface through which customers experience it?",
+   "start": 86.9,
+   "end": 97.513
+  },
+  {
+   "t": "First, Rivian Point to Point: the next major competitor to Tesla FSD.",
+   "start": 97.513,
+   "end": 102.825
+  },
+  {
+   "t": "December 9, ADAS, hardware architecture, and over-the-air strategy.",
+   "start": 102.825,
+   "end": 107.737
+  },
+  {
+   "t": "Rivian announced Point to Point, a supervised driving-assistance system designed to navigate toward a selected destination across highways and urban roads.",
+   "start": 107.737,
+   "end": 117.05
+  },
+  {
+   "t": "The system manages steering, acceleration, braking and navigation-related driving maneuvers while requiring continuous driver supervision.",
+   "start": 117.05,
+   "end": 125.7
+  },
+  {
+   "t": "Deployment roadmap.",
+   "start": 125.7,
+   "end": 127.3
+  },
+  {
+   "t": "December 2026: phased early access for selected Autonomy-plus customers.",
+   "start": 127.3,
+   "end": 133.275
+  },
+  {
+   "t": "Mid-2027: broader customer availability expected.",
+   "start": 133.275,
+   "end": 137.762
+  },
+  {
+   "t": "2028: planned driverless rideshare deployment through Uber, using a separate vehicle platform.",
+   "start": 137.762,
+   "end": 144.375
+  },
+  {
+   "t": "Manufacturer targets, not guaranteed deployment dates.",
+   "start": 144.375,
+   "end": 148.312
+  },
+  {
+   "t": "Reuters participated in supervised demonstrations and reported several remaining driving errors, including lane-selection problems and situations requiring driver intervention.",
+   "start": 148.312,
+   "end": 159.1
+  },
+  {
+   "t": "This is an important distinction between a promising demonstration and mature production performance.",
+   "start": 159.1,
+   "end": 165.1
+  },
+  {
+   "t": "The competitive landscape is changing.",
+   "start": 165.1,
+   "end": 167.675
+  },
+  {
+   "t": "Tesla FSD, Supervised: broad destination-oriented supervised driving.",
+   "start": 167.675,
+   "end": 173.338
+  },
+  {
+   "t": "Rivian Point to Point: destination-oriented supervised driving with phased expansion.",
+   "start": 173.338,
+   "end": 179.2
+  },
+  {
+   "t": "Mercedes MB.DRIVE ASSIST PRO: urban and highway navigation assistance.",
+   "start": 179.2,
+   "end": 184.688
+  },
+  {
+   "t": "GM Super Cruise: established hands-free supervised driving within supported operating conditions.",
+   "start": 184.688,
+   "end": 191.275
+  },
+  {
+   "t": "The systems differ in availability, operating domains, hardware, supervision requirements and deployment maturity.",
+   "start": 191.275,
+   "end": 198.787
+  },
+  {
+   "t": "They should not be treated as equivalent in safety or performance.",
+   "start": 198.787,
+   "end": 202.7
+  },
+  {
+   "t": "Why this matters for Super Cruise.",
+   "start": 202.7,
+   "end": 205.125
+  },
+  {
+   "t": "Historically, customers have evaluated ADAS through individual capabilities: adaptive cruise control, lane centering, automatic lane changes and hands-free operation.",
+   "start": 205.125,
+   "end": 216.188
+  },
+  {
+   "t": "Point-to-point systems change the unit of customer value from an individual driving function to an entire journey.",
+   "start": 216.188,
+   "end": 222.887
+  },
+  {
+   "t": "Instead of asking, does my vehicle have automatic lane changing, customers increasingly ask, how much of my daily commute can my vehicle help me complete?",
+   "start": 222.887,
+   "end": 232.35
+  },
+  {
+   "t": "The brief would introduce four metrics into future ADAS experience benchmarking.",
+   "start": 232.35,
+   "end": 237.312
+  },
+  {
+   "t": "Journey coverage: percentage of a trip supported by automation.",
+   "start": 237.312,
+   "end": 241.725
+  },
+  {
+   "t": "Activation friction: effort required to initiate assistance.",
+   "start": 241.725,
+   "end": 246.438
+  },
+  {
+   "t": "Intervention burden: frequency and nature of driver interventions.",
+   "start": 246.438,
+   "end": 251.062
+  },
+  {
+   "t": "Behavioral predictability: how consistently the vehicle behaves in familiar situations.",
+   "start": 251.062,
+   "end": 257.175
+  },
+  {
+   "t": "These could be more meaningful than supported road mileage alone.",
+   "start": 257.175,
+   "end": 260.913
+  },
+  {
+   "t": "Strategic takeaway: the next generation of ADAS differentiation is likely to center on journey-level assistance rather than isolated driving features.",
+   "start": 260.913,
+   "end": 270.875
+  },
+  {
+   "t": "Second, Rivian's AI-first home screen: from responsive UI to adaptive UI.",
+   "start": 270.875,
+   "end": 277.366
+  },
+  {
+   "t": "December 9, HMI, personalization, and generative interfaces.",
+   "start": 277.366,
+   "end": 282.579
+  },
+  {
+   "t": "Of all Rivian's announcements, this may be the most directly relevant to your advanced UX work.",
+   "start": 282.579,
+   "end": 288.567
+  },
+  {
+   "t": "Rivian previewed a future home screen organized around each driver's frequently used applications, AI agents and contacts.",
+   "start": 288.567,
+   "end": 296.517
+  },
+  {
+   "t": "It also demonstrated voice-based customization of instrumentation, including vehicle data such as tire pressure, elevation, pitch and roll, and battery temperature.",
+   "start": 296.517,
+   "end": 307.154
+  },
+  {
+   "t": "Some of these capabilities are planned for early 2027, with others following later.",
+   "start": 307.154,
+   "end": 312.767
+  },
+  {
+   "t": "Three generations of automotive interface design.",
+   "start": 312.767,
+   "end": 316.154
+  },
+  {
+   "t": "Generation 1, fixed interface: designers define the layout.",
+   "start": 316.154,
+   "end": 320.529
+  },
+  {
+   "t": "Every customer receives essentially the same structure.",
+   "start": 320.529,
+   "end": 324.054
+  },
+  {
+   "t": "Generation 2, customizable interface: customers manually select widgets and organize their preferred layout.",
+   "start": 324.054,
+   "end": 331.791
+  },
+  {
+   "t": "Generation 3, AI-adaptive interface: the interface prioritizes information according to customer intentions, preferences and vehicle context.",
+   "start": 331.791,
+   "end": 341.804
+  },
+  {
+   "t": "These are original conceptual illustrations, not screenshots of Rivian's production interface.",
+   "start": 341.804,
+   "end": 348.067
+  },
+  {
+   "t": "Interactive concept: context-adaptive vehicle interface.",
+   "start": 348.067,
+   "end": 352.517
+  },
+  {
+   "t": "The mode tabs are Commute, Outdoor, Rest and Family, with Commute selected by default.",
+   "start": 352.517,
+   "end": 357.966
+  },
+  {
+   "t": "The screen shows 9:41 AM, and the greeting, good morning, Lei.",
+   "start": 357.966,
+   "end": 362.429
+  },
+  {
+   "t": "Your usual commute.",
+   "start": 362.429,
+   "end": 364.029
+  },
+  {
+   "t": "Navigation: work, 32 minutes.",
+   "start": 364.029,
+   "end": 366.916
+  },
+  {
+   "t": "Driving assist: check availability.",
+   "start": 366.916,
+   "end": 369.579
+  },
+  {
+   "t": "Climate: 72 degrees Fahrenheit.",
+   "start": 369.579,
+   "end": 372.916
+  },
+  {
+   "t": "Media: daily playlist.",
+   "start": 372.916,
+   "end": 375.216
+  },
+  {
+   "t": "Interactive design concept.",
+   "start": 375.216,
+   "end": 377.392
+  },
+  {
+   "t": "Essential controls and safety-critical information would retain consistent locations and behavior.",
+   "start": 377.392,
+   "end": 383.517
+  },
+  {
+   "t": "The opportunity for your personalized over-the-air strategy.",
+   "start": 383.517,
+   "end": 387.241
+  },
+  {
+   "t": "Your Adaptive Software Composition concept focuses on delivering relevant features according to customer lifestyles and changing needs.",
+   "start": 387.241,
+   "end": 395.479
+  },
+  {
+   "t": "An adaptive HMI could become its presentation layer.",
+   "start": 395.479,
+   "end": 399.004
+  },
+  {
+   "t": "Instead of merely downloading a camping feature package, the vehicle could reorganize appropriate noncritical information around the camping experience.",
+   "start": 399.004,
+   "end": 408.154
+  },
+  {
+   "t": "However, excessive adaptation introduces a usability risk.",
+   "start": 408.154,
+   "end": 412.804
+  },
+  {
+   "t": "Customers should not have to relearn the interface every time they enter the vehicle.",
+   "start": 412.804,
+   "end": 417.642
+  },
+  {
+   "t": "The brief would establish three interface layers.",
+   "start": 417.642,
+   "end": 420.591
+  },
+  {
+   "t": "Safety-critical information: fixed and predictable.",
+   "start": 420.591,
+   "end": 424.366
+  },
+  {
+   "t": "Essential vehicle controls: consistently accessible.",
+   "start": 424.366,
+   "end": 428.404
+  },
+  {
+   "t": "Lifestyle content and widgets: contextually adaptive.",
+   "start": 428.404,
+   "end": 432.479
+  },
+  {
+   "t": "Strategic takeaway: personalize the experience without destabilizing the customer's mental model of the vehicle.",
+   "start": 432.479,
+   "end": 440.054
+  },
+  {
+   "t": "Third, Rivian Assistant: AI begins to manage vehicle ownership.",
+   "start": 440.054,
+   "end": 444.692
+  },
+  {
+   "t": "December 9, AI assistants, connected services, and ownership UX.",
+   "start": 444.692,
+   "end": 450.067
+  },
+  {
+   "t": "Rivian also announced forthcoming assistant capabilities involving Claude, service diagnostics and contextual commerce.",
+   "start": 450.067,
+   "end": 457.754
+  },
+  {
+   "t": "Its service concept combines vehicle information and maintenance history to recommend actions, arrange appointments and communicate relevant information to service centers.",
+   "start": 457.754,
+   "end": 468.142
+  },
+  {
+   "t": "This is a much more compelling automotive AI direction than simply allowing customers to ask general knowledge questions.",
+   "start": 468.142,
+   "end": 475.079
+  },
+  {
+   "t": "Traditional versus AI-assisted ownership.",
+   "start": 475.079,
+   "end": 478.179
+  },
+  {
+   "t": "Traditional ownership: warning appears, search owner's manual, contact service center, explain the issue, schedule appointment.",
+   "start": 478.179,
+   "end": 486.554
+  },
+  {
+   "t": "AI-assisted ownership: identify vehicle issue, interpret diagnostic data, explain recommended action, confirm service arrangement, transfer relevant information.",
+   "start": 486.554,
+   "end": 498.267
+  },
+  {
+   "t": "The AI-assisted approach could reduce ownership friction, provided that diagnoses are grounded in reliable vehicle data and uncertainty is communicated appropriately.",
+   "start": 498.267,
+   "end": 508.454
+  },
+  {
+   "t": "Why this matters for OnStar.",
+   "start": 508.454,
+   "end": 510.554
+  },
+  {
+   "t": "OnStar already has an established relationship with vehicle connectivity, diagnostics, emergency assistance and customer support.",
+   "start": 510.554,
+   "end": 518.804
+  },
+  {
+   "t": "Those capabilities could provide a stronger foundation for vehicle-native AI than a general-purpose chatbot alone.",
+   "start": 518.804,
+   "end": 525.804
+  },
+  {
+   "t": "The brief would evaluate future OnStar AI opportunities across five domains.",
+   "start": 525.804,
+   "end": 530.966
+  },
+  {
+   "t": "Vehicle knowledge: explain features and vehicle conditions.",
+   "start": 530.966,
+   "end": 535.216
+  },
+  {
+   "t": "Maintenance: interpret diagnostics and coordinate service.",
+   "start": 535.216,
+   "end": 539.641
+  },
+  {
+   "t": "Energy: optimize charging and energy consumption.",
+   "start": 539.641,
+   "end": 543.454
+  },
+  {
+   "t": "Lifestyle: prepare the vehicle for upcoming activities.",
+   "start": 543.454,
+   "end": 547.429
+  },
+  {
+   "t": "Ownership: track usage, expenses and relevant entitlements.",
+   "start": 547.429,
+   "end": 552.716
+  },
+  {
+   "t": "The competitive advantage comes from combining intelligence with proprietary vehicle information, authorized controls and service infrastructure.",
+   "start": 552.716,
+   "end": 561.629
+  },
+  {
+   "t": "Contextual commerce.",
+   "start": 561.629,
+   "end": 563.466
+  },
+  {
+   "t": "Rivian also demonstrated a Starbucks integration that coordinates ordering with the vehicle's expected arrival time.",
+   "start": 563.466,
+   "end": 570.579
+  },
+  {
+   "t": "The interesting design element is not coffee ordering itself.",
+   "start": 570.579,
+   "end": 574.454
+  },
+  {
+   "t": "It is the synchronization of physical-world services with real-time vehicle context.",
+   "start": 574.454,
+   "end": 579.654
+  },
+  {
+   "t": "The same architecture could support charging, curbside pickup, parking, restaurants and vehicle servicing.",
+   "start": 579.654,
+   "end": 586.354
+  },
+  {
+   "t": "Strategic takeaway: automotive AI may create its greatest value by reducing the work associated with owning and using a vehicle.",
+   "start": 586.354,
+   "end": 594.692
+  },
+  {
+   "t": "Fourth, Tesla FSD 15.1.1 and Reality View: a new direction for ADAS visualization.",
+   "start": 594.692,
+   "end": 602.341
+  },
+  {
+   "t": "December 12 through 14, Tesla over-the-air updates, driving visualization, and hardware fragmentation.",
+   "start": 602.341,
+   "end": 609.804
+  },
+  {
+   "t": "Tesla software trackers identified FSD 15.1.1 in firmware 2026.44.25.6 beginning December 13.",
+   "start": 609.804,
+   "end": 620.104
+  },
+  {
+   "t": "As of December 14, distribution remained very limited in tracked vehicles.",
+   "start": 620.104,
+   "end": 625.529
+  },
+  {
+   "t": "Current software branches.",
+   "start": 625.529,
+   "end": 627.442
+  },
+  {
+   "t": "AI4: FSD 15.1.1, firmware 2026.44.25.6.",
+   "start": 627.442,
+   "end": 635.567
+  },
+  {
+   "t": "AI4: FSD 15.0.3, firmware 2026.38.6.13.",
+   "start": 635.567,
+   "end": 643.716
+  },
+  {
+   "t": "AI4: FSD 14.3.13, firmware 2026.44.3.2.",
+   "start": 643.716,
+   "end": 650.991
+  },
+  {
+   "t": "HW3: 14.3 Lite, firmware 2026.44.3.2.",
+   "start": 650.991,
+   "end": 658.104
+  },
+  {
+   "t": "December 14 tracker snapshot.",
+   "start": 658.104,
+   "end": 660.779
+  },
+  {
+   "t": "Availability varies by vehicle, region and rollout cohort.",
+   "start": 660.779,
+   "end": 664.829
+  },
+  {
+   "t": "Distribution in Teslascope's tracked sample.",
+   "start": 664.829,
+   "end": 667.854
+  },
+  {
+   "t": "2026.44.3.2: 25.7 percent.",
+   "start": 667.854,
+   "end": 673.766
+  },
+  {
+   "t": "2026.38.6.13: 14.4 percent.",
+   "start": 673.766,
+   "end": 679.616
+  },
+  {
+   "t": "2026.44.25.6: under 1 percent.",
+   "start": 679.616,
+   "end": 684.917
+  },
+  {
+   "t": "Selected firmware versions only.",
+   "start": 684.917,
+   "end": 687.391
+  },
+  {
+   "t": "Third-party tracked sample, not Tesla's complete global fleet.",
+   "start": 687.391,
+   "end": 691.529
+  },
+  {
+   "t": "The under-1-percent bar is illustrative.",
+   "start": 691.529,
+   "end": 694.366
+  },
+  {
+   "t": "Reality View is worth investigating.",
+   "start": 694.366,
+   "end": 697.042
+  },
+  {
+   "t": "Tesla's earlier FSD 15 release notes describe Reality View as an end-to-end driving visualization that consolidates previously separate model signals while reducing computing requirements.",
+   "start": 697.042,
+   "end": 708.716
+  },
+  {
+   "t": "This raises a fundamental ADAS HMI question: should the interface visualize everything the vehicle perceives, or only what the customer needs to understand?",
+   "start": 708.716,
+   "end": 718.479
+  },
+  {
+   "t": "Object-based rendering: demonstrate environmental perception.",
+   "start": 718.479,
+   "end": 722.804
+  },
+  {
+   "t": "Environment reconstruction: represent the surrounding driving environment.",
+   "start": 722.804,
+   "end": 727.942
+  },
+  {
+   "t": "Intention communication: explain planned vehicle behavior.",
+   "start": 727.942,
+   "end": 732.229
+  },
+  {
+   "t": "Uncertainty communication: communicate limitations and intervention needs.",
+   "start": 732.229,
+   "end": 737.754
+  },
+  {
+   "t": "These approaches are complementary rather than mutually exclusive.",
+   "start": 737.754,
+   "end": 741.779
+  },
+  {
+   "t": "A highly realistic visualization may improve perceived intelligence, but realism alone does not establish perception accuracy or driving safety.",
+   "start": 741.779,
+   "end": 750.917
+  },
+  {
+   "t": "Other HMI changes worth benchmarking.",
+   "start": 750.917,
+   "end": 753.754
+  },
+  {
+   "t": "A December 12 software build also contains reported interface changes involving takeover recommendations, disengagement feedback, visualization settings and turn-signal sound preferences.",
+   "start": 753.754,
+   "end": 765.379
+  },
+  {
+   "t": "These are third-party observations, not all formally documented production features.",
+   "start": 765.379,
+   "end": 770.779
+  },
+  {
+   "t": "Given your experience using FSD in both a Model Y and Cybertruck, the brief would pay particular attention to: whether the new visualization improves understanding or merely looks more impressive; how the system communicates a recommended intervention versus a required intervention; whether driving behavior and HMI remain consistent across hardware generations; and how personalized settings affect customer trust and expectations.",
+   "start": 770.779,
+   "end": 797.379
+  },
+  {
+   "t": "The brief has not verified that FSD 15.1.1 is currently available for either of your specific vehicles.",
+   "start": 797.379,
+   "end": 804.929
+  },
+  {
+   "t": "Fifth, Rivian D2 and Vay: two alternative approaches to driverless mobility.",
+   "start": 804.929,
+   "end": 810.554
+  },
+  {
+   "t": "December 9 through 14, autonomous mobility, OEM partnerships, and remote operation.",
+   "start": 810.554,
+   "end": 816.604
+  },
+  {
+   "t": "Rivian D2: an R2-derived driverless rideshare vehicle intended exclusively for Uber's network, with deployment planned from 2028.",
+   "start": 816.604,
+   "end": 826.229
+  },
+  {
+   "t": "Vay: announced expansion into Austin on December 14.",
+   "start": 826.229,
+   "end": 830.542
+  },
+  {
+   "t": "Human remote operators deliver unoccupied rental vehicles to customers, who then drive them.",
+   "start": 830.542,
+   "end": 836.554
+  },
+  {
+   "t": "Vay is particularly interesting because it challenges the assumption that a vehicle must possess fully autonomous driving intelligence to deliver a driverless mobility experience.",
+   "start": 836.554,
+   "end": 846.654
+  },
+  {
+   "t": "Four mobility architectures.",
+   "start": 846.654,
+   "end": 848.779
+  },
+  {
+   "t": "Personally owned ADAS vehicle: driver with assistance; reduced driving workload.",
+   "start": 848.779,
+   "end": 854.504
+  },
+  {
+   "t": "Robotaxi: automated driving system; passenger transportation.",
+   "start": 854.504,
+   "end": 859.552
+  },
+  {
+   "t": "Remotely delivered rental: remote operator, then customer; on-demand vehicle access.",
+   "start": 859.552,
+   "end": 865.601
+  },
+  {
+   "t": "Conventional rideshare: human driver; passenger transportation.",
+   "start": 865.601,
+   "end": 870.539
+  },
+  {
+   "t": "Why this matters.",
+   "start": 870.539,
+   "end": 872.014
+  },
+  {
+   "t": "From a customer perspective, the value of automation is not necessarily automation itself.",
+   "start": 872.014,
+   "end": 878.101
+  },
+  {
+   "t": "The customer may simply want a vehicle to arrive when needed, avoid parking inconvenience or reduce ownership costs.",
+   "start": 878.101,
+   "end": 885.464
+  },
+  {
+   "t": "Different technical architectures can deliver similar outcomes.",
+   "start": 885.464,
+   "end": 889.364
+  },
+  {
+   "t": "This is relevant to future vehicle programs because it encourages teams to begin with the customer problem rather than assuming that maximum driving automation is always the solution.",
+   "start": 889.364,
+   "end": 899.827
+  },
+  {
+   "t": "Sixth, AUMOVIO: physical controls return to the digital cockpit.",
+   "start": 899.827,
+   "end": 904.614
+  },
+  {
+   "t": "December 9, CES 2027 preview, HMI, and interaction design.",
+   "start": 904.614,
+   "end": 910.652
+  },
+  {
+   "t": "AUMOVIO previewed its Analog meets Digital cockpit concept ahead of CES 2027.",
+   "start": 910.652,
+   "end": 916.689
+  },
+  {
+   "t": "The concept combines physical rotary controls, tactile touchscreen interactions, analog-style instruments enhanced with microLED technology and a full-width ePaper display.",
+   "start": 916.689,
+   "end": 927.927
+  },
+  {
+   "t": "Why this is an important design direction.",
+   "start": 927.927,
+   "end": 930.677
+  },
+  {
+   "t": "The automotive industry has spent much of the past decade replacing physical interfaces with digital screens.",
+   "start": 930.677,
+   "end": 937.264
+  },
+  {
+   "t": "But the next phase may not be about removing screens or restoring every traditional button.",
+   "start": 937.264,
+   "end": 942.552
+  },
+  {
+   "t": "It may be about selecting the most appropriate interaction modality for each function.",
+   "start": 942.552,
+   "end": 947.626
+  },
+  {
+   "t": "Physical controls: frequent, immediate or eyes-free adjustments.",
+   "start": 947.626,
+   "end": 952.089
+  },
+  {
+   "t": "Digital displays: complex information, navigation and configurable content.",
+   "start": 952.089,
+   "end": 957.927
+  },
+  {
+   "t": "Voice and AI: goal-oriented requests and coordinated actions.",
+   "start": 957.927,
+   "end": 962.501
+  },
+  {
+   "t": "Haptic feedback: confirmation, guidance and attention management.",
+   "start": 962.501,
+   "end": 967.164
+  },
+  {
+   "t": "Proposed interaction allocation matrix.",
+   "start": 967.164,
+   "end": 970.189
+  },
+  {
+   "t": "For each function, physical, touch, and voice or AI.",
+   "start": 970.189,
+   "end": 973.726
+  },
+  {
+   "t": "Hazard lights: physical, primary; touch, none; voice or AI, none.",
+   "start": 973.726,
+   "end": 978.639
+  },
+  {
+   "t": "Audio volume: physical, primary; touch, secondary; voice or AI, secondary.",
+   "start": 978.639,
+   "end": 984.789
+  },
+  {
+   "t": "Temperature: physical, primary or readily accessible; touch, primary or secondary; voice or AI, secondary.",
+   "start": 984.789,
+   "end": 993.139
+  },
+  {
+   "t": "Navigation search: physical, none; touch, primary when appropriate; voice or AI, primary.",
+   "start": 993.139,
+   "end": 999.639
+  },
+  {
+   "t": "Complex vehicle configuration: physical, none; touch, primary; voice or AI, secondary.",
+   "start": 999.639,
+   "end": 1006.277
+  },
+  {
+   "t": "Prepare a camping experience: physical, none; touch, secondary; voice or AI, primary.",
+   "start": 1006.277,
+   "end": 1012.764
+  },
+  {
+   "t": "This is a proposed design framework, not a regulatory requirement.",
+   "start": 1012.764,
+   "end": 1017.277
+  },
+  {
+   "t": "The strongest future HMI may combine the predictability of physical interaction with the flexibility of software and the convenience of AI.",
+   "start": 1017.277,
+   "end": 1026.226
+  },
+  {
+   "t": "Strategic takeaway: a more intelligent cockpit does not necessarily need more screens.",
+   "start": 1026.226,
+   "end": 1032.127
+  },
+  {
+   "t": "It needs better allocation of interaction methods.",
+   "start": 1032.127,
+   "end": 1035.476
+  },
+  {
+   "t": "Seventh, connected services: Rivian bundles Autonomy-plus into vehicle pricing.",
+   "start": 1035.476,
+   "end": 1041.364
+  },
+  {
+   "t": "December 14, digital revenue, feature entitlement, and pricing strategy.",
+   "start": 1041.364,
+   "end": 1046.627
+  },
+  {
+   "t": "Rivian is offering an 8,000-dollar discount on eligible 2026 R1 Quad vehicles while including its normally 2,500-dollar Autonomy-plus package at no additional charge, according to today's reporting.",
+   "start": 1046.627,
+   "end": 1060.326
+  },
+  {
+   "t": "Vehicle discount: 8,000 dollars.",
+   "start": 1060.326,
+   "end": 1063.489
+  },
+  {
+   "t": "Included software value: 2,500 dollars.",
+   "start": 1063.489,
+   "end": 1067.627
+  },
+  {
+   "t": "Combined advertised value: 10,500 dollars.",
+   "start": 1067.627,
+   "end": 1072.064
+  },
+  {
+   "t": "This is a promotional offer, not necessarily a permanent change to Rivian's software pricing strategy.",
+   "start": 1072.064,
+   "end": 1078.464
+  },
+  {
+   "t": "Nevertheless, it demonstrates how digital features can become tools for selling physical vehicles.",
+   "start": 1078.464,
+   "end": 1084.489
+  },
+  {
+   "t": "Software revenue versus vehicle sales.",
+   "start": 1084.489,
+   "end": 1087.439
+  },
+  {
+   "t": "An OEM can monetize software in several ways.",
+   "start": 1087.439,
+   "end": 1090.914
+  },
+  {
+   "t": "Monthly subscription: recurring revenue.",
+   "start": 1090.914,
+   "end": 1093.939
+  },
+  {
+   "t": "Lifetime purchase: upfront software revenue.",
+   "start": 1093.939,
+   "end": 1097.377
+  },
+  {
+   "t": "Free trial: customer adoption and conversion.",
+   "start": 1097.377,
+   "end": 1101.139
+  },
+  {
+   "t": "Vehicle trim bundle: vehicle differentiation.",
+   "start": 1101.139,
+   "end": 1104.614
+  },
+  {
+   "t": "Promotional inclusion: vehicle sales and fleet expansion.",
+   "start": 1104.614,
+   "end": 1108.864
+  },
+  {
+   "t": "For your digital revenue simulator, the brief would add a bundled software value model alongside direct SaaS revenue.",
+   "start": 1108.864,
+   "end": 1115.877
+  },
+  {
+   "t": "Software monetization trade-off.",
+   "start": 1115.877,
+   "end": 1118.377
+  },
+  {
+   "t": "An illustrative scenario comparing standalone software sales with potential vehicle-sales benefits.",
+   "start": 1118.377,
+   "end": 1124.689
+  },
+  {
+   "t": "Eligible vehicles: 100,000.",
+   "start": 1124.689,
+   "end": 1128.476
+  },
+  {
+   "t": "Expected paid adoption: 25 percent.",
+   "start": 1128.476,
+   "end": 1132.014
+  },
+  {
+   "t": "Standalone software price: 2,500 dollars.",
+   "start": 1132.014,
+   "end": 1136.239
+  },
+  {
+   "t": "Contribution per incremental vehicle sale: 6,000 dollars.",
+   "start": 1136.239,
+   "end": 1140.889
+  },
+  {
+   "t": "Potential standalone gross revenue: 62.5 million dollars.",
+   "start": 1140.889,
+   "end": 1146.114
+  },
+  {
+   "t": "Equivalent incremental vehicle sales: 10,417.",
+   "start": 1146.114,
+   "end": 1151.189
+  },
+  {
+   "t": "Required incremental sales relative to eligible fleet: 10.4 percent.",
+   "start": 1151.189,
+   "end": 1157.285
+  },
+  {
+   "t": "Simplified comparison of foregone gross software revenue against incremental vehicle contribution.",
+   "start": 1157.285,
+   "end": 1163.473
+  },
+  {
+   "t": "Excludes software delivery costs, discounts, cannibalization, subscription conversion and future customer value.",
+   "start": 1163.473,
+   "end": 1170.886
+  },
+  {
+   "t": "Not actual Rivian financial data.",
+   "start": 1170.886,
+   "end": 1173.448
+  },
+  {
+   "t": "The business implication is that software should not always be evaluated as an independent revenue stream.",
+   "start": 1173.448,
+   "end": 1179.785
+  },
+  {
+   "t": "It can also influence vehicle sales, brand loyalty, customer retention and the size of the connected fleet.",
+   "start": 1179.785,
+   "end": 1186.511
+  },
+  {
+   "t": "Eighth, SDV hardware strategy: Rivian and Tesla expose the generational divide.",
+   "start": 1186.511,
+   "end": 1192.273
+  },
+  {
+   "t": "One of the most important details from Rivian's announcement is that older vehicles cannot receive its new Point to Point capability because of hardware-generation differences.",
+   "start": 1192.273,
+   "end": 1202.436
+  },
+  {
+   "t": "Tesla is experiencing a similar form of generational separation through its AI4 and HW3 software branches.",
+   "start": 1202.436,
+   "end": 1210.398
+  },
+  {
+   "t": "Illustrative hardware-dependent capability evolution.",
+   "start": 1210.398,
+   "end": 1213.998
+  },
+  {
+   "t": "The vertical axis is capability; the horizontal axis is vehicle lifecycle, marked SOP, plus 2 years, plus 4 years, plus 6 years, and plus 8 years.",
+   "start": 1213.998,
+   "end": 1224.598
+  },
+  {
+   "t": "The chart shows two series, new hardware and legacy hardware, and a capability gap.",
+   "start": 1224.598,
+   "end": 1230.16
+  },
+  {
+   "t": "The new hardware series rises steadily from SOP to plus 8 years; the legacy hardware series rises until about plus 4 to 6 years, then flat; and the capability gap is marked by a dashed vertical line between the two curves around plus 6 years.",
+   "start": 1230.16,
+   "end": 1245.648
+  },
+  {
+   "t": "Conceptual model, not measured Tesla or Rivian performance data.",
+   "start": 1245.648,
+   "end": 1250.173
+  },
+  {
+   "t": "Implications for your 2029 vehicle program.",
+   "start": 1250.173,
+   "end": 1253.761
+  },
+  {
+   "t": "Your hardware-first approach to SDV strategy becomes especially relevant here.",
+   "start": 1253.761,
+   "end": 1258.66
+  },
+  {
+   "t": "The industry is demonstrating that software evolution eventually encounters physical constraints.",
+   "start": 1258.66,
+   "end": 1264.66
+  },
+  {
+   "t": "For future vehicle programs, the brief would establish a hardware capability matrix covering at least the following.",
+   "start": 1264.66,
+   "end": 1271.561
+  },
+  {
+   "t": "Exterior cameras: driving perception and environmental intelligence.",
+   "start": 1271.561,
+   "end": 1276.511
+  },
+  {
+   "t": "Interior cameras: occupant awareness and driver monitoring.",
+   "start": 1276.511,
+   "end": 1281.023
+  },
+  {
+   "t": "AI compute: more sophisticated driving and cabin models.",
+   "start": 1281.023,
+   "end": 1285.448
+  },
+  {
+   "t": "Memory: larger models and concurrent experiences.",
+   "start": 1285.448,
+   "end": 1289.386
+  },
+  {
+   "t": "Storage: over-the-air packages and local intelligence.",
+   "start": 1289.386,
+   "end": 1293.398
+  },
+  {
+   "t": "Networking: cross-domain service coordination.",
+   "start": 1293.398,
+   "end": 1296.948
+  },
+  {
+   "t": "Power and thermal systems: sustained intelligence performance.",
+   "start": 1296.948,
+   "end": 1301.298
+  },
+  {
+   "t": "Serviceable modules: potential future hardware upgrades.",
+   "start": 1301.298,
+   "end": 1305.573
+  },
+  {
+   "t": "Rivian also announced a STAR Card application of its custom RAP1 silicon for AI simulation, reinforcing its investment in an integrated computing ecosystem.",
+   "start": 1305.573,
+   "end": 1316.035
+  },
+  {
+   "t": "The lesson is not that every OEM must develop its own semiconductor.",
+   "start": 1316.035,
+   "end": 1320.41
+  },
+  {
+   "t": "The lesson is that the hardware architecture must be evaluated against the intended lifetime experience roadmap, not only the launch feature list.",
+   "start": 1320.41,
+   "end": 1329.048
+  },
+  {
+   "t": "Ninth, standards and research watch.",
+   "start": 1329.048,
+   "end": 1331.473
+  },
+  {
+   "t": "AI-adaptive HMI needs behavioral validation.",
+   "start": 1331.473,
+   "end": 1335.073
+  },
+  {
+   "t": "The brief did not identify a major newly finalized automotive HMI standard or sufficiently verified new peer-reviewed human-factors study during this week's search.",
+   "start": 1335.073,
+   "end": 1345.198
+  },
+  {
+   "t": "However, the announcements from Rivian, Tesla and AUMOVIO raise several research questions that deserve attention.",
+   "start": 1345.198,
+   "end": 1351.936
+  },
+  {
+   "t": "Adaptive interfaces: does automatic layout adaptation increase cognitive workload?",
+   "start": 1351.936,
+   "end": 1357.973
+  },
+  {
+   "t": "ADAS visualization: does realistic rendering create excessive confidence?",
+   "start": 1357.973,
+   "end": 1363.386
+  },
+  {
+   "t": "AI diagnostics: can customers distinguish confirmed faults from uncertain AI interpretations?",
+   "start": 1363.386,
+   "end": 1370.136
+  },
+  {
+   "t": "Physical controls: which interaction modalities minimize visual distraction?",
+   "start": 1370.136,
+   "end": 1375.611
+  },
+  {
+   "t": "Over-the-air behavioral changes: how quickly do experienced users adapt to changed system behavior?",
+   "start": 1375.611,
+   "end": 1382.386
+  },
+  {
+   "t": "Existing standards worth following.",
+   "start": 1382.386,
+   "end": 1384.886
+  },
+  {
+   "t": "ISO 15005: in-vehicle dialogue management.",
+   "start": 1384.886,
+   "end": 1389.673
+  },
+  {
+   "t": "ISO 15007: measurement of driver visual behavior.",
+   "start": 1389.673,
+   "end": 1395.048
+  },
+  {
+   "t": "ISO 15008: visual presentation requirements.",
+   "start": 1395.048,
+   "end": 1400.21
+  },
+  {
+   "t": "ISO 21448, SOTIF: safety risks from functional limitations.",
+   "start": 1400.21,
+   "end": 1406.061
+  },
+  {
+   "t": "ISO/PAS 8800: safety and artificial intelligence in road vehicles.",
+   "start": 1406.061,
+   "end": 1412.573
+  },
+  {
+   "t": "ISO 24089: software-update engineering.",
+   "start": 1412.573,
+   "end": 1416.723
+  },
+  {
+   "t": "SAE J3016: driving automation and human responsibility.",
+   "start": 1416.723,
+   "end": 1422.048
+  },
+  {
+   "t": "For your team, the brief would propose a comparative research study evaluating fixed, manually customized and AI-adaptive cockpit interfaces.",
+   "start": 1422.048,
+   "end": 1431.198
+  },
+  {
+   "t": "The key measures would include task completion, glance duration, errors, predictability, perceived control and customer confidence.",
+   "start": 1431.198,
+   "end": 1439.636
+  },
+  {
+   "t": "This is a proposed research direction, not a finding from a completed study.",
+   "start": 1439.636,
+   "end": 1445.208
+  },
+  {
+   "t": "This week's design concept: Intelligence-Adaptive HMI.",
+   "start": 1445.208,
+   "end": 1449.559
+  },
+  {
+   "t": "Last week's briefing focused on agent-defined vehicles.",
+   "start": 1449.559,
+   "end": 1453.258
+  },
+  {
+   "t": "This week, Rivian's announcements suggest the next logical step: an interface that adapts to customer intentions while retaining a predictable safety foundation.",
+   "start": 1453.258,
+   "end": 1463.208
+  },
+  {
+   "t": "The brief would call this Intelligence-Adaptive HMI.",
+   "start": 1463.208,
+   "end": 1466.534
+  },
+  {
+   "t": "The five design principles.",
+   "start": 1466.534,
+   "end": 1468.633
+  },
+  {
+   "t": "Contextual relevance: present information appropriate to the current activity.",
+   "start": 1468.633,
+   "end": 1474.008
+  },
+  {
+   "t": "Spatial consistency: preserve essential control locations.",
+   "start": 1474.008,
+   "end": 1478.471
+  },
+  {
+   "t": "Customer authority: allow customers to accept, reject or disable adaptation.",
+   "start": 1478.471,
+   "end": 1484.296
+  },
+  {
+   "t": "Transparent intelligence: explain meaningful changes and recommendations.",
+   "start": 1484.296,
+   "end": 1489.559
+  },
+  {
+   "t": "Hardware awareness: adapt only within validated vehicle capabilities.",
+   "start": 1489.559,
+   "end": 1494.784
+  },
+  {
+   "t": "This framework could connect several of your existing projects: personalized over-the-air updates, stationary experiences, driver profiles, AI assistants, hardware strategy and connected services.",
+   "start": 1494.784,
+   "end": 1507.784
+  },
+  {
+   "t": "Instead of treating them as separate feature categories, they could become components of one adaptive experience architecture.",
+   "start": 1507.784,
+   "end": 1515.121
+  },
+  {
+   "t": "CES 2027 preparation: the brief's benchmark priorities.",
+   "start": 1515.121,
+   "end": 1520.159
+  },
+  {
+   "t": "With CES less than a month away, these are the technologies and companies the brief would prioritize based on this week's developments.",
+   "start": 1520.159,
+   "end": 1527.846
+  },
+  {
+   "t": "Very high: Rivian, AI-first home screen and Point to Point.",
+   "start": 1527.846,
+   "end": 1532.184
+  },
+  {
+   "t": "Very high: Tesla, FSD 15 Reality View and intervention HMI.",
+   "start": 1532.184,
+   "end": 1537.684
+  },
+  {
+   "t": "Very high: AUMOVIO, physical-digital interaction architecture.",
+   "start": 1537.684,
+   "end": 1542.409
+  },
+  {
+   "t": "High: FORVIA, AI service orchestration and payments.",
+   "start": 1542.409,
+   "end": 1546.171
+  },
+  {
+   "t": "High: NIO, vehicle-native AI agents.",
+   "start": 1546.171,
+   "end": 1549.271
+  },
+  {
+   "t": "High: automotive compute suppliers, hardware longevity, AI efficiency and modularity.",
+   "start": 1549.271,
+   "end": 1555.421
+  },
+  {
+   "t": "For each demonstration, distinguish concept desirability, engineering feasibility, production readiness and lifetime compatibility.",
+   "start": 1555.421,
+   "end": 1564.121
+  },
+  {
+   "t": "What the brief would bring into the next GM design leadership review.",
+   "start": 1564.121,
+   "end": 1568.071
+  },
+  {
+   "t": "Very high: define a journey-level ADAS experience scorecard.",
+   "start": 1568.071,
+   "end": 1572.696
+  },
+  {
+   "t": "Very high: explore an adaptive HMI with a permanent safety foundation.",
+   "start": 1572.696,
+   "end": 1578.083
+  },
+  {
+   "t": "Very high: protect future AI and ADAS hardware requirements before SOP.",
+   "start": 1578.083,
+   "end": 1583.821
+  },
+  {
+   "t": "High: expand OnStar AI concepts into intelligent ownership management.",
+   "start": 1583.821,
+   "end": 1588.971
+  },
+  {
+   "t": "High: include software bundling in digital revenue simulations.",
+   "start": 1588.971,
+   "end": 1593.633
+  },
+  {
+   "t": "High: develop a physical, touch and AI interaction allocation framework.",
+   "start": 1593.633,
+   "end": 1598.984
+  },
+  {
+   "t": "Bottom line.",
+   "start": 1598.984,
+   "end": 1600.121
+  },
+  {
+   "t": "Rivian's announcements make this one of the more strategically significant weeks for automotive UX this quarter.",
+   "start": 1600.121,
+   "end": 1606.434
+  },
+  {
+   "t": "The company is pursuing destination-oriented driving assistance, vehicle-native AI, adaptive interfaces, intelligent service management, contextual commerce and custom computing architecture simultaneously.",
+   "start": 1606.434,
+   "end": 1619.883
+  },
+  {
+   "t": "Tesla continues evolving both its driving intelligence and its visual representation of that intelligence.",
+   "start": 1619.883,
+   "end": 1626.984
+  },
+  {
+   "t": "Meanwhile, AUMOVIO reminds the industry that physical interaction remains valuable even as vehicles become increasingly digital.",
+   "start": 1626.984,
+   "end": 1635.034
+  },
+  {
+   "t": "For your advanced UX and SDV 2.0 and 3.0 work, the brief would particularly emphasize the distinction between three generations of automotive experiences.",
+   "start": 1635.034,
+   "end": 1646.071
+  },
+  {
+   "t": "Yesterday: the customer operates the vehicle.",
+   "start": 1646.071,
+   "end": 1649.484
+  },
+  {
+   "t": "Functions are accessed through dedicated controls.",
+   "start": 1649.484,
+   "end": 1652.734
+  },
+  {
+   "t": "Today: software assists the customer.",
+   "start": 1652.734,
+   "end": 1655.583
+  },
+  {
+   "t": "Connected functions, automation and over-the-air updates improve the experience.",
+   "start": 1655.583,
+   "end": 1660.784
+  },
+  {
+   "t": "Emerging direction: vehicle intelligence adapts the experience to the customer.",
+   "start": 1660.784,
+   "end": 1666.184
+  },
+  {
+   "t": "AI coordinates capabilities, information and services around customer intentions.",
+   "start": 1666.184,
+   "end": 1671.909
+  },
+  {
+   "t": "The question worth carrying into your next design strategy discussion is: if every customer lives differently, why should every customer experience the same vehicle interface?",
+   "start": 1671.909,
+   "end": 1682.346
+  },
+  {
+   "t": "The opportunity is to make the vehicle more personal without making it less predictable.",
+   "start": 1682.346,
+   "end": 1687.646
+  },
+  {
+   "t": "Coverage note.",
+   "start": 1687.646,
+   "end": 1689.021
+  },
+  {
+   "t": "The brief prioritized Rivian this week because its December 9 announcements span nearly every requested technology category.",
+   "start": 1689.021,
+   "end": 1696.984
+  },
+  {
+   "t": "Tesla rollout information comes from third-party software trackers, future Rivian capabilities remain manufacturer targets, and the interactive prototypes and strategic frameworks are the brief's own design proposals rather than announced production features.",
+   "start": 1696.984,
+   "end": 1711.934
+  },
+  {
+   "t": "No major new finalized HMI standard or sufficiently verified new human-factors study was identified in this week's coverage.",
+   "start": 1711.934,
+   "end": 1720.536
+  }
+ ]
+}

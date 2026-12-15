@@ -1,0 +1,48 @@
+{
+  "date": "2026-12-14",
+  "window": "Dec 8 – Dec 14, 2026",
+  "title": "Automotive UX Weekly Brief",
+  "source": "chatgpt",
+  "source_label": "ChatGPT · Automotive UX Weekly Brief",
+  "lead": "Rivian is becoming a much more serious software competitor. This week's most consequential event was Rivian's second Autonomy & AI Day on December 9. Its announcements extend well beyond autonomous driving, encompassing custom silicon, AI assistants, personalized interfaces, intelligent diagnostics and commercial services. For GM, Rivian is increasingly worth benchmarking as a software and intelligence company, not simply an electric vehicle manufacturer. Rivian introduces Point to Point driving; Rivian introduces an AI-first home screen and intelligent ownership services; Tesla FSD 15.1.1 enters early distribution; and AUMOVIO brings physical interaction back into the digital cockpit. This week's central design question: What happens when the vehicle's intelligence can personalize not only its behavior, but also the interface through which customers experience it?",
+  "src": {
+    "rivian_aid": [
+      "Rivian",
+      "https://rivian.com/stories/rivian-autonomy-and-ai-day-2026"
+    ],
+    "reuters_rivian": [
+      "Reuters, Dec 9",
+      "https://www.reuters.com/technology/rivian-starts-limited-rollout-point-point-assisted-driving-tech-2026-12-09/"
+    ],
+    "nota_ota": [
+      "Not a Tesla App",
+      "https://www.notateslaapp.com/software-updates/"
+    ],
+    "teslascope": [
+      "Teslascope",
+      "https://teslascope.com/software"
+    ],
+    "techcrunch_vay": [
+      "TechCrunch, Dec 14",
+      "https://techcrunch.com/2026/12/14/vay-is-bringing-its-remotely-driven-cars-to-robotaxi-country/"
+    ],
+    "motor_aumovio": [
+      "MOTOR, Dec 9",
+      "https://www.motor.com/2026/12/aumovio-hybrid-cockpit-concept-ces-2027/"
+    ]
+  },
+  "audio": {
+    "summary": {
+      "file": "summary.mp3",
+      "duration_s": 214.968,
+      "label": "3:34",
+      "title": "3-min summary"
+    },
+    "deep": {
+      "file": "deep-dive.mp3",
+      "duration_s": 1720.536,
+      "label": "28:40",
+      "title": "Deep dive"
+    }
+  }
+}
