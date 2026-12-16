@@ -25,6 +25,11 @@ const CONTROL = {
 const CTL_CMD_TIMEOUT_MS = 60000;
 const CTL_DEBOUNCE_MS = 1200;
 const CTL_SENT_HOLD_MS = 4000;
+/* Dec 16 2026 climate confirmation: the server re-reads vehicle_data for ~11 s after a climate command; if it still is not
+   confirmed, the app keeps re-checking the cached status (GET /status, never wakes the truck) until 10 s after the send. */
+const CTL_CONFIRM_MS = 10000;
+const CTL_CONFIRM_POLL_MS = 2000;
+const CTL_CLIMATE_CMDS = ['climate-on', 'climate-off', 'climate-set-temp'];
 window.CONTROL = CONTROL;
 const CTL_API = 'https://146-190-255-1.sslip.io/control';
 const CTL_TOKEN_KEY = 'ht_control_token';
@@ -677,7 +682,7 @@ function ctlView(st){
 }
 function ctlQState(key){
   if (CONTROL.debounce && CONTROL.debounce[key]) return 'queued';
-  const q = (CONTROL.queue || []).find(x => x.key === key && x.status !== 'sent');
+  const q = (CONTROL.queue || []).slice().reverse().find(x => x.key === key && x.status !== 'sent');
   return q ? q.status : '';
 }
 function ctlQMark(key){
@@ -687,6 +692,8 @@ function ctlQMark(key){
     return `<span class="ctl-q fail">Failed <button type="button" class="ctl-q-retry" data-act="queue-retry" data-key="${ctlEsc(key)}">Retry</button></span>`;
   }
   if (s === 'sending') return `<span class="ctl-q send"><i class="ctl-spin-sm" aria-hidden="true"></i>Sending</span>`;
+  if (s === 'checking') return `<span class="ctl-q send"><i class="ctl-spin-sm" aria-hidden="true"></i>Sent, checking…</span>`;
+  if (s === 'verifying') return `<span class="ctl-q send"><i class="ctl-spin-sm" aria-hidden="true"></i>Checking…</span>`;
   return `<span class="ctl-q">Queued</span>`;
 }
 function ctlWakePill(){
@@ -787,6 +794,71 @@ function commandDisagrees(payload, st){
   if (cmd === 'sentry-off' && st.sentry === true) return 'Sent, but the truck reports Sentry is still on.';
   return '';
 }
+function ctlIsClimatePayload(payload){ return !!(payload && CTL_CLIMATE_CMDS.indexOf(payload.cmd) !== -1); }
+function ctlPayloadMatches(payload, st){
+  if (!payload || !st) return false;
+  if (payload.cmd === 'climate-on') return st.climate_on === true;
+  if (payload.cmd === 'climate-off') return st.climate_on === false;
+  if (payload.cmd === 'climate-set-temp') return payload.temp_f != null && st.set_temp_f != null && Math.abs(Number(st.set_temp_f) - Number(payload.temp_f)) < 0.6;
+  return false;
+}
+function ctlMatchText(payload){
+  if (!payload) return '';
+  if (payload.cmd === 'climate-on') return 'climate is on';
+  if (payload.cmd === 'climate-off') return 'climate is off';
+  if (payload.cmd === 'climate-set-temp') return 'it is set to ' + payload.temp_f + '°F';
+  return '';
+}
+/* Older failed/checking jobs for the same climate control are retired once a newer one is queued or confirmed,
+   so a stale Failed + Retry does not linger after a later tap worked. */
+function ctlRetireKey(key, keep){
+  if (key !== 'climate' && key !== 'temp') return;
+  (CONTROL.queue || []).forEach(q => { if (q !== keep && q.key === key && (q.status === 'failed' || q.status === 'checking' || q.status === 'verifying')) { q.status = 'sent'; q.superseded = true; } });
+}
+function ctlRepaint(){ if (typeof S !== 'undefined' && S.mode === 'control' && CONTROL.view === 'home') renderControl(); }
+/* Cached status only (droplet stream / Tessie cache). The server's /status never wakes the truck or calls vehicle_data. */
+async function ctlReadCached(){
+  const token = ctlToken();
+  if (!token) return null;
+  try {
+    const res = await ctlApiGet('/status', token);
+    if (res.status !== 200) return null;
+    const d = res.data || {};
+    if (!(d.state || d.present || d.last_seen_ts)) return null;
+    if (newerThanCurrent(d) || !ctlTs(CONTROL.st)) applyLiveState(d, (CONTROL.mock && CONTROL.mock.enabled) ? 'mock' : (d.source || 'cache'));
+    return d;
+  } catch (e) { return null; }
+}
+function ctlClimateDone(job, text){
+  job.status = 'sent';
+  ctlRetireKey(job.key, job);
+  ctlClearOptForPayload(job.payload);
+  ctlSetWake('sent');
+  setCtlResult(true, text || 'Confirmed');
+}
+/* After the server answered "not confirmed yet": show "Sent, checking…" and re-check the cached status every 2 s.
+   Failed only if the truck still disagrees 10 s after the command was sent. Runs beside the queue, never blocking it. */
+async function ctlVerifyClimate(job){
+  job.status = 'checking';
+  setCtlResult(true, 'Sent, checking…');
+  ctlRepaint();
+  const sentAt = job.sentAt || Date.now();
+  const until = Math.max(sentAt + CTL_CONFIRM_MS, Date.now() + CTL_CONFIRM_POLL_MS);
+  while (Date.now() < until) {
+    await new Promise(r => setTimeout(r, Math.max(0, Math.min(CTL_CONFIRM_POLL_MS, until - Date.now()))));
+    if (job.status !== 'checking') return;
+    await ctlReadCached();
+    if (job.status !== 'checking') return;
+    if (ctlPayloadMatches(job.payload, CONTROL.st)) { ctlClimateDone(job, 'Confirmed'); ctlRepaint(); return; }
+    ctlRepaint();
+  }
+  if (job.status !== 'checking') return;
+  job.status = 'failed';
+  job.error = commandDisagrees(job.payload, CONTROL.st) || 'Sent, but the truck has not confirmed the change yet.';
+  setCtlResult(false, job.error);
+  ctlRepaint();
+}
+
 async function ctlApiGet(path, token){
   const headers = {};
   if (token) headers.Authorization = 'Bearer ' + token;
@@ -997,6 +1069,7 @@ function enqueueItem(item){
     existing.error = '';
     return existing;
   }
+  ctlRetireKey(item.key);
   item.qid = CONTROL.qid++;
   item.status = 'queued';
   item.error = '';
@@ -1139,11 +1212,16 @@ async function drainQueue(){
       if (!job) break;
       if (CONTROL.pinGate) break;
       job.status = 'sending';
+      job.sentAt = Date.now();
       renderControl();
       try {
         const res = await sendCommand(job.payload);
         if (job.payload && job.payload.pin) job.payload.pin = '';
-        if (!res.ok) {
+        if (res.ok && ctlIsClimatePayload(job.payload)) {
+          /* Dec 16 2026: a climate command counts only when a reading shows the requested state. */
+          if (res.confirmed && !res.disagree && ctlPayloadMatches(job.payload, CONTROL.st)) ctlClimateDone(job, 'Confirmed');
+          else void ctlVerifyClimate(job);
+        } else if (!res.ok) {
           job.status = 'failed';
           job.error = res.error || 'Command failed';
           setCtlResult(false, job.error);
@@ -1184,7 +1262,19 @@ async function retryWake(){
   }
 }
 async function retryQueued(key){
-  const q = (CONTROL.queue || []).find(x => x.key === key && x.status === 'failed');
+  const q = (CONTROL.queue || []).slice().reverse().find(x => x.key === key && x.status === 'failed');
+  if (q && ctlIsClimatePayload(q.payload)) {
+    /* Dec 16 2026: check the cached state first (never wakes the truck); skip re-sending if it already matches. */
+    q.status = 'verifying';
+    renderControl();
+    await ctlReadCached();
+    if (q.status !== 'verifying') return;
+    if (ctlPayloadMatches(q.payload, CONTROL.st)) {
+      ctlClimateDone(q, 'Already done: the truck reports ' + ctlMatchText(q.payload) + '. Nothing re-sent.');
+      renderControl();
+      return;
+    }
+  }
   if (q) q.status = 'queued';
   renderControl();
   void drainQueue();
