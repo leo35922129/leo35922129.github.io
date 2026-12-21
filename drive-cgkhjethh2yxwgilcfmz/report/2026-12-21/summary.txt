@@ -1,0 +1,21 @@
+Autonomy Weekly, for the week of December 15 to 21, 2026. This is the three-minute summary.
+Headline one. EU members vote 22 to 0 for Tesla Assisted Driving, but rollout waits for January.
+On December 15 an EU committee voted to extend approval of Tesla Assisted Driving, the European name for FSD, to the whole EU.
+Why it matters. Your Cybertruck is unaffected until a Commission decision expected around mid-January 2027.
+Headline two. FSD version 15.1.3 reaches Cybertrucks; tap-to-drive still not shipped.
+Version 15.1.2 arrived on the evening of December 14, and version 15.1.3 on December 17. On December 21 Teslascope showed Cybertrucks moving to the newest build.
+Why it matters. Tap-to-drive still does not appear in the release notes.
+Headline three. Two Cybercab incidents: a guardrail crash in Round Rock and a drive onto the Miami Beach boardwalk.
+An empty Cybercab hit a guardrail in Round Rock on December 15, and another drove along the Miami Beach boardwalk on December 16. Riders later reported Robotaxis avoiding roads of 45 miles per hour and above.
+Why it matters. The rider-reported limits cut into Austin service, and Tesla has not commented.
+Headline four. Rivian Point to Point reaches early access owners.
+On December 16 Rivian began rolling out Point to Point, its supervised address-to-address driving, to a small group of early access owners.
+Why it matters. The first owner drive needed three takeovers.
+Headline five. Personal Cybercabs are close, and Tesla applies to test driverless in California.
+An Austin buyer said on December 21 he got wiring instructions and expects his Cybercab within 24 to 48 hours, but nothing is for sure. California confirmed on December 16 that it is reviewing Tesla's driverless testing application.
+Why it matters. No handover had been reported completed by this morning. Tesla now has 2,347 vehicles on the Texas registry, against 1,608 for Waymo.
+Headline six. Waymo adds safety data and eyes Pennsylvania as Congress passes the Chinese-vehicle ban.
+Waymo released its first Dallas safety analysis on December 16 and was reported on December 18 to have asked Pennsylvania to allow driverless operation. The House then sent the Chinese-vehicle security ban to the president.
+Why it matters. Waymo keeps publishing safety numbers in markets where it overlaps Tesla.
+What to watch. A first personal Cybercab handover; tap-to-drive and a wide version 15 release; launch dates for Las Vegas, Jacksonville and Phoenix; the EU decision in mid-January; and Rivian owner feedback.
+That is the summary.

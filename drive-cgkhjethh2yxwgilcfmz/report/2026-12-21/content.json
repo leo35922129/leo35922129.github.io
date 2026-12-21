@@ -1,0 +1,1203 @@
+{
+ "headlines": [
+  {
+   "h": "EU members vote 22 to 0 for Tesla Assisted Driving, but rollout waits for January",
+   "t": "On Dec 15 the EU Technical Committee on Motor Vehicles voted to let the Dutch regulator RDW extend its approval of Tesla Assisted Driving, the European name for FSD (Supervised), to the whole EU. A Commission official said 22 member states voted in favour, none against, and one abstained; Romania later confirmed it was the abstention. A qualified majority needs at least 15 states representing 65% of the EU population. It is not live yet: the Commission expects its implementing decision around mid-January 2027, then the act is translated and published and the RDW amends its approval, and Tesla says rollout begins once the Commission publishes. The approval covers HW4 (AI4) cars only, and the system costs €99 a month by subscription.",
+   "why": "This settles last week's open question and removes the risk that an EU no would void the 12 national approvals. For your AI4 Cybertruck nothing changes, but it is Tesla's biggest regulatory win outside North America, and Electrek argues Europe ended up with a safer product after the speed margin was cut from 50% to 10% and driver monitoring tightened.",
+   "s": [
+    "elec_eu",
+    "techorg_eu",
+    "dc_eu",
+    "bbc_eu",
+    "fsdeu",
+    "avwhere"
+   ],
+   "tags": [
+    "Tesla"
+   ]
+  },
+  {
+   "h": "FSD v15.1.3 reaches Cybertrucks; tap-to-drive still not shipped",
+   "t": "Tesla followed v15.1.1 with v15.1.2 in build 2026.44.25.7 on the evening of Dec 14, and with v15.1.3 in 2026.44.25.8 on Dec 17, all for AI4 Model 3, Model Y and Cybertruck. The FSD notes are unchanged from v15.1.1; the change Tesla pointed to in v15.1.3 is snow in Santa Mode inside Reality View. When we checked Teslascope on Dec 21, it showed 2026.44.25.7 on 17.3% and 2026.44.25.8 on 8.4% of its tracked fleet, up from under 1% for the v15.1.1 build on Dec 14. Its Cybertruck history logs trucks moving from 2026.44.25.7 to 2026.44.25.8 on the evening of Dec 20 and early Dec 21, 81 of the 261 recorded installs of 2026.44.25.8 are Cybertrucks, and one Cybertruck jumped straight from 2025.20.6. Point-to-drive, which lets you tap a spot in Reality View, is still not included, and Model S and X still lack v15.",
+   "why": "Your truck is AI4, so it is eligible, and the v15 branch went from a handful of Cybertrucks last week to a steady stream of trucks updating on Dec 20 and 21. The feature Musk promised for a week or two after Nov 27 has still not appeared in any v15.1 notes.",
+   "s": [
+    "evxl_1512",
+    "gt_1512",
+    "evxl_1513",
+    "scope_sw",
+    "scope_258",
+    "scope_257",
+    "scope_ct",
+    "nata_1511",
+    "nata_tap",
+    "nata_sx"
+   ],
+   "tags": [
+    "Tesla"
+   ]
+  },
+  {
+   "h": "Two Cybercab incidents: a guardrail crash in Round Rock and a drive onto the Miami Beach boardwalk",
+   "t": "On Dec 15 an empty Cybercab hit a guardrail end cap on westbound Ranch to Market Road 620 in Round Rock, north of Austin. Round Rock police said their preliminary investigation indicated it took evasive action to avoid a possible collision; no one was hurt and no citations were issued. NHTSA told TechCrunch it is in contact with Tesla but has not opened a formal investigation. The next morning riders found Round Rock and Pflugerville marked service blocked, and Not a Tesla App reported Robotaxis appear to have stopped using roads with 45 mph or higher limits, splitting Austin from Round Rock, with Houston also affected per riders. On Dec 16 a Cybercab drove along the Miami Beach Beachwalk until a cyclist stopped it; police said no one was hurt and asked Tesla to geofence the area. An Austin rider said on Dec 20 that rides still avoid roads above 45 mph. Tesla has not commented on either incident.",
+   "why": "These are the first widely reported Cybercab incidents since Miami opened, and the rider-reported speed limits cut into the Austin zone that grew to about 690 square miles on Dec 2. Musk had posted on Dec 3 that highway operations were coming soon; the restrictions riders describe point the other way, though Tesla has confirmed none of it.",
+   "s": [
+    "evxl_rr",
+    "tc_rr",
+    "nata_45",
+    "cbt_rr"
+   ],
+   "tags": [
+    "Tesla"
+   ]
+  },
+  {
+   "h": "Rivian Point to Point reaches early access owners",
+   "t": "Rivian began rolling out Point to Point, its supervised hands-free address-to-address driving, on Dec 16 with software 2026.46, to a small group of Autonomy Early Access participants with Gen 2 R1 and R2 vehicles in California and Florida. Rivian enables it vehicle by vehicle and has not said how many owners are in the program. RivianTrackr founder Jose Castillo drove about 72 miles around Orlando and took over three times: the car tried to merge into a lane that had been removed, tried to turn left from a straight-only lane, and, by his account, was not going to stop for a utility worker in the road. He called it a solid start. All enrolled participants get it in early 2027, and Rivian expects a full rollout by mid-2027.",
+   "why": "Rivian kept the date it gave on Dec 9, and it is the closest US rival to FSD (Supervised) on city streets, at $2,500 once or $49.99 a month for Autonomy+. It is early access only, and the first owner drive shows the driver is still the backstop.",
+   "s": [
+    "evxl_riv",
+    "rtrackr",
+    "rivian_qa"
+   ],
+   "tags": [
+    "Rivian",
+    "Tesla"
+   ]
+  },
+  {
+   "h": "Personal Cybercabs are close, and Tesla applies to test driverless in California",
+   "t": "Austin buyer Matt Holm says he received wiring instructions on Dec 21 and expects his Cybercab within 24 to 48 hours, per BASENOR; he added that nothing is for sure. Tesla app version 4.64.0, rolling out around Dec 20, adds owner controls for personally owned Cybercabs, including an Upon Exit card that can send the car to find parking or go home. Separately, Tesla applied to the California DMV for a permit to test cars on public roads with no safety driver, and the DMV confirmed on Dec 16 that it is reviewing it. Paid driverless rides would still need a DMV deployment permit and a CPUC permit; Bay Area Robotaxi rides today have a human at the wheel. EV counted 2,347 Tesla vehicles on the Texas driverless registry on Dec 18, including 1,613 Cybercabs, against 1,608 for Waymo.",
+   "why": "The first personal handovers, flagged last week by paperwork dated Dec 15, had not been reported as completed as of this morning. The California filing starts a long process: Waymo took almost five years from its 2018 driverless testing permit to paid driverless rides in San Francisco.",
+   "s": [
+    "basenor_cc",
+    "nata_app",
+    "dtc_cc",
+    "tc_ca",
+    "evxl_ca",
+    "tn_texas",
+    "ev_texas"
+   ],
+   "tags": [
+    "Tesla",
+    "Waymo"
+   ]
+  },
+  {
+   "h": "Waymo adds safety data and eyes Pennsylvania as Congress passes the Chinese-vehicle ban",
+   "t": "On Dec 16 Waymo released its first Dallas safety analysis: over more than 3.5 million driverless miles since February, it reports 82.7% fewer injury-reported collisions and 76.8% fewer airbag-deployment collisions than human-driver benchmarks. WHYY reported on Dec 18 that Waymo asked Pennsylvania for a certificate to drive without operators, with state approval possible later this month. New York City launched a robotaxi task force the same day. On Dec 16 the Senate passed the Connected Vehicle Security Act by unanimous consent, and on Dec 17 the House agreed to the Senate amendment 405 to 7, sending it to the president. Elsewhere, Qualcomm closed its aiMotive purchase on Dec 15, Pony.ai and Verne widened driverless Zagreb rides to more than 100 km of roads, and WeRide began building right-hand-drive robotaxis.",
+   "why": "Waymo is publishing city-level safety numbers in the same markets as Tesla, while regulators in New York weigh whether to allow robotaxis at all. The ban heads off Chinese vehicles and their software in the US, though AVwhere noted last week that Waymo's Ojai is built by Geely's Zeekr.",
+   "s": [
+    "dmn_waymo",
+    "whyy_pa",
+    "nyc_tf",
+    "wiki_cvsa",
+    "aw_qcom",
+    "aw_pony",
+    "ev_weride"
+   ],
+   "tags": [
+    "Waymo",
+    "Tesla",
+    "Qualcomm",
+    "Pony.ai",
+    "WeRide"
+   ]
+  }
+ ],
+ "watch": [
+  {
+   "t": "Tesla: first personal Cybercab handover, after an Austin buyer said on Dec 21 he expects delivery within 24 to 48 hours; and whether Cybercabs return to roads of 45 mph and above.",
+   "s": [
+    "basenor_cc",
+    "cbt_rr",
+    "nata_45"
+   ],
+   "tags": [
+    "Tesla"
+   ]
+  },
+  {
+   "t": "Tesla: a wide v15 release, tap-to-drive, and FSD v15 for Model S and X, which a Tesla engineer hinted would come before Christmas.",
+   "s": [
+    "scope_sw",
+    "nata_1511",
+    "nata_sx"
+   ],
+   "tags": [
+    "Tesla"
+   ]
+  },
+  {
+   "t": "Tesla Robotaxi: launch dates for Las Vegas, Jacksonville and Phoenix; AVwhere still lists all three as testing with no public rides.",
+   "s": [
+    "avwhere_tesla",
+    "zb_vegas"
+   ],
+   "tags": [
+    "Tesla"
+   ]
+  },
+  {
+   "t": "Tesla in California: the DMV's review of the driverless testing application, with no timeline given.",
+   "s": [
+    "tc_ca",
+    "evxl_ca"
+   ],
+   "tags": [
+    "Tesla"
+   ]
+  },
+  {
+   "t": "EU: the Commission expects its implementing decision on Tesla Assisted Driving around mid-January 2027, then publication and the RDW amendment.",
+   "s": [
+    "dc_eu",
+    "techorg_eu"
+   ],
+   "tags": [
+    "Tesla"
+   ]
+  },
+  {
+   "t": "Rivian: more Point to Point owner reports and the first monthly surveys from early access testers.",
+   "s": [
+    "evxl_riv",
+    "rtrackr"
+   ],
+   "tags": [
+    "Rivian"
+   ]
+  },
+  {
+   "t": "Waymo: a Pennsylvania decision on driverless operation, possibly before the end of December, and any restart of freeway rides.",
+   "s": [
+    "whyy_pa",
+    "evxl_empty"
+   ],
+   "tags": [
+    "Waymo"
+   ]
+  },
+  {
+   "t": "US: whether the president signs the Connected Vehicle Security Act; Korea: track and road tests of FSD on China-made Teslas once documents suffice.",
+   "s": [
+    "wiki_cvsa",
+    "fn_korea",
+    "avwhere"
+   ],
+   "tags": [
+    "Tesla"
+   ]
+  }
+ ],
+ "robotaxi_table": {
+  "columns": [
+   "Operator",
+   "Where",
+   "Driverless status",
+   "Fleet",
+   "This week"
+  ],
+  "rows": [
+   [
+    {
+     "t": "Tesla",
+     "operator_id": "tesla"
+    },
+    {
+     "t": "Robotaxi in eight cities (Austin, Dallas, Fort Worth, Houston, San Antonio, Miami, Orlando, Tampa); Cybercab in Austin, Dallas and Miami; Las Vegas, Jacksonville and Phoenix listed as testing",
+     "s": [
+      "avwhere_tesla",
+      "tc_rr"
+     ]
+    },
+    {
+     "t": "Driverless Model Y and Cybercab in Texas and Florida; riders report Robotaxis avoiding roads of 45 mph and above after the Dec 15 Round Rock crash",
+     "s": [
+      "nata_45",
+      "cbt_rr"
+     ]
+    },
+    {
+     "t": "2,347 on the Texas registry (1,613 Cybercabs, 734 Model Ys) on Dec 18",
+     "s": [
+      "tn_texas",
+      "ev_texas"
+     ]
+    },
+    {
+     "t": "Round Rock crash Dec 15 and Miami Beach Beachwalk incident Dec 16; California driverless testing application confirmed Dec 16; Orlando Robotaxi hub permits; no dates yet for Las Vegas, Jacksonville, Phoenix",
+     "s": [
+      "evxl_rr",
+      "tc_ca",
+      "tn_orl",
+      "avwhere_tesla"
+     ]
+    }
+   ],
+   [
+    {
+     "t": "Waymo",
+     "operator_id": "waymo"
+    },
+    {
+     "t": "15 US cities per Waymo (Dec 1, carried); testing in Philadelphia and New York",
+     "s": [
+      "whyy_pa",
+      "ev_ny"
+     ]
+    },
+    {
+     "t": "Fully driverless, paid; freeway rides still suspended",
+     "s": [
+      "evxl_empty"
+     ]
+    },
+    {
+     "t": "1,608 on the Texas registry on Dec 18 (934 Jaguar I-Paces, 674 Ojais)",
+     "s": [
+      "tn_texas"
+     ]
+    },
+    {
+     "t": "Dallas safety analysis Dec 16; Pennsylvania driverless application reported Dec 18; safety hub at 339.1 million rider-only miles; FIA 5-star rating; 49ers partner",
+     "s": [
+      "dmn_waymo",
+      "whyy_pa",
+      "avwhere"
+     ]
+    }
+   ],
+   [
+    {
+     "t": "Zoox",
+     "operator_id": "zoox"
+    },
+    {
+     "t": "Las Vegas (app and Uber), San Francisco nearly citywide for early riders; Austin, Miami, San Francisco waitlists",
+     "s": [
+      "rr_zoox",
+      "avwhere"
+     ]
+    },
+    {
+     "t": "Driverless, purpose-built; public in Las Vegas",
+     "s": [
+      "zoox_uber"
+     ]
+    },
+    {
+     "t": "85 registered in Texas (Nov 23; carried)",
+     "s": [
+      "evwire_tracker"
+     ]
+    },
+    {
+     "t": "Video showed a Zoox appearing to turn into an East Austin police scene on Dec 20 (KXAN)",
+     "s": [
+      "beloud_zoox"
+     ]
+    }
+   ],
+   [
+    {
+     "t": "Motional",
+     "operator_id": "motional"
+    },
+    {
+     "t": "Las Vegas via Uber (Strip, Downtown, shopping districts)",
+     "s": [
+      "motional"
+     ]
+    },
+    {
+     "t": "Fully driverless since Dec 2; riders opt in, may be matched, can decline",
+     "s": [
+      "elec_motional",
+      "motional"
+     ]
+    },
+    {
+     "t": "Fleet size not published",
+     "s": [
+      "elec_motional"
+     ]
+    },
+    {
+     "t": "No new item found this week"
+    }
+   ],
+   [
+    {
+     "t": "Baidu Apollo Go",
+     "operator_id": "baidu-apollo-go"
+    },
+    {
+     "t": "13 cities open to the public per AVwhere (Dec 21); Dubai expanded to 200 sq km",
+     "s": [
+      "kt_apollo"
+     ]
+    },
+    {
+     "t": "390M+ fully autonomous km cumulative (carried)",
+     "s": [
+      "baidu_q3"
+     ]
+    },
+    {
+     "t": "Not stated"
+    },
+    {
+     "t": "No major new launch found this week; Dubai area reported at 200 sq km after the Dec 4 expansion",
+     "s": [
+      "kt_apollo"
+     ]
+    }
+   ],
+   [
+    {
+     "t": "Pony.ai",
+     "operator_id": "pony-ai"
+    },
+    {
+     "t": "China tier-one cities; Zagreb with Verne; new cities named: Changsha, Hangzhou, Chongqing, Hengqin",
+     "s": [
+      "pony_q3",
+      "avwhere"
+     ]
+    },
+    {
+     "t": "Gen-7 fully driverless commercial in China; Zagreb invited riders driverless, paid rides with an operator",
+     "s": [
+      "aw_pony"
+     ]
+    },
+    {
+     "t": "2,768 (Sep 30); target 3,500 by year end (carried)",
+     "s": [
+      "pony_q3"
+     ]
+    },
+    {
+     "t": "Zagreb driverless rides widened from the 22 km airport route to 100+ km of city roads Dec 18",
+     "s": [
+      "aw_pony",
+      "avwhere"
+     ]
+    }
+   ],
+   [
+    {
+     "t": "WeRide",
+     "operator_id": "weride"
+    },
+    {
+     "t": "China plus overseas markets incl. Singapore, Spain, France; right-hand-drive GXR for Singapore and Hong Kong",
+     "s": [
+      "weride_q3",
+      "ev_weride"
+     ]
+    },
+    {
+     "t": "Guangzhou robotaxi operations at positive unit economics (carried)",
+     "s": [
+      "weride_q3"
+     ]
+    },
+    {
+     "t": "Expects 200 to 300 right-hand-drive robotaxis in 2027 (company)",
+     "s": [
+      "ev_weride"
+     ]
+    },
+    {
+     "t": "First factory-built right-hand-drive GXR off the line Dec 18; France shuttle in daily passenger service",
+     "s": [
+      "ev_weride",
+      "avwhere"
+     ]
+    }
+   ],
+   [
+    {
+     "t": "Momenta + Mercedes-Benz (LUMO)",
+     "operator_id": "momenta"
+    },
+    {
+     "t": "Abu Dhabi, starting on Yas Island",
+     "s": [
+      "arabian_mb"
+     ]
+    },
+    {
+     "t": "Pilot with a safety driver; paid rides planned for the first half of 2027",
+     "s": [
+      "arabian_mb",
+      "momenta_mb"
+     ]
+    },
+    {
+     "t": "Fleet size not disclosed",
+     "s": [
+      "arabian_mb"
+     ]
+    },
+    {
+     "t": "No new item found this week"
+    }
+   ]
+  ]
+ },
+ "adas_table": {
+  "columns": [
+   "System",
+   "What it does today",
+   "Next step"
+  ],
+  "rows": [
+   [
+    {
+     "t": "Tesla FSD (Supervised) v15.1.3 / v14.3.13",
+     "operator_id": "tesla"
+    },
+    {
+     "t": "v15.1.3 (2026.44.25.8) on 8.4% and v15.1.2 (2026.44.25.7) on 17.3% of Teslascope-tracked cars on Dec 21; AI4 Model 3, Model Y and Cybertruck; tap-to-drive not included",
+     "s": [
+      "scope_sw",
+      "evxl_1513",
+      "nata_1511"
+     ]
+    },
+    {
+     "t": "EU Commission decision expected around mid-January 2027; Model S and X v15 hinted before Christmas; Korea to test FSD on China-made cars",
+     "s": [
+      "dc_eu",
+      "nata_sx",
+      "fn_korea"
+     ]
+    }
+   ],
+   [
+    {
+     "t": "GM Super Cruise",
+     "operator_id": "gm"
+    },
+    {
+     "t": "Hands-free on mapped highways; about 750,000 enabled vehicles in North America (Nov 9 report, carried)",
+     "s": [
+      "sc_eu"
+     ]
+    },
+    {
+     "t": "Eyes-off targeted for 2028; Cruise agreed to a $70 million settlement with GM investors (Dec 16)",
+     "s": [
+      "gm_eyesoff",
+      "ev_cruise"
+     ]
+    }
+   ],
+   [
+    {
+     "t": "Ford BlueCruise / Latitude AI (Fathom)",
+     "operator_id": "ford"
+    },
+    {
+     "t": "Current BlueCruise hands-free; new system standard on every Fathom (carried)",
+     "s": [
+      "tc_fathom"
+     ]
+    },
+    {
+     "t": "Fathom in 2027 from $28,350; eyes-off planned for 2028",
+     "s": [
+      "tc_fathom",
+      "fortune_fathom"
+     ]
+    }
+   ],
+   [
+    {
+     "t": "Rivian Point to Point",
+     "operator_id": "rivian"
+    },
+    {
+     "t": "Rolling out since Dec 16 to a small group of Autonomy Early Access owners in California and Florida; Autonomy+ $2,500 or $49.99 a month",
+     "s": [
+      "evxl_riv",
+      "rtrackr"
+     ]
+    },
+    {
+     "t": "All enrolled participants in early 2027; full rollout by mid-2027 incl. Canada; D2 robotaxi for Uber in 2028 keeps a steering wheel",
+     "s": [
+      "rivian_qa",
+      "evxl_riv",
+      "evxl_d2"
+     ]
+    }
+   ],
+   [
+    {
+     "t": "Mercedes MB.Drive Assist Pro",
+     "operator_id": "mercedes-benz"
+    },
+    {
+     "t": "Point-to-point L2; invite-only early access for select California owners from December 2026 (carried)",
+     "s": [
+      "mb_usa"
+     ]
+    },
+    {
+     "t": "Nationwide US rollout from 2027; Abu Dhabi robolimousine with Momenta, paid rides first half 2027",
+     "s": [
+      "mb_usa",
+      "momenta_mb"
+     ]
+    }
+   ],
+   [
+    {
+     "t": "BMW",
+     "operator_id": "bmw"
+    },
+    {
+     "t": "Motorway Assistant hands-off up to 130 km/h; 21 countries by year end (carried)",
+     "s": [
+      "bmw_ma"
+     ]
+    },
+    {
+     "t": "City Assistant and Neue Klasse features by OTA (company, carried)",
+     "s": [
+      "bmw_ma"
+     ]
+    }
+   ],
+   [
+    {
+     "t": "Huawei ADS and Xingchi",
+     "operator_id": "huawei"
+    },
+    {
+     "t": "Xingchi mass-market L2 brand launched Nov 26 (carried); Qiankun ADS aimed at higher-level autonomy",
+     "s": [
+      "cnev_xingchi",
+      "huawei_xc"
+     ]
+    },
+    {
+     "t": "More than 10 Xingchi models in 2027; China L3 and L4 standard effective July 1, 2027",
+     "s": [
+      "cnev_xingchi"
+     ]
+    }
+   ],
+   [
+    {
+     "t": "BYD God's Eye",
+     "operator_id": "byd"
+    },
+    {
+     "t": "More than 4.41 million BYD cars with assisted driving on the road (Dec 15); software standard with no fees",
+     "s": [
+      "cnc_byd",
+      "gasgoo_byd"
+     ]
+    },
+    {
+     "t": "L3 test permit for up to 120 km/h; limited-scenario L3 mass production possibly 2028 (company, October)",
+     "s": [
+      "ev_nio"
+     ]
+    }
+   ],
+   [
+    {
+     "t": "Li Auto",
+     "operator_id": "li-auto"
+    },
+    {
+     "t": "OTA 9.2 (Nov 6, carried); OTA 9.3 reported for year end",
+     "s": [
+      "li93"
+     ]
+    },
+    {
+     "t": "Will not charge separately for driver assistance while it stays level 2 (Dec 8, carried)",
+     "s": [
+      "ev_cnfees"
+     ]
+    }
+   ],
+   [
+    {
+     "t": "NIO NWM 3.0",
+     "operator_id": "nio"
+    },
+    {
+     "t": "ES9 won Level 3 road-test permits in Shanghai and Hefei, up to 120 km/h (Dec 15)",
+     "s": [
+      "ev_nio"
+     ]
+    },
+    {
+     "t": "Production rollout once regulations allow and product approval is secured; no timeline",
+     "s": [
+      "ev_nio"
+     ]
+    }
+   ],
+   [
+    {
+     "t": "Wayve (supplier L2++)",
+     "operator_id": "wayve"
+    },
+    {
+     "t": "Supervised rides on Uber in London; point-to-point assist expected in customer cars in Q1 2028, per a Wayve employee",
+     "s": [
+      "evxl_wayve",
+      "avwhere"
+     ]
+    },
+    {
+     "t": "First cars sold with the Wayve AI Driver from early 2028; Tokyo robotaxi planned with Nissan and Uber",
+     "s": [
+      "avwhere",
+      "evxl_wayve"
+     ]
+    }
+   ]
+  ]
+ },
+ "deep": [
+  {
+   "h": "Tesla FSD & Robotaxi",
+   "tags": [
+    "Tesla"
+   ],
+   "items": [
+    {
+     "t": "FSD v15.1.2 and v15.1.3. Tesla started shipping FSD (Supervised) v15.1.2 in software 2026.44.25.7 on the evening of Dec 14, about a day after v15.1.1, and EVXL and GetTesla say its notes are unchanged apart from a label. v15.1.3 followed in 2026.44.25.8 on Dec 17. EVXL reports the change Tesla pointed to is snow: Santa Mode now paints Reality View roads, curbs and trees white. Teslascope lists the same FSD text for v15.1.2 and v15.1.3, ending with Home Garage in Arrival Options. An owner account reported a car on v15.1.2 running at 90 mph on an 80 mph road, which Sawyer Merritt read as a higher Mad Max top speed; Tesla's notes do not list it.",
+     "s": [
+      "evxl_1512",
+      "gt_1512",
+      "evxl_1513",
+      "scope_258",
+      "tn_1512"
+     ],
+     "tags": [
+      "Tesla"
+     ]
+    },
+    {
+     "t": "Rollout scale. When we checked Teslascope on Dec 21, its active updates list showed 2026.44.25.7 (v15.1.2) on 17.3% and 2026.44.25.8 (v15.1.3) on 8.4% of its tracked fleet; the v15.1.1 build was under 1% on Dec 14. Teslascope recorded 767 installs of 2026.44.25.7, 100 of them Cybertrucks, and 261 of 2026.44.25.8, 81 of them Cybertrucks. Its Cybertruck history shows trucks moving from 2026.44.25.7 to 2026.44.25.8 on the evening of Dec 20 and early Dec 21. Teslascope is a user-contributed sample, so these shares are not Tesla's fleet.",
+     "s": [
+      "scope_sw",
+      "scope_257",
+      "scope_258",
+      "scope_ct"
+     ],
+     "tags": [
+      "Tesla"
+     ]
+    },
+    {
+     "t": "Tap-to-drive and Model S and X. Not a Tesla App said on Dec 14 that point-to-drive, which Musk said would let you tap anywhere in Reality View to have the car drive there, is not included in v15.1, and we found no later build that adds it. Model S and X have missed v15 and the Holiday Update so far; on Dec 17 Tesla UI engineer Evan replied to owners with a code read as S/X v15 before Christmas, per Not a Tesla App. On Dec 17 Musk said Tesla will change FSD trials so they start on the latest version, after an owner's father began a trial on old FSD v12.",
+     "s": [
+      "nata_1511",
+      "nata_tap",
+      "nata_sx",
+      "nata_trials"
+     ],
+     "tags": [
+      "Tesla"
+     ]
+    },
+    {
+     "t": "Round Rock crash. On Dec 15 a Cybercab traveling without passengers hit a barrier on westbound Ranch to Market Road 620 in Round Rock. Round Rock police said the preliminary investigation indicated the Cybercab took evasive action to avoid a possible collision, issued no citations and asked Tesla for video. Electrek reported it hit a guardrail end cap where a 45 mph three-lane road splits. NHTSA said it is aware and in contact with Tesla but has not opened a formal investigation. TechCrunch reported Robotaxi Tracker showed no Cybercab activity in Round Rock afterward.",
+     "s": [
+      "tc_rr",
+      "evxl_rr",
+      "cbt_rr"
+     ],
+     "tags": [
+      "Tesla"
+     ]
+    },
+    {
+     "t": "Service restrictions. The day after, riders found Round Rock and Pflugerville marked service blocked. Not a Tesla App reported on Dec 17 that Robotaxis appear to have stopped using roads with limits of 45 mph or higher, which splits Austin from Round Rock, and that riders say Houston is affected and waits rose. CybercabTrackr relayed an Austin rider on Dec 20 saying rides still avoid roads above 45 mph, and a San Antonio rider saying rides avoid major roads. These are rider reports; Tesla has not announced any road or speed limit.",
+     "s": [
+      "nata_45",
+      "evxl_rr",
+      "cbt_rr"
+     ],
+     "tags": [
+      "Tesla"
+     ]
+    },
+    {
+     "t": "Miami Beach. Around 10 AM on Dec 16, a Cybercab left the road and drove along the Beachwalk near Ocean Drive, NBC 6 South Florida reported. A cyclist stopped in front of it and called police, and officers disabled the car. Miami Beach police said no one was hurt and asked Tesla to geofence the area out. One rider posted that Miami Beach was briefly blocked in the app and reopened that afternoon.",
+     "s": [
+      "evxl_rr"
+     ],
+     "tags": [
+      "Tesla"
+     ]
+    },
+    {
+     "t": "Personal Cybercabs. Invited buyers saw the Cybercab in their Tesla apps from Dec 11 with a note that Tesla will contact them to prepare for delivery; one purchase agreement is dated Dec 15. On Dec 21 BASENOR reported Austin buyer Matt Holm received wiring instructions that day and expects delivery within 24 to 48 hours, while saying nothing is for sure. Tesla app 4.64.0 adds owner controls: an Upon Exit choice to find parking, go home, circle nearby or stay parked, a Pick Me Up summon, self-driving to service, and Bluetooth manual controls usable only from inside. Not a Tesla App notes deliveries are expected this month, with less than two weeks left in the year.",
+     "s": [
+      "dtc_cc",
+      "basenor_cc",
+      "nata_app"
+     ],
+     "tags": [
+      "Tesla"
+     ]
+    },
+    {
+     "t": "Fleet, permits and hubs. EV downloaded the Texas DMV list on Dec 18 and counted 2,347 vehicles under Tesla Robotaxi LLC, 1,613 Cybercabs and 734 Model Ys, against 1,608 for Waymo, so the Cybercabs alone were five ahead; the list does not show how many carry riders. Tesla applied to the California DMV for a driverless testing permit, confirmed Dec 16; paid driverless rides would also need a DMV deployment permit and a CPUC permit. Orlando issued permits for an 87,978 square foot Tesla Robotaxi hub, with about $3.56 million in estimated work, per Tesla North. AVwhere lists Las Vegas, Jacksonville and Phoenix as testing with no public rides.",
+     "s": [
+      "ev_texas",
+      "tn_texas",
+      "tc_ca",
+      "evxl_ca",
+      "tn_orl",
+      "avwhere_tesla"
+     ],
+     "tags": [
+      "Tesla",
+      "Waymo"
+     ]
+    },
+    {
+     "t": "Las Vegas clock. ZEITBLATT reported that Tesla's Nevada approval for up to 5,000 driverless cars in Clark County requires operations to begin within 120 days of the Aug 20 issuance, putting a deadline at Dec 18, though it cautioned the formal issuance could be later. As of Dec 17 no member of the public could hail a Tesla in Nevada. We found no report of a Las Vegas launch or an extension request afterward, and AVwhere still lists Las Vegas as testing on Dec 21.",
+     "s": [
+      "zb_vegas",
+      "avwhere_tesla",
+      "rtr_vegas"
+     ],
+     "tags": [
+      "Tesla"
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Robotaxi & L4 (beyond Tesla)",
+   "tags": [
+    "Waymo",
+    "Zoox",
+    "Rivian"
+   ],
+   "items": [
+    {
+     "t": "Waymo safety data. Waymo released its first Dallas safety analysis on Dec 16, covering more than 3.5 million driverless miles since February through September. It reports an 82.7% reduction in injury-reported collisions and a 76.8% reduction in airbag-deployment collisions against human-driver benchmarks, with two injury-reported collisions, per the Dallas Morning News. AVwhere notes Waymo's safety hub now counts 339.1 million rider-only miles through September 2026 across 11 metros, with 84% fewer injury crashes, and that Waymo earned a 5-star FIA Road Safety Index rating with a 150 out of 150 score.",
+     "s": [
+      "dmn_waymo",
+      "avwhere"
+     ],
+     "tags": [
+      "Waymo"
+     ]
+    },
+    {
+     "t": "Waymo efficiency. EVXL, citing Waymo's quarterly report to the California PUC, says 49.2% of Waymo's 13.12 million California miles in September had no passenger, up from 40.7% in April, even as September was its busiest California month of 2026 with 1,528,823 trips. The figures predate the Nov 11 freeway restriction, and Waymo has not announced a restart.",
+     "s": [
+      "evxl_empty"
+     ],
+     "tags": [
+      "Waymo"
+     ]
+    },
+    {
+     "t": "Waymo expansion and politics. WHYY reported on Dec 18 that Waymo asked PennDOT for a certificate to drive in Pennsylvania with no operator aboard, citing a source; state approval could come later this month and driverless cars early next year. On Dec 18 New York City Mayor Zohran Mamdani launched the Driver's SEAT Task Force, chaired by the Taxi and Limousine Commission, to study robotaxis before the city decides whether to allow them; hearings start in the Bronx in March. The same day, the New York Times reported Waymo is urging state leaders to revive a plan for driverless for-hire vehicles outside New York City.",
+     "s": [
+      "whyy_pa",
+      "nyc_tf",
+      "ev_ny",
+      "avwhere"
+     ],
+     "tags": [
+      "Waymo"
+     ]
+    },
+    {
+     "t": "Zoox. KXAN video showed a Zoox autonomous vehicle appearing to turn into an active police scene in East Austin on Dec 20, where authorities said an unhoused person had died; officials gave no further details. AVwhere lists Zoox as public only in Las Vegas, with waitlists in Austin, Miami and San Francisco.",
+     "s": [
+      "beloud_zoox",
+      "avwhere"
+     ],
+     "tags": [
+      "Zoox"
+     ]
+    },
+    {
+     "t": "Rivian D2. Rivian autonomy chief James Philbin told InsideEVs, in an interview published Dec 19, that the D2 robotaxi for Uber keeps a steering wheel partly because Uber asked for one and so a person can move it after a problem such as a flat tire. The D2 carries four RAP1 chips, double the R2, and is due in San Francisco and Miami in 2028. InsideEVs reports Uber expects to buy 10,000 in a first phase, with an option on 40,000 more.",
+     "s": [
+      "evxl_d2",
+      "avwhere"
+     ],
+     "tags": [
+      "Rivian",
+      "Uber"
+     ]
+    },
+    {
+     "t": "Smaller moves. Avride said its employees are now taking fully driverless test rides in Austin, and it expects driverless testing with Uber in Dallas soon. Nuro told FOX5 Las Vegas it plans public rides in the Bay Area in 2027, then Houston. RideFlux opened Seoul's first robotaxi with an empty driver's seat to the public in Sangam on Dec 15, with a safety operator in the passenger seat.",
+     "s": [
+      "avwhere"
+     ],
+     "tags": [
+      "Avride",
+      "Nuro",
+      "RideFlux"
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Consumer ADAS / L2+",
+   "tags": [
+    "Rivian",
+    "Wayve"
+   ],
+   "items": [
+    {
+     "t": "Rivian Point to Point. Rivian started rolling it out on Dec 16 with software 2026.46 to select Autonomy Early Access participants. Installing the update does not switch it on; Rivian enables it vehicle by vehicle and emails the owner. It handles traffic lights, stop signs and intersections, and is not for wet, snowy, slippery or unpaved roads or towing. Castillo's first drive needed three takeovers and showed quirks such as holding 25 mph in a 40 zone. Rivian's guide says enrolled participants all get it in early 2027, and Rivian expects a full rollout by mid-2027 in the US and Canada.",
+     "s": [
+      "evxl_riv",
+      "rtrackr",
+      "rivian_qa"
+     ],
+     "tags": [
+      "Rivian"
+     ]
+    },
+    {
+     "t": "Rivian versus Tesla. EVXL notes InsideEVs calls Rivian and Mercedes-Benz the only automakers rolling out an FSD rival to customers in the US, and that Rivian still sells Autonomy+ outright while Tesla has sold FSD only as a subscription since February. Dirty Tesla, after a staff ride, placed Point to Point between FSD V12 and V13.",
+     "s": [
+      "evxl_riv"
+     ],
+     "tags": [
+      "Rivian",
+      "Mercedes",
+      "Tesla"
+     ]
+    },
+    {
+     "t": "Wayve. A Wayve employee told Out of Spec Reviews, in a video posted Dec 15, that its point-to-point system should reach customer cars in the first quarter of 2028. The hosts called the ride smooth, with one takeover after a system health warning. Wayve's year-end post says the first cars sold with its AI Driver go on sale from early 2028 and points to planned Tokyo robotaxi service. AFP reports 15 Wayve cars with supervisors give rides on Uber in London, and cab drivers want limits.",
+     "s": [
+      "evxl_wayve",
+      "avwhere"
+     ],
+     "tags": [
+      "Wayve",
+      "Uber"
+     ]
+    },
+    {
+     "t": "Mercedes and BMW. No new Mercedes MB.Drive Assist Pro or BMW launch was found in the window; their earlier status is carried in the table.",
+     "s": [
+      "mb_usa",
+      "bmw_ma"
+     ],
+     "tags": [
+      "Mercedes",
+      "BMW"
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Chips & compute",
+   "tags": [
+    "Qualcomm",
+    "NVIDIA"
+   ],
+   "items": [
+    {
+     "t": "Qualcomm and aiMotive. On Dec 15 Qualcomm Technologies closed its acquisition of aiMotive from Stellantis, adding the Hungarian firm's automated driving and parking software, simulation and data tools to Snapdragon Ride. Terms were not disclosed. Stellantis will keep using aiMotive tools and deploy Qualcomm cockpit and driver assistance systems.",
+     "s": [
+      "aw_qcom"
+     ],
+     "tags": [
+      "Qualcomm",
+      "Stellantis"
+     ]
+    },
+    {
+     "t": "NVIDIA and HERE. On Dec 16 HERE Technologies and NVIDIA expanded their collaboration on a pre-integrated package combining HERE's live map and navigation with the NVIDIA Alpamayo stack on Hyperion, for ADAS and automated driving. They plan to show it at CES 2027 and named no automaker customers.",
+     "s": [
+      "sdn_here"
+     ],
+     "tags": [
+      "NVIDIA"
+     ]
+    },
+    {
+     "t": "Rivian chips. Philbin said the D2 robotaxi uses four RAP1 chips, and Rivian says RAP1 is in volume manufacturing. Mobileye posted a SuperVision demo of an unprotected left turn in Denver; no new Mobileye product launch was found in the window.",
+     "s": [
+      "evxl_d2",
+      "avwhere"
+     ],
+     "tags": [
+      "Rivian",
+      "Mobileye"
+     ]
+    }
+   ]
+  },
+  {
+   "h": "China & global robotaxi",
+   "tags": [
+    "Pony.ai",
+    "WeRide",
+    "BYD",
+    "NIO"
+   ],
+   "items": [
+    {
+     "t": "Pony.ai and Verne. On Dec 18 Pony.ai and Verne widened fully driverless rides for invited passengers in Zagreb from the 22 km airport route to more than 100 km of roads in central districts. A separate paid service still runs with a trained operator, and the partners plan paid public driverless rides by mid-2027. Pony.ai also named Changsha, Hangzhou, Chongqing and Hengqin as new robotaxi cities.",
+     "s": [
+      "aw_pony",
+      "avwhere"
+     ],
+     "tags": [
+      "Pony.ai"
+     ]
+    },
+    {
+     "t": "WeRide. On Dec 18 WeRide said the first factory-built right-hand-drive GXR robotaxi, developed with Geely Farizon, has come off the line, for Singapore and Hong Kong first, with 200 to 300 expected on the road in 2027. WeRide also said its shuttle in Châteauroux, France, has begun daily passenger service.",
+     "s": [
+      "ev_weride",
+      "avwhere"
+     ],
+     "tags": [
+      "WeRide"
+     ]
+    },
+    {
+     "t": "Geely and CaoCao. Geely and Qianli Technology said on Dec 15 that cars running Qianli's Level 4 system are testing on public roads with nobody in the driver's seat, with hundreds of cars in several unnamed cities. CaoCao began closed-road robotaxi tests in Abu Dhabi.",
+     "s": [
+      "avwhere",
+      "cnc_geely"
+     ],
+     "tags": [
+      "Geely",
+      "CaoCao"
+     ]
+    },
+    {
+     "t": "BYD and NIO. BYD said on Dec 15 that more than 4.41 million of its cars with assisted driving are on the road, and its God's Eye system generates more than 270 million kilometres of data a day; assisted-driving cars were about 68% of BYD's domestic sales in November, down from about 89% a year earlier. NIO said its ES9 won permits to road test Level 3 in Shanghai and Hefei at up to 120 km/h; the permits allow testing only.",
+     "s": [
+      "cnc_byd",
+      "ev_nio"
+     ],
+     "tags": [
+      "BYD",
+      "NIO"
+     ]
+    },
+    {
+     "t": "XPeng and Baidu. XPeng posted video of overseas guests riding YOYO robotaxis in Guangzhou on Dec 17; AVwhere says XPeng still has no service open to the public and its rides are invite-only with a safety supervisor. Baidu's Apollo Go hosted the British ambassador to China for a driverless ride; we found no new Apollo Go launch in the window.",
+     "s": [
+      "avwhere",
+      "avwhere_xp"
+     ],
+     "tags": [
+      "XPeng",
+      "Baidu"
+     ]
+    },
+    {
+     "t": "Tesla abroad. Tesla listed Chile, Colombia, Uruguay and Argentina as FSD markets, and Tesla North reported on Dec 14 that build 2026.46.3.2 carrying FSD (Supervised) had started appearing. In Korea, the transport ministry said on Dec 16 that FSD on China-made Teslas will be tested on tracks and public roads once Tesla submits enough material; Tesla applied on Oct 22.",
+     "s": [
+      "tn_sa2",
+      "fn_korea",
+      "avwhere"
+     ],
+     "tags": [
+      "Tesla"
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Regulation & safety",
+   "tags": [
+    "Tesla",
+    "Waymo"
+   ],
+   "items": [
+    {
+     "t": "EU vote. The committee vote on Dec 15 ended 22 in favour, none against and one abstention, per a Commission official; the FSD Europe Tracker says Romania confirmed it was the abstention. Germany voted in favour, citing its compromise on speed tolerance and naming. The RDW says the system is approved for use throughout the EU, but lists the remaining steps: translation and publication of the legal act, amendment of the type approval, then Tesla's software rollout. The Commission expects its decision around mid-January 2027.",
+     "s": [
+      "techorg_eu",
+      "dc_eu",
+      "fsdeu",
+      "elec_eu"
+     ],
+     "tags": [
+      "Tesla"
+     ]
+    },
+    {
+     "t": "EU caveats. The approval covers HW4 (AI4) and newer cars, so HW3 owners in Europe are left out. The BBC reports the European Transport Safety Council warned that all EU road users are being opted into an experiment, and Tesla said the vote is a positive step toward a UK release without a date. Traffic rules stay national, and in countries that require hands on the wheel the system can be sold but effectively not used.",
+     "s": [
+      "elec_eu",
+      "bbc_eu",
+      "dc_eu"
+     ],
+     "tags": [
+      "Tesla"
+     ]
+    },
+    {
+     "t": "Chinese vehicle ban. The Senate passed the Connected Vehicle Security Act by unanimous consent on Dec 16, and the House agreed to the Senate amendment 405 to 7 on Dec 17, sending the bill to the president. It would ban vehicles, hardware and software tied to China, Russia, Iran and North Korea.",
+     "s": [
+      "wiki_cvsa"
+     ],
+     "tags": [
+      "Tesla",
+      "Waymo"
+     ]
+    },
+    {
+     "t": "Other regulators. The DC Council gave final approval on Dec 15 to a ride-hail overhaul that leaves room for robotaxis later but does not allow them. Japan's transport ministry set a self-driving action plan on Dec 17 targeting 10,000 commercial self-driving vehicles by fiscal 2030, and Korea set out plans for 3,000 test cars in 2027 and robotaxi service from 2028.",
+     "s": [
+      "avwhere"
+     ],
+     "tags": [
+      "Waymo",
+      "Zoox"
+     ]
+    },
+    {
+     "t": "Cruise settlement. GM's former robotaxi unit Cruise agreed to pay $70 million to settle a proposed class action by GM shareholders who accused it of misleading them about how close its robotaxis were to commercial service; the settlement needs court approval, and GM itself was dismissed from the case.",
+     "s": [
+      "ev_cruise"
+     ],
+     "tags": [
+      "GM",
+      "Cruise"
+     ]
+    }
+   ]
+  },
+  {
+   "h": "SDV & OTA",
+   "tags": [
+    "Tesla"
+   ],
+   "items": [
+    {
+     "t": "Holiday Update branch. The base Holiday Update build 2026.44.25, without v15, is going to HW3 cars and HW4 cars without FSD; EVXL reported on Dec 15 that TeslaFi put it at 11.7% of the tracked fleet that morning. On Dec 21 Teslascope showed 2026.44.25 at 11.3% and listed newer builds 2026.44.25.1 and 2026.44.25.2 with FSD v14.3.13.",
+     "s": [
+      "evxl_1512",
+      "scope_sw"
+     ],
+     "tags": [
+      "Tesla"
+     ]
+    },
+    {
+     "t": "Tesla app. App version 4.64.0 adds Cybercab owner controls and brings over Robotaxi app features such as Hey Grok and accent lighting. Not a Tesla App says Summon is unchanged for Model S, 3, X, Y and Cybertruck, but shared code hints other Teslas could get the new parking features later.",
+     "s": [
+      "nata_app"
+     ],
+     "tags": [
+      "Tesla"
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Funding & deals",
+   "tags": [
+    "Qualcomm",
+    "Rivian",
+    "Uber"
+   ],
+   "items": [
+    {
+     "t": "Qualcomm buys aiMotive. Qualcomm completed the purchase from Stellantis on Dec 15, terms undisclosed.",
+     "s": [
+      "aw_qcom"
+     ],
+     "tags": [
+      "Qualcomm",
+      "Stellantis"
+     ]
+    },
+    {
+     "t": "Uber and Rivian. InsideEVs reports Uber expects to buy 10,000 D2 vehicles in a first phase, with an option on 40,000 more, under the deal worth up to $1.25 billion.",
+     "s": [
+      "evxl_d2"
+     ],
+     "tags": [
+      "Rivian",
+      "Uber"
+     ]
+    }
+   ]
+  }
+ ],
+ "before": [
+  {
+   "t": "FSD v15.1.1 (2026.44.25.6) began reaching AI4 cars, including Cybertrucks, on Dec 13, under 1% of Teslascope's fleet on Dec 14.",
+   "s": [
+    "scope_2556",
+    "scope_sw3"
+   ],
+   "tags": [
+    "Tesla"
+   ]
+  },
+  {
+   "t": "Cybercab rides opened in Miami on Dec 10 at $5 a ride.",
+   "s": [
+    "x_robotaxi_open",
+    "x_robotaxi_5"
+   ],
+   "tags": [
+    "Tesla"
+   ]
+  },
+  {
+   "t": "At its Dec 9 Autonomy and AI Day, Rivian said Point to Point would start rolling out to early access customers the next week.",
+   "s": [
+    "rivian_story"
+   ],
+   "tags": [
+    "Rivian"
+   ]
+  },
+  {
+   "t": "The House passed the Connected Vehicle Security Act by voice vote on Dec 9.",
+   "s": [
+    "cnbc_cvsa",
+    "evxl_cvsa"
+   ],
+   "tags": [
+    "Waymo"
+   ]
+  },
+  {
+   "t": "Waymo paused freeway rides nationwide after the California DMV restriction of Nov 11.",
+   "s": [
+    "annenberg",
+    "evxl_empty"
+   ],
+   "tags": [
+    "Waymo"
+   ]
+  }
+ ],
+ "analysis": [
+  "The biggest story is regulatory: EU members voted 22 to 0, with one abstention, to let Tesla Assisted Driving go EU-wide. It is a clear win after months of doubt, but owners in Germany, France and Spain still wait for the Commission decision expected around mid-January 2027.",
+  "For your truck, v15 kept moving. v15.1.2 and v15.1.3 followed within days, Cybertrucks were updating to 2026.44.25.8 on Dec 20 and 21, and Teslascope put the two builds at 17.3% and 8.4% of its tracked fleet. The notes did not change, and tap-to-drive still has not shipped.",
+  "Tesla's Robotaxi week was mixed. Its Cybercabs alone passed Waymo's whole Texas registry count, and personal deliveries look close, but the Round Rock crash and the Miami Beach boardwalk drive were followed by rider-reported limits on faster roads, and Las Vegas, Jacksonville and Phoenix still have no dates.",
+  "Rivian delivered on its date: Point to Point reached early access owners on Dec 16. The first owner drive was smooth but needed three takeovers, so FSD remains the only widely shipped supervised system that drives city streets, while Rivian's broad rollout is mid-2027.",
+  "Competitors kept building scale and evidence: Waymo published Dallas safety numbers and applied for driverless operation in Pennsylvania, Pony.ai widened Zagreb, WeRide built right-hand-drive robotaxis, and Qualcomm bought aiMotive. New York shows the other side, with the city still deciding whether robotaxis are allowed at all."
+ ]
+}
