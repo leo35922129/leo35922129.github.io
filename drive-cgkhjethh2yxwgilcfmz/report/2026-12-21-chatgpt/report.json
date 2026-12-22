@@ -1,0 +1,56 @@
+{
+  "date": "2026-12-21",
+  "window": "Dec 15 – Dec 21, 2026",
+  "title": "Automotive UX Weekly Brief",
+  "source": "chatgpt",
+  "source_label": "ChatGPT · Automotive UX Weekly Brief",
+  "lead": "AI is moving from the screen into the physical vehicle. This week's most consequential development is the convergence of conversational AI, environmental perception, vehicle controls and physical actuation. Bosch, Microsoft and Valeo are previewing technologies that move beyond the traditional definition of an automotive assistant. Instead of merely answering questions or controlling infotainment, AI could initiate parking maneuvers, interpret environmental conditions and respond to events around an unoccupied vehicle. This is particularly relevant to the relationship between OnStar AI, Super Cruise and future SDV architecture. Bosch + Microsoft: Voice to Motion; Valeo introduces an agentic vehicle concept; Tesla advances its California Robotaxi ambitions; and Kia connects modular vehicles, robotics and AI. The central design question this week: How should customers interact with intelligence that can physically change the vehicle and its environment?",
+  "src": {
+    "globenewswire_bosch": [
+      "GlobeNewswire, Dec 17",
+      "https://www.globenewswire.com/news-release/2026/12/17/3423431/0/en/from-voice-to-motion-bosch-and-microsoft-expand-collaboration-to-bring-ai-deeper-into-the-vehicle.html"
+    ],
+    "valeo_ces": [
+      "Valeo, Dec 16",
+      "https://www.valeo.com/en/valeo-at-ces-2027-inventing-tomorrows-technologies/"
+    ],
+    "reuters_tesla_ca": [
+      "Reuters, Dec 16",
+      "https://www.reuters.com/business/autos-transportation/tesla-seeks-driverless-vehicle-testing-permit-california-bloomberg-news-reports-2026-12-16/"
+    ],
+    "kia_ces": [
+      "Kia, Dec 21",
+      "https://worldwide.kia.com/en/newsroom/view/?id=161991"
+    ],
+    "sonatus_qualcomm": [
+      "Sonatus",
+      "https://www.sonatus.com/company/press-release/sonatus-collaborates-with-qualcomm-on-new-categories-of-in-vehicle-ai-use-cases-on-the-snapdragon-cockpit-elite-platform/"
+    ],
+    "iso": [
+      "ISO Standards",
+      "https://www.iso.org/standards.html"
+    ],
+    "sae": [
+      "SAE International",
+      "https://www.sae.org/standards"
+    ],
+    "nhtsa": [
+      "NHTSA",
+      "https://www.nhtsa.gov/technology-innovation/automated-vehicles-safety"
+    ]
+  },
+  "audio": {
+    "summary": {
+      "file": "summary.mp3",
+      "duration_s": 239.928,
+      "label": "3:59",
+      "title": "3-min summary"
+    },
+    "deep": {
+      "file": "deep-dive.mp3",
+      "duration_s": 1447.488,
+      "label": "24:07",
+      "title": "Deep dive"
+    }
+  }
+}

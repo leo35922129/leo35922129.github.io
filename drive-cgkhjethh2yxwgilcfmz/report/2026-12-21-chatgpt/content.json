@@ -1,0 +1,413 @@
+{
+  "headlines": [
+    {
+      "h": "Bosch + Microsoft: Voice to Motion",
+      "t": "Conversational AI connects environmental perception, vehicle functions and automated parking through a hybrid local-cloud architecture (GlobeNewswire). This is my highest-priority benchmark for you this week. Bosch and Microsoft announced an expanded collaboration around Bosch's Ally.Cockpit platform. Their most compelling example is a driver saying: \"Park behind the red SUV.\" Rather than requiring the customer to select a detected parking space through a graphical interface, the proposed assistant interprets the request, connects it with environmental perception and initiates an appropriate automated parking workflow. The companies also envision parking behavior adapting to individual preferences, such as leaving additional space around the vehicle. The technology will be demonstrated at CES on January 6–9, 2027. It is not yet a verified mass-production capability.",
+      "why": "The AI should interpret the intention, but safety-critical systems must retain independent control over whether and how an action can be executed. Strategic takeaway: OnStar AI and Super Cruise should potentially share an experience orchestration layer without allowing conversational AI to bypass validated driving controls.",
+      "s": [
+        "globenewswire_bosch"
+      ],
+      "tags": [
+        "Bosch"
+      ]
+    },
+    {
+      "h": "Valeo introduces an agentic vehicle concept",
+      "t": "A parked vehicle that interprets unexpected situations involving occupants, pets, security and its surrounding environment (Valeo). Valeo announced that it will unveil Valeo Agentics at CES 2027. The concept combines sensing, computing, embedded AI and cloud intelligence to interpret situations that are not limited to predefined scenarios. Its announced demonstration scenarios include a child or pet left inside the cabin, smoke detection, a cyclist falling near the vehicle and attempted vandalism.",
+      "why": "The larger opportunity is to redefine the vehicle as an intelligent physical space that remains useful when stationary. Strategic takeaway: Stationary intelligence should be evaluated as a foundational SDV capability, not simply a collection of entertainment and comfort modes.",
+      "s": [
+        "valeo_ces"
+      ],
+      "tags": [
+        "Valeo"
+      ]
+    },
+    {
+      "h": "Tesla advances its California Robotaxi ambitions",
+      "t": "Tesla applies for a driverless testing permit while expanding its autonomous mobility operations elsewhere (Reuters). Tesla has applied for a California permit to test autonomous vehicles without onboard safety drivers. California's DMV confirmed that the application is under review. Tesla currently holds a supervised testing permit in the state. Commercial driverless passenger service would require additional regulatory approval. Reuters also reported that Tesla recently introduced a driverless Cybercab service in Miami with a flat $5 fare.",
+      "why": "That creates an important UX challenge: customers may own a vehicle capable of a particular experience but be unable to access it under current conditions. The interface needs to communicate not just availability, but the reason behind it.",
+      "s": [
+        "reuters_tesla_ca"
+      ],
+      "tags": [
+        "Tesla"
+      ]
+    },
+    {
+      "h": "Kia connects modular vehicles, robotics and AI",
+      "t": "Today's CES announcement previews four new vehicle concepts and commercialization plans for interchangeable vehicle modules (worldwide.kia.com). Today, Kia announced its upcoming CES mobility vision, connecting its Platform Beyond Vehicle (PBV) strategy with AI and robotics. Kia plans to reveal commercialization details for its Easy Swap technology, exhibit a full-size Easy Swap Station, introduce four PBV concepts and showcase Boston Dynamics' Atlas and Spot robots. The presentation is scheduled for January 5, ahead of the public CES exhibition.",
+      "why": "Kia's approach introduces another dimension to vehicle personalization. Strategic takeaway: The software-defined vehicle should understand its changing physical configuration, not just its software configuration.",
+      "s": [
+        "kia_ces"
+      ],
+      "tags": [
+        "Kia"
+      ]
+    }
+  ],
+  "watch": [
+    {
+      "t": "Bosch + Microsoft: the technology will be demonstrated at CES on January 6–9, 2027. It is not yet a verified mass-production capability.",
+      "s": [
+        "globenewswire_bosch"
+      ],
+      "tags": [
+        "Bosch"
+      ]
+    },
+    {
+      "t": "Valeo announced that it will unveil Valeo Agentics at CES 2027.",
+      "s": [
+        "valeo_ces"
+      ],
+      "tags": [
+        "Valeo"
+      ]
+    },
+    {
+      "t": "Tesla has applied for a California permit to test autonomous vehicles without onboard safety drivers. California's DMV confirmed that the application is under review. Tesla currently holds a supervised testing permit in the state. Commercial driverless passenger service would require additional regulatory approval.",
+      "s": [
+        "reuters_tesla_ca"
+      ],
+      "tags": [
+        "Tesla"
+      ]
+    },
+    {
+      "t": "Kia: the presentation is scheduled for January 5, ahead of the public CES exhibition.",
+      "s": [
+        "kia_ces"
+      ],
+      "tags": [
+        "Kia"
+      ]
+    },
+    {
+      "t": "CES 2027: Updated priority benchmark list (January 6–9, 2027 · Las Vegas): 1 — Bosch + Microsoft: voice-to-motion and local/cloud AI; 2 — Valeo: stationary intelligence and attention-aware HMI; 3 — FORVIA: agent-driven connected services; 4 — Kia: physical modularity and accessory intelligence; 5 — AUMOVIO: physical-digital interaction; 6 — Qualcomm ecosystem: onboard AI and compute requirements.",
+      "tags": []
+    },
+    {
+      "t": "Coverage note: This week's fresh announcements were strongest in automotive AI, supplier technology, autonomous-driving regulation and CES previews. I found no comparably consequential new production cockpit launch or newly finalized HMI standard. The Bosch, Valeo and Kia demonstrations are forthcoming technologies, not confirmed production deployments. The authority framework and interactive prototype are my own design proposals.",
+      "tags": []
+    }
+  ],
+  "robotaxi_table": {
+    "columns": [
+      "Operator",
+      "This week",
+      "Notes"
+    ],
+    "rows": [
+      [
+        {
+          "t": "Tesla",
+          "operator_id": "tesla"
+        },
+        {
+          "t": "Tesla has applied for a California permit to test autonomous vehicles without onboard safety drivers. California's DMV confirmed that the application is under review. Reuters also reported that Tesla recently introduced a driverless Cybercab service in Miami with a flat $5 fare.",
+          "s": [
+            "reuters_tesla_ca"
+          ]
+        },
+        {
+          "t": "Tesla currently holds a supervised testing permit in the state. Commercial driverless passenger service would require additional regulatory approval. California supervised testing prerequisite: 50,000 mi under the state's reported rules. Tesla versus Waymo: Texas vehicle registrations — Tesla 2,295. Registration does not establish active fleet size, utilization, safety performance or completed passenger trips."
+        }
+      ],
+      [
+        {
+          "t": "Waymo",
+          "operator_id": "waymo"
+        },
+        {
+          "t": "Tesla versus Waymo: Texas vehicle registrations — Waymo 1,590."
+        },
+        {
+          "t": "Vehicles on the Texas driverless register as of December 16, according to state data reported by Reuters. Registration does not establish active fleet size, utilization, safety performance or completed passenger trips."
+        }
+      ]
+    ]
+  },
+  "adas_table": {
+    "columns": [
+      "Customer intention",
+      "Required system coordination"
+    ],
+    "rows": [
+      [
+        {
+          "t": "Park behind that SUV"
+        },
+        {
+          "t": "AI, perception, automated parking"
+        }
+      ],
+      [
+        {
+          "t": "Find a charger with room for my trailer"
+        },
+        {
+          "t": "Navigation, vehicle configuration, connected services"
+        }
+      ],
+      [
+        {
+          "t": "Avoid narrow roads on this trip"
+        },
+        {
+          "t": "Route planning, vehicle dimensions, driving preferences"
+        }
+      ],
+      [
+        {
+          "t": "Prepare the vehicle for a nap"
+        },
+        {
+          "t": "Seating, climate, lighting, energy"
+        }
+      ],
+      [
+        {
+          "t": "Drop me off near the entrance"
+        },
+        {
+          "t": "Navigation, environmental perception, validated automation"
+        }
+      ]
+    ]
+  },
+  "deep": [
+    {
+      "h": "Bosch + Microsoft: From Voice to Motion",
+      "tags": [
+        "Bosch",
+        "Tesla"
+      ],
+      "items": [
+        {
+          "t": "December 17 · AI assistant · ADAS integration · Hybrid computing · CES 2027. This is my highest-priority benchmark for you this week. Bosch and Microsoft announced an expanded collaboration around Bosch's Ally.Cockpit platform. Their most compelling example is a driver saying: \"Park behind the red SUV.\" Rather than requiring the customer to select a detected parking space through a graphical interface, the proposed assistant interprets the request, connects it with environmental perception and initiates an appropriate automated parking workflow. The companies also envision parking behavior adapting to individual preferences, such as leaving additional space around the vehicle. The technology will be demonstrated at CES on January 6–9, 2027. It is not yet a verified mass-production capability (GlobeNewswire).",
+          "s": [
+            "globenewswire_bosch"
+          ]
+        },
+        {
+          "t": "The evolution of automotive interaction. Generation 1 — Direct manipulation: customer selects a parking space on the display. Generation 2 — Voice command: customer asks the vehicle to activate parking assistance. Generation 3 — Environment-aware intention: customer describes a desired outcome using real-world references. Potential future generation — Personalized intention: the vehicle proposes an appropriate parking location based on context and learned preferences."
+        },
+        {
+          "t": "The most important technical detail: Hybrid AI architecture. Bosch is combining a specialized onboard small language model (SLM) with Microsoft's cloud-based large language models and agents (GlobeNewswire). Customer intention → ONBOARD — Local SLM: Vehicle context · Low latency / Local processing; CLOUD — LLM + Agents: Complex reasoning · Services / External information → Validated authority layer: Safety · Permissions · Vehicle state → Vehicle systems: Parking · Climate · Navigation · ADAS. Proposed UX architecture inspired by Bosch's announcement, not its actual engineering implementation."
+        },
+        {
+          "t": "Why this matters for OnStar and Super Cruise. Traditionally, automotive organizations treat infotainment, voice assistants, ADAS and vehicle controls as separate experience domains. This announcement suggests that customers may increasingly expect them to work as one intelligent system. Consider these potential future interactions (Customer intention — Required system coordination): Park behind that SUV — AI, perception, automated parking; Find a charger with room for my trailer — Navigation, vehicle configuration, connected services; Avoid narrow roads on this trip — Route planning, vehicle dimensions, driving preferences; Prepare the vehicle for a nap — Seating, climate, lighting, energy; Drop me off near the entrance — Navigation, environmental perception, validated automation. The AI should interpret the intention, but safety-critical systems must retain independent control over whether and how an action can be executed. Strategic takeaway: OnStar AI and Super Cruise should potentially share an experience orchestration layer without allowing conversational AI to bypass validated driving controls.",
+          "s": [
+            "globenewswire_bosch"
+          ]
+        }
+      ]
+    },
+    {
+      "h": "Valeo Agentics: The vehicle becomes intelligent even when nobody is driving",
+      "tags": [
+        "Valeo"
+      ],
+      "items": [
+        {
+          "t": "December 16 · Stationary experience · Environmental intelligence · Occupant sensing. Valeo announced that it will unveil Valeo Agentics at CES 2027. The concept combines sensing, computing, embedded AI and cloud intelligence to interpret situations that are not limited to predefined scenarios. Its announced demonstration scenarios include a child or pet left inside the cabin, smoke detection, a cyclist falling near the vehicle and attempted vandalism (Valeo).",
+          "s": [
+            "valeo_ces"
+          ]
+        },
+        {
+          "t": "Why this is particularly relevant to stationary UX. You've previously described spending a substantial portion of your own vehicle usage time parked rather than driving. Most automotive intelligence development still emphasizes the moving vehicle. Valeo's concept suggests a much broader experience territory. Surrounding environment · Security Awareness · Occupant Protection · External Hazards · Environmental Context · Intelligence beyond driving. Conceptual sensing and experience domains for a stationary intelligent vehicle."
+        },
+        {
+          "t": "Five opportunities beyond driving automation (Experience domain — Potential intelligent behavior): Pet protection — Monitor cabin conditions and notify the owner; Camping — Manage energy, comfort and environmental conditions; Vehicle security — Distinguish relevant events from ordinary activity; Family safety — Identify possible unattended-occupant situations; Community assistance — Detect potential emergencies nearby and offer appropriate assistance. These are potential applications, not confirmed Valeo production features. The larger opportunity is to redefine the vehicle as an intelligent physical space that remains useful when stationary."
+        },
+        {
+          "t": "Hardware implications. For a future SDV program, this introduces additional considerations beyond traditional ADAS sensor requirements: Exterior sensing while parked. Interior occupant and environmental monitoring. Low-power onboard AI processing. Event-triggered connectivity. Privacy controls and data retention. Energy reserves for unattended operation. The challenge is enabling these experiences without excessive battery consumption, false alarms or unnecessary surveillance. Strategic takeaway: Stationary intelligence should be evaluated as a foundational SDV capability, not simply a collection of entertainment and comfort modes.",
+          "s": [
+            "valeo_ces"
+          ]
+        }
+      ]
+    },
+    {
+      "h": "HMI watch: Valeo Panovision and attention-aware information",
+      "tags": [
+        "Valeo"
+      ],
+      "items": [
+        {
+          "t": "December 16 · Display architecture · Driver monitoring · Contextual alerts. Valeo also announced Panovision, a panoramic information display designed to keep relevant information closer to the driver's forward field of view. The particularly interesting element is its proposed integration of environmental hazard detection and driver attention. Valeo describes alerting the driver when the system determines that a hazard has not been recognized (Valeo). This suggests an evolution from event-triggered HMI toward attention-aware HMI. Conventional warning logic: Hazard detected → Warning triggered → Driver responds. Attention-aware warning logic: External hazard + Driver attention → Validated alert policy → Appropriate warning modality. Illustrative comparison. Driver gaze alone cannot reliably establish hazard awareness, and mandatory warnings must not be suppressed based on unvalidated assumptions.",
+          "s": [
+            "valeo_ces"
+          ]
+        },
+        {
+          "t": "Why this matters to advanced HMI design. Many automotive interfaces are designed around what the vehicle knows. A more sophisticated interface could also consider what the driver needs to know at that moment. Potential benefits include reduced unnecessary interruptions, improved alert relevance and less visual clutter. However, a system incorrectly assuming that a driver understands a hazard could create a serious safety problem. This is where driver-monitoring research, HMI design and safety engineering need to converge. Design principle: Optimize information relevance, not simply information quantity."
+        }
+      ]
+    },
+    {
+      "h": "Tesla Robotaxi: California becomes the next regulatory frontier",
+      "tags": [
+        "Tesla",
+        "Waymo"
+      ],
+      "items": [
+        {
+          "t": "December 16 · Autonomous driving · Deployment · Regulatory approval. Tesla has applied for a California permit to test autonomous vehicles without onboard safety drivers. California's DMV confirmed that the application is under review. Tesla currently holds a supervised testing permit in the state. Commercial driverless passenger service would require additional regulatory approval (Reuters). Reuters also reported that Tesla recently introduced a driverless Cybercab service in Miami with a flat $5 fare. Reported Miami Cybercab fare: $5, flat fare at launch. California supervised testing prerequisite: 50,000 mi, under the state's reported rules (Reuters).",
+          "s": [
+            "reuters_tesla_ca"
+          ]
+        },
+        {
+          "t": "Tesla versus Waymo: Texas vehicle registrations. Tesla 2,295; Waymo 1,590. Vehicles on the Texas driverless register as of December 16, according to state data reported by Reuters. Registration does not establish active fleet size, utilization, safety performance or completed passenger trips."
+        },
+        {
+          "t": "Why this matters for personally owned autonomous vehicles. The industry needs to distinguish between four types of readiness (Readiness — Key question): Technical — Can the vehicle perform the intended task? Safety — Has performance been sufficiently validated? Regulatory — Is operation permitted in this jurisdiction? Experience — Can customers reliably understand and use it? For a future personally owned autonomous vehicle, these conditions could change depending on geography, weather, software version and operating domain. That creates an important UX challenge: customers may own a vehicle capable of a particular experience but be unable to access it under current conditions. The interface needs to communicate not just availability, but the reason behind it.",
+          "s": [
+            "reuters_tesla_ca"
+          ]
+        }
+      ]
+    },
+    {
+      "h": "Kia: From software-defined vehicles to physically adaptable vehicles",
+      "tags": [
+        "Kia"
+      ],
+      "items": [
+        {
+          "t": "December 21 · OEM announcement · Modular architecture · Robotics · CES 2027. Today, Kia announced its upcoming CES mobility vision, connecting its Platform Beyond Vehicle (PBV) strategy with AI and robotics. Kia plans to reveal commercialization details for its Easy Swap technology, exhibit a full-size Easy Swap Station, introduce four PBV concepts and showcase Boston Dynamics' Atlas and Spot robots. The presentation is scheduled for January 5, ahead of the public CES exhibition (worldwide.kia.com). Existing Kia PBV design references, not the four forthcoming CES 2027 concepts.",
+          "s": [
+            "kia_ces"
+          ]
+        },
+        {
+          "t": "Why this is relevant beyond commercial vehicles. Kia's approach introduces another dimension to vehicle personalization (Personalization layer — What changes): Driver profile — Preferences and settings; Adaptive HMI — Information and interface; Modular OTA — Installed software experiences; Physical accessories — Functional vehicle equipment; Modular vehicle architecture — Physical configuration and purpose. Your previous work on vehicle accessories and personalized OTA strategy could be connected through this broader framework. Imagine an intelligent vehicle that recognizes installed accessories and automatically configures the appropriate digital experience. Camping refrigerator: Temperature monitoring, energy budget and remote status. Rooftop tent: Camping controls, exterior lighting and relevant vehicle-state checks. Trailer: Towing-specific navigation, energy estimation and supported camera views. Proposed accessory-aware UX examples, not announced Kia features. Instead of asking customers to manually configure numerous functions, the vehicle could recognize compatible hardware and present relevant controls. This creates a potential connection between physical accessory revenue, connected services and digital feature adoption. Strategic takeaway: The software-defined vehicle should understand its changing physical configuration, not just its software configuration.",
+          "s": [
+            "kia_ces"
+          ]
+        }
+      ]
+    },
+    {
+      "h": "Connected services: Edge AI could transform vehicle maintenance",
+      "tags": [],
+      "items": [
+        {
+          "t": "November 30 announcement · Ongoing technology benchmark · Predictive maintenance · Connected ownership. A recent collaboration between Sonatus and Qualcomm deserves attention alongside this week's Bosch announcement. The companies are integrating Sonatus's edge AI technology with Snapdragon Cockpit Elite to identify emerging vehicle quality issues, improve after-sales service and support future personalization capabilities (Sonatus). This is not a new announcement from the current seven-day window, but it provides a useful complementary benchmark.",
+          "s": [
+            "sonatus_qualcomm"
+          ]
+        },
+        {
+          "t": "Three generations of connected ownership. Reactive ownership: The vehicle informs the customer after a problem occurs. Predictive ownership: The vehicle identifies patterns that may indicate an emerging problem. Agent-assisted ownership: The vehicle explains the situation, proposes appropriate action and helps coordinate service. For OnStar, this may represent a more defensible AI opportunity than general-purpose conversation. A generic chatbot does not necessarily have access to validated vehicle telemetry, diagnostic history, warranty information or dealership infrastructure. An OEM potentially does. The challenge is designing the customer experience around reliable evidence rather than allowing an AI assistant to invent a diagnosis.",
+          "s": [
+            "sonatus_qualcomm"
+          ]
+        }
+      ]
+    },
+    {
+      "h": "Standards and human-factors research watch",
+      "tags": [
+        "Bosch",
+        "Valeo"
+      ],
+      "items": [
+        {
+          "t": "I did not identify a major newly finalized automotive HMI standard or sufficiently verified new peer-reviewed human-factors study in this week's search. However, the Bosch and Valeo announcements raise an important emerging safety question: how to govern AI systems that interact with physical vehicle functions."
+        },
+        {
+          "t": "Existing standards worth following (Standard — Relevance): ISO/PAS 8800 — Safety considerations for automotive AI; ISO 26262 — Functional safety; ISO 21448 — SOTIF — Risks arising from functional limitations; ISO/SAE 21434 — Automotive cybersecurity; ISO 15005 — In-vehicle dialogue management; ISO 24089 — Software-update engineering; SAE J3016 — Driving automation and human responsibility. Official reference resources: ISO Standards · SAE International · NHTSA.",
+          "s": [
+            "iso",
+            "sae",
+            "nhtsa"
+          ]
+        },
+        {
+          "t": "Research opportunity: Ambiguity in physical AI interactions. Consider a driver saying, \"Park over there.\" Unlike a touchscreen selection, this request could be ambiguous. The assistant may need to combine language, gaze, gesture, environmental perception and vehicle-state information. I would propose a human-factors study comparing the following interaction methods (Interaction — Research question): Touchscreen selection — How much visual attention is required? Voice only — How accurately is the intended target identified? Voice + gaze — Does multimodal input reduce ambiguity? Voice + visual confirmation — Does confirmation improve confidence and reduce errors? AI recommendation — Do customers understand and accept the proposed action? Measure task completion, target-selection errors, glance duration, correction frequency, perceived control and trust calibration. This is a proposed research direction, not a published study."
+        }
+      ]
+    },
+    {
+      "h": "This week's design concept: The Automotive AI Authority Layer",
+      "tags": [
+        "Bosch"
+      ],
+      "items": [
+        {
+          "t": "Over the past several weeks, we've discussed agent-defined vehicles, adaptive HMI and vehicle capability management. This week's Bosch announcement makes another architectural component particularly important: the authority layer. An AI system may understand a customer's request perfectly without having permission to execute it. The authority layer evaluates who is making the request, what they are authorized to control, whether the vehicle supports the requested function and whether execution is appropriate under current conditions."
+        },
+        {
+          "t": "Interactive concept: Vehicle AI authority simulator. Future vehicle AI · Interactive design prototype. Customer request: Automated parking · Climate adjustment · Remote unlock · Camping preparation · Service appointment. User identity: Owner · Passenger · Guest. Vehicle state: Parked · Moving. Network connection available. \"Park behind the red SUV.\" Action category: Vehicle motion. Confirmation required: Identify the target space and hand off to the validated parking system. Illustrative permission rules only. Not an actual vehicle-control system or validated automotive safety policy. Try changing the user identity, vehicle state or network connection. The same intention can produce a completely different execution decision. This is why an automotive AI design system needs more than conversational patterns, visual components and voice personas. It also needs an interaction authority model."
+        }
+      ]
+    },
+    {
+      "h": "SDV 2.0 / 3.0: Implications for your hardware strategy",
+      "tags": [
+        "GM"
+      ],
+      "items": [
+        {
+          "t": "GM's October 21 public announcement describes a centralized computing architecture supporting the expansion of personal autonomy, beginning with autonomous highway driving targeted for the 2028 Cadillac Escalade IQ (GM News). This week's developments suggest that future computing requirements should also account for cabin intelligence and cross-domain AI orchestration. Hardware requirement — Future experience opportunity — SOP consideration: Exterior cameras — Environment-aware AI interaction — Coverage and image quality; Interior sensing — Occupant context and attention — Placement and field of view; AI compute — Onboard models and inference — Performance headroom; RAM — Concurrent intelligence functions — Capacity and bandwidth; Storage — Local models and modular OTA — Lifetime expansion; Networking — Cross-domain coordination — Latency and isolation; Power management — Always-available stationary AI — Low-power operating modes; Security hardware — Trusted vehicle-control access — Authentication and isolation. The most important architectural decision may not be selecting a particular AI model at SOP. It may be ensuring that the vehicle can safely accommodate multiple generations of AI models throughout its ownership lifecycle."
+        }
+      ]
+    },
+    {
+      "h": "CES 2027: Updated priority benchmark list",
+      "tags": [],
+      "items": [
+        {
+          "t": "January 6–9, 2027 · Las Vegas. With CES approaching, I would organize the benchmarking around experience architecture rather than simply visiting the largest displays. Priority — Company — What to investigate: 1 — Bosch + Microsoft — Voice-to-motion and local/cloud AI; 2 — Valeo — Stationary intelligence and attention-aware HMI; 3 — FORVIA — Agent-driven connected services; 4 — Kia — Physical modularity and accessory intelligence; 5 — AUMOVIO — Physical-digital interaction; 6 — Qualcomm ecosystem — Onboard AI and compute requirements. For every demonstration, evaluate four things: customer value, hardware dependency, production readiness and OTA evolution potential."
+        }
+      ]
+    },
+    {
+      "h": "What I would bring into your next GM leadership review",
+      "tags": [],
+      "items": [
+        {
+          "t": "01 Create a shared AI authority framework: Establish how OnStar AI, Super Cruise and vehicle services coordinate intentions without compromising independent safety controls. 02 Treat stationary intelligence as a core SDV capability: Evaluate parked sensing, low-power compute and proactive ownership experiences before hardware decisions are finalized. 03 Define a hybrid AI experience architecture: Determine which experiences must operate locally and which can depend on cloud intelligence. 04 Connect physical accessories with adaptive software: Explore automatic configuration of relevant digital experiences when compatible accessories are installed. 05 Benchmark multimodal intention-based interaction: Investigate how language, gaze, gesture and environmental perception can work together safely."
+        }
+      ]
+    }
+  ],
+  "before": [
+    {
+      "t": "Over the past several weeks, we've discussed agent-defined vehicles, adaptive HMI and vehicle capability management.",
+      "tags": []
+    },
+    {
+      "t": "You've previously described spending a substantial portion of your own vehicle usage time parked rather than driving.",
+      "tags": []
+    },
+    {
+      "t": "Your previous work on vehicle accessories and personalized OTA strategy could be connected through this broader framework.",
+      "tags": [
+        "Kia"
+      ]
+    },
+    {
+      "t": "November 30 announcement · Ongoing technology benchmark. A recent collaboration between Sonatus and Qualcomm deserves attention alongside this week's Bosch announcement. This is not a new announcement from the current seven-day window, but it provides a useful complementary benchmark.",
+      "s": [
+        "sonatus_qualcomm"
+      ],
+      "tags": []
+    },
+    {
+      "t": "GM's October 21 public announcement describes a centralized computing architecture supporting the expansion of personal autonomy, beginning with autonomous highway driving targeted for the 2028 Cadillac Escalade IQ.",
+      "tags": [
+        "GM"
+      ]
+    }
+  ],
+  "analysis": [
+    "The automotive industry is progressing through another significant experience transition.",
+    "Traditional vehicle — Human operates physical controls. Software-defined vehicle — Human operates digital capabilities. AI-defined vehicle — Human communicates intentions. Emerging agent-driven vehicle — Intelligence coordinates authorized physical and digital actions.",
+    "For a senior automotive designer, this means the scope of UX is expanding from interface design into the relationship between human intention, machine intelligence, physical capability and delegated authority.",
+    "The statement I would carry into your 2027 strategy discussions is: The future of automotive UX is not simply designing how humans control vehicles. It is designing how humans share control with vehicle intelligence. That distinction could become foundational to the next generation of SDV experiences."
+  ]
+}
