@@ -1,0 +1,18 @@
+Autonomy Weekly, for the week of December 22 to 28, 2026. This is the three-minute summary.
+Headline one. Tesla delivers its first Cybercab to a private owner, and the car drives itself to his Austin home.
+On December 23 Tesla handed a Cybercab to Matt Holm in Austin, and a second private owner got one the same day. Tesla also added a record 416 Cybercabs to the Texas driverless list, for 2,862 vehicles, against 1,615 for Waymo.
+Why it matters. Personal deliveries, still only expected last week, have happened. But Holm says none of his four home chargers work with the car, which goes to a Supercharger where an attendant plugs it in.
+Headline two. FSD version 15.2 brings Tap to Go and Grok voice control, for early access only.
+Version 15.2 reached early access owners on Christmas Day, letting you tap a spot in Reality View to park or pull over, and ask Grok to start Self-Driving. Earlier, version 15.1.6 reached Model S and X for the first time on December 23.
+Why it matters. This is the tap-to-drive feature promised for early December, and it works only below 15 miles per hour on slow roads. On December 27 Musk said FSD is too paranoid about railway crossings, and that a fix is in work.
+Headline three. Germany approves Tesla Assisted Driving without waiting for Brussels.
+On December 22 Germany recognized the Dutch approval of Tesla Assisted Driving, the European name for FSD, and the rollout started the same day, making Germany the 13th EU country to allow it on its own.
+Why it matters. Last week's EU-wide vote still waits for a Commission decision expected in January, and Germany moved first.
+Headline four. Waymo ends 2026 with more than 7,000 vehicles and 925,000 rides a week.
+On December 22 Waymo said it grew from five cities to 15 and gave more than 925,000 rides in a week. The same day, California regulators' staff proposed a 2.5 million dollar penalty over rides by minors.
+Why it matters. Waymo's ride count is the clearest scale number in the race, while Tesla publishes no comparable ride figures.
+Headline five. Rivals line up in Europe and China, and Miami loses its 5 dollar Cybercab fare.
+Zoox asked for the last permit it needs to charge in San Francisco, WeRide and Uber plan London testing, and XPeng opened public robotaxi rides in Guangzhou. On December 26 Miami Cybercab fares rose above the flat 5 dollars.
+Why it matters. Uber is lining up Chinese robotaxi partners in Europe while Tesla's cheapest fares end.
+What to watch. A wider version 15.2 release; more personal Cybercab deliveries before the end of the year; whether Austin rides return to faster roads; the EU decision in January; and Waymo at CES on January 5.
+That is the summary.

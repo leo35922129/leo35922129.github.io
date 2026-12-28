@@ -1,0 +1,272 @@
+{
+ "date": "2026-12-28",
+ "window": "Dec 22 – Dec 28, 2026",
+ "title": "Autonomy Weekly: AV, automotive AI & SDV",
+ "lead": "The week's biggest Tesla story was ownership: on Dec 23 Tesla delivered its first Cybercab to a private buyer, Matt Holm in Austin, and the company says the car drove itself to his home; a second private owner got one the same day. For your truck, FSD v15.1.6 became the main v15 build and reached Model S and X, and FSD v15.2 brought Tap to Go, the long-promised tap-to-drive, plus Grok voice control, but only to early access owners from Dec 25. Germany approved Tesla Assisted Driving on Dec 22 without waiting for the EU decision expected in January. Waymo closed 2026 with more than 7,000 vehicles and 925,000 rides a week, Zoox moved toward paid San Francisco rides, and Miami lost its $5 Cybercab fare on Dec 26.",
+ "src": {
+  "tc_cc": [
+   "TechCrunch, Tesla delivers its first Cybercab to a private customer, Dec 23",
+   "https://techcrunch.com/2026/12/23/tesla-delivers-its-first-cybercab-to-a-private-customer/"
+  ],
+  "verge_cc": [
+   "The Verge, Tesla delivers first steering-wheel-less Cybercab to private buyer, Dec 23",
+   "https://www.theverge.com/transportation/1062349/tesla-first-autonomous-cybercab-private-delivery-austin-mkbhd-bet"
+  ],
+  "evxl_cc": [
+   "EVXL, Tesla delivers first private Cybercab in Austin, Dec 23 (updated Dec 25)",
+   "https://evxl.co/2026/12/23/tesla-first-private-cybercab-delivered-austin/"
+  ],
+  "cbt_second": [
+   "CybercabTrackr, Second Cybercab owner shows Tesla's Early Access order email, Dec 26",
+   "https://cybercabtrackr.com/news/second-cybercab-owner-tesla-early-access-order-email/"
+  ],
+  "mkbhd": [
+   "Tesla North, MKBHD gets his Cybercab VIN, Dec 24",
+   "https://teslanorth.com/2026/12/24/mkbhd-tesla-cybercab-vin-delivery-head-shave-bet/"
+  ],
+  "evxl_charge": [
+   "EVXL, Tesla Cybercab owner says none of his 4 home chargers work with it, Dec 26",
+   "https://evxl.co/2026/12/26/tesla-cybercab-send-to-charge-supercharger/"
+  ],
+  "ev_tap": [
+   "EV, Tesla Cybercab owners will tap screen to move car, exec says, Dec 23",
+   "https://eletric-vehicles.com/tesla/tesla-cybercab-owners-will-tap-screen-to-move-car-exec-says/"
+  ],
+  "ev_grab": [
+   "EV, Tesla puts finishing touches on Cybercab grab bar, Robotaxi lead says, Dec 28",
+   "https://eletric-vehicles.com/tesla/tesla-puts-finishing-touches-on-cybercab-grab-bar-robotaxi-lead-says/"
+  ],
+  "ij_cc": [
+   "Insurance Journal (Reuters), Tesla delivers first Cybercab to private customer amid US scrutiny, Dec 28",
+   "https://www.insurancejournal.com/news/national/2026/12/28/897069.htm"
+  ],
+  "ev_416": [
+   "EV, Tesla adds record 416 Cybercabs in Texas in a day, fleet hits 2,862, Dec 23",
+   "https://eletric-vehicles.com/tesla/tesla-adds-record-416-cybercabs-in-texas-in-a-day-fleet-hits-2862/"
+  ],
+  "evwire_ops": [
+   "EVwire Robotaxi Tracker, Texas register by company (Dec 28, 5:40 a.m. CT)",
+   "https://tracker.evwire.com/charts/operators"
+  ],
+  "ev_miami5": [
+   "EV, Tesla ends $5 Cybercab rides in Miami after 16 days, Dec 26",
+   "https://eletric-vehicles.com/tesla/tesla-ends-5-cybercab-rides-in-miami-after-16-days/"
+  ],
+  "cbt_rr": [
+   "CybercabTrackr, Round Rock guardrail and service blocked; update Dec 26",
+   "https://cybercabtrackr.com/news/cybercab-round-rock-guardrail-service-blocked/"
+  ],
+  "nata_ref": [
+   "Not a Tesla App, Tesla launches Robotaxi referrals, Dec 22",
+   "https://www.notateslaapp.com/news/5242/tesla-launches-robotaxi-referrals-heres-what-you-get"
+  ],
+  "evxl_elluswamy": [
+   "EVXL, Tesla AI chief deletes his 'no reason to own a car' Robotaxi post, Dec 26",
+   "https://evxl.co/2026/12/26/tesla-ai-chief-elluswamy-deletes-no-reason-to-own-a-car-post/"
+  ],
+  "benz": [
+   "Benzinga, Tesla's Cybercab moment, Uber's Berlin bet and Bezos-backed Slate: this week in mobility, Dec 27",
+   "https://www.benzinga.com/markets/tech/26/12/64442563/tesla-cybercab-uber-robotaxis"
+  ],
+  "avwhere_tesla": [
+   "AVwhere, where Tesla Robotaxi runs (data updated Dec 27)",
+   "https://avwhere.com/operators/tesla/"
+  ],
+  "cabcount_lv": [
+   "CabCount, Tesla Robotaxi in Las Vegas (last checked Dec 27)",
+   "https://cabcount.app/city/las-vegas-nv.html"
+  ],
+  "nata_152": [
+   "Not a Tesla App, Tesla releases FSD v15.2 with tap-to-drive and Grok FSD controls, Dec 26",
+   "https://www.notateslaapp.com/news/5263/tesla-releases-fsd-v152-with-tap-to-drive-and-grok-fsd-controls"
+  ],
+  "dtc_152": [
+   "Drive Tesla, Tesla rolls out FSD v15.2 with Grok voice control, Dec 26",
+   "https://driveteslacanada.ca/news/tesla-fsd-v15-2-grok-voice-control-rollout/"
+  ],
+  "get_152": [
+   "GetTesla, FSD v15.2 on 2026.44.25.15: Tap to Go and Grok, Dec 26",
+   "https://gettesla.com/articles/tesla-fsd-v15-2-on-2026-44-25-15-tap-to-go-and-grok-start"
+  ],
+  "scope_2515": [
+   "Teslascope, 2026.44.25.15 (FSD v15.2) page (checked Dec 28)",
+   "https://teslascope.com/software/2026.44.25.15"
+  ],
+  "scope_2512": [
+   "Teslascope, 2026.44.25.12 (FSD v15.1.6) page (checked Dec 28)",
+   "https://teslascope.com/software/2026.44.25.12"
+  ],
+  "scope_sw": [
+   "Teslascope, active software updates (checked Dec 28)",
+   "https://teslascope.com/software"
+  ],
+  "scope_ct": [
+   "Teslascope, Cybertruck update history (checked Dec 28)",
+   "https://teslascope.com/software/history?model=cybertruck"
+  ],
+  "tn_sx": [
+   "Tesla North, Model S and X finally get FSD v15 and the Holiday Update, Dec 23",
+   "https://teslanorth.com/2026/12/23/tesla-model-s-x-fsd-v15-1-6-holiday-update/"
+  ],
+  "get_1514": [
+   "GetTesla, FSD v15.1.4 on 2026.44.25.11: same notes as v15.1.3, Dec 22",
+   "https://gettesla.com/articles/tesla-fsd-v15-1-4-on-2026-44-25-11-same-notes-as-v15-1-3"
+  ],
+  "get_1516": [
+   "GetTesla, FSD v15.1.6 on 2026.44.25.12: early rollout begins, Dec 23",
+   "https://gettesla.com/articles/tesla-fsd-v15-1-6-on-2026-44-25-12-early-rollout-begins"
+  ],
+  "basenor_1516": [
+   "BASENOR, FSD v15.1.6 starts rolling out to Model 3 and Model Y, Dec 23 (updated Dec 27)",
+   "https://www.basenor.com/blogs/news/tesla-fsd-v15-1-6-starts-rolling-out-to-model-3-and-model-y"
+  ],
+  "tn_rail": [
+   "Tesla North, Tesla FSD sat at train tracks for 9 minutes; Musk says a fix is coming, Dec 27",
+   "https://teslanorth.com/2026/12/27/tesla-fsd-railroad-crossing-musk-fix/"
+  ],
+  "evxl_de": [
+   "EVXL, Germany clears Tesla FSD without waiting for Brussels, HW4 cars only, Dec 23",
+   "https://evxl.co/2026/12/23/germany-tesla-assisted-driving-approved-rollout-ahead-of-eu/"
+  ],
+  "fsdeu": [
+   "FSD Europe Tracker, approval status and news log (checked Dec 28)",
+   "https://fsd-eu-tracker.de/en/"
+  ],
+  "swiss": [
+   "EVwire, Tesla Assisted Driving approved in Switzerland, Dec 21",
+   "https://evwire.com/p/tesla-assisted-driving-fsd-switzerland-approval-rollout"
+  ],
+  "de_compare": [
+   "Not an FSD Tracker, Tesla FSD vs BMW, Audi, Cadillac and Ford in Germany",
+   "https://notanfsdtracker.com/germany-tesla-assisted-driving-comparison-bmw-audi-cadillac-ford"
+  ],
+  "taiwan": [
+   "Teslant, Taiwan approves road tests of Tesla's FSD from Dec 28",
+   "https://teslant.com/en/news/taiwan-approves-tesla-fsd-road-tests-5600-km-tad-name-2026-12"
+  ],
+  "ev_taiwan": [
+   "EV, Tesla wins approval to road-test FSD in Taiwan from Dec 28, Dec 24",
+   "https://eletric-vehicles.com/tesla/tesla-wins-approval-to-road-test-fsd-in-taiwan-from-december-28/"
+  ],
+  "korea": [
+   "EVwire, South Korea begins technical review of Tesla's FSD exemption request, Dec 22",
+   "https://evwire.com/p/south-korea-tesla-fsd-exemption-technical-review-china-made-teslas"
+  ],
+  "evxl_japan": [
+   "EVXL, Japan drops steering wheel rule, but Tesla has no Cybercab date there, Dec 26",
+   "https://evxl.co/2026/12/26/japan-drops-steering-wheel-rule-driverless-cars-tesla-cybercab/"
+  ],
+  "hamburg": [
+   "Teslant, Hamburg wants to license robotaxis 100 cars at a time, Dec 23",
+   "https://teslant.com/en/news/hamburg-robotaxi-100-cars-per-operator-2027-tesla-waymo-talks-2026-12"
+  ],
+  "evxl_waymo": [
+   "EVXL, Waymo ends 2026 with 15 cities, 7,000 cars and 925,000 weekly rides, Dec 23",
+   "https://evxl.co/2026/12/23/waymo-2026-15-cities-7000-vehicles-925000-weekly-rides/"
+  ],
+  "ev_waymo_7000": [
+   "EV, Waymo fleet tops 7,000 robotaxis as weekly rides reach 925,000, Dec 22",
+   "https://eletric-vehicles.com/waymo/waymo-fleet-tops-7000-robotaxis-as-weekly-rides-reach-925000/"
+  ],
+  "cpuc_waymo": [
+   "CPUC, staff propose penalizing Waymo $2.5 million for violations of rules for transporting minors, Dec 22",
+   "https://www.cpuc.ca.gov/news-and-updates/all-news/cpuc-staff-issue-proposal-penalizing-waymo-millions-for-violations"
+  ],
+  "avwhere": [
+   "AVwhere, December 2026 updates (latest Dec 27)",
+   "https://avwhere.com/updates/"
+  ],
+  "ev_zoox_cpuc": [
+   "EV, Zoox seeks final California permit to charge for San Francisco rides, Dec 22",
+   "https://eletric-vehicles.com/zoox/zoox-seeks-final-california-permit-to-charge-for-san-francisco-rides/"
+  ],
+  "ev_zoox_storm": [
+   "EV, Zoox pauses San Francisco robotaxi rides ahead of Christmas Eve storm, Dec 24",
+   "https://eletric-vehicles.com/zoox/zoox-pauses-san-francisco-robotaxi-rides-ahead-of-christmas-eve-storm/"
+  ],
+  "tc_weride": [
+   "TechCrunch, Uber and WeRide expand self-driving partnership to London, Dec 22",
+   "https://techcrunch.com/2026/12/22/uber-and-weride-expand-self-driving-vehicle-partnership-to-london/"
+  ],
+  "cnev_berlin": [
+   "CnEVPost, Pony AI and Verne enter Germany, plan autonomous rides in Berlin with Uber, Dec 23",
+   "https://cnevpost.com/2026/12/23/pony-ai-verne-enter-germany-autonomous-rides-berlin-uber/"
+  ],
+  "pony_truck": [
+   "RobotBelt, Pony.ai cuts autonomous truck kit cost by 70 percent, Dec 26",
+   "https://robotbelt.com/pony-ai-cuts-autonomous-truck-kit-cost-by-70-per-cent-as-bei/"
+  ],
+  "cnev_xpeng_open": [
+   "CnEVPost, Xpeng opens robotaxi service to public, starting with Guangzhou, Dec 22",
+   "https://cnevpost.com/2026/12/22/xpeng-opens-robotaxi-service-to-public/"
+  ],
+  "ev_xpeng_chip": [
+   "EV, XPeng chip unit signs deal for Level 4 heavy-duty vehicles, Dec 28",
+   "https://eletric-vehicles.com/xpeng/xpeng-chip-unit-signs-deal-for-level-4-heavy-duty-vehicles/"
+  ],
+  "evxl_lucid": [
+   "EVXL, Lucid ships first production Uber robotaxis, Dec 24",
+   "https://evxl.co/2026/12/24/lucid-ships-first-production-gravity-robotaxis-california-uber/"
+  ],
+  "evxl_lucid_adas": [
+   "EVXL, Lucid's hands-free city driving waits for 2027 as product head exits, Dec 24",
+   "https://evxl.co/2026/12/24/lucid-adas-product-head-bhatnagar-leaves-city-hands-free-driving-2027/"
+  ],
+  "ev_bolt": [
+   "EV, Lucid's European robotaxi partner Bolt weighs spinning off self-driving unit, Dec 24",
+   "https://eletric-vehicles.com/bolt/lucids-european-robotaxi-partner-bolt-weighs-spinning-off"
+  ],
+  "byd_evwire": [
+   "EVwire, BYD opens city streets to 3 million God's Eye C cars for free, Dec 28",
+   "https://evwire.com/p/byd-gods-eye-c-free-city-navigation-3-million-cars-crash-cover"
+  ],
+  "ev_byd_l3": [
+   "EV, BYD exec says cars sold today can't get Level 3 through software updates, Dec 27",
+   "https://eletric-vehicles.com/byd/byd-exec-says-cars-sold-today-cant-get-level-3-through-updates/"
+  ],
+  "ev_byd_us": [
+   "EV, BYD asks for US invitation as bill to block its factories awaits Trump, Dec 28",
+   "https://eletric-vehicles.com/byd/byd-asks-for-u-s-invitation-as-bill-to-block-its-factories-awaits-trump/"
+  ],
+  "nio_nwm": [
+   "CnEVPost, Nio rolls out latest system updates, bringing NWM 3.0 to over 800,000 users, Dec 28",
+   "https://cnevpost.com/2026/12/28/nio-system-updates-nwm-3-0/"
+  ],
+  "li_neolix": [
+   "CnEVPost, Former Li Auto smart driving chief joins robo-van maker Neolix, Dec 28",
+   "https://cnevpost.com/2026/12/28/former-li-auto-smart-driving-chief-joins-neolix/"
+  ],
+  "audi_l4": [
+   "Just Auto, Audi and Cariad cleared to test Level 4 driving system in Germany, Dec 24",
+   "https://www.just-auto.com/news/audi-cariad-cleared-level-4-germany/"
+  ],
+  "bmw_300m": [
+   "The Machine Maker, BMW Motorway Assistant crosses 300 million kilometres of hands-off driving, Dec 28",
+   "https://themachinemaker.com/news/bmw-motorway-assistant-crosses-300-million-kilometres-of-hands-off-driving/"
+  ],
+  "elec_r2": [
+   "Electrek, Rivian R2 with Point-to-Point Autonomy is Electrek's 2026 Vehicle of the Year, Dec 23",
+   "https://electrek.co/2026/12/23/rivian-r2-with-point-to-point-autonomy-is-electreks-2026-vehicle-of-the-year/"
+  ],
+  "rivian_p2p": [
+   "RivianTrackr, Point to Point status and Disney Loop test (updated Dec 27)",
+   "https://riviantrackr.com/point-to-point/"
+  ]
+ },
+ "audio": {
+  "summary": {
+   "file": "summary.mp3",
+   "duration_s": 191.424,
+   "label": "3:11",
+   "title": "3-min summary"
+  },
+  "deep": {
+   "file": "deep-dive.mp3",
+   "duration_s": 1961.16,
+   "label": "32:41",
+   "title": "Deep dive"
+  }
+ },
+ "source": "cio",
+ "source_label": "CIO · Autonomy Weekly"
+}
