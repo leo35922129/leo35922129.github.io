@@ -1,0 +1,1846 @@
+{
+ "summary": [
+  {
+   "t": "Automotive UX Weekly Brief, for the week of December 22 through December 28, 2026.",
+   "start": 0.0,
+   "end": 7.325
+  },
+  {
+   "t": "This is the three-minute summary.",
+   "start": 7.325,
+   "end": 9.412
+  },
+  {
+   "t": "Executive summary: Autonomous driving enters a new ownership era.",
+   "start": 9.412,
+   "end": 14.15
+  },
+  {
+   "t": "This week's most consequential development is Tesla's reported first Cybercab delivery to a private customer.",
+   "start": 14.15,
+   "end": 20.788
+  },
+  {
+   "t": "It introduces a fundamentally different vehicle ownership model: owning a vehicle without conventional driving controls, whose mobility capability depends on software, service availability and regulatory permission.",
+   "start": 20.788,
+   "end": 34.087
+  },
+  {
+   "t": "Tesla delivers its first privately owned Cybercab.",
+   "start": 34.087,
+   "end": 37.6
+  },
+  {
+   "t": "A new ownership model combining physical vehicle ownership with subscription-based autonomous mobility.",
+   "start": 37.6,
+   "end": 43.763
+  },
+  {
+   "t": "Tesla FSD 15.1.6 restructures Model S and X HMI.",
+   "start": 43.763,
+   "end": 49.4
+  },
+  {
+   "t": "Driving visualization moves from the instrument cluster to the center display, creating greater interface consistency across vehicle platforms.",
+   "start": 49.4,
+   "end": 58.2
+  },
+  {
+   "t": "Tesla introduces accessory-aware driving assistance.",
+   "start": 58.2,
+   "end": 62.05
+  },
+  {
+   "t": "Bike Rack Mode demonstrates how physical accessories can influence automated driving behavior.",
+   "start": 62.05,
+   "end": 67.825
+  },
+  {
+   "t": "SiMa.ai and Synopsys target earlier automotive AI architecture decisions.",
+   "start": 67.825,
+   "end": 73.25
+  },
+  {
+   "t": "Today's announcement reinforces the importance of defining AI workloads and computing requirements before hardware development.",
+   "start": 73.25,
+   "end": 80.725
+  },
+  {
+   "t": "For your GM advanced UX, Super Cruise, OnStar AI and SDV strategy work, I would particularly emphasize the relationship between physical ownership, software entitlement, hardware capability and experience availability.",
+   "start": 80.725,
+   "end": 95.388
+  },
+  {
+   "t": "Tesla Cybercab: A fundamentally different vehicle ownership model.",
+   "start": 95.388,
+   "end": 99.95
+  },
+  {
+   "t": "Vehicle purchase price: 29,990 dollars.",
+   "start": 99.95,
+   "end": 104.688
+  },
+  {
+   "t": "The vehicle's private operation is reportedly restricted to approved Robotaxi operating areas.",
+   "start": 104.688,
+   "end": 110.825
+  },
+  {
+   "t": "This introduces a new category of automotive UX: mobility entitlement management.",
+   "start": 110.825,
+   "end": 116.638
+  },
+  {
+   "t": "Strategic takeaway: In a highly autonomous vehicle, software availability becomes part of the customer's basic transportation experience—not simply an infotainment entitlement.",
+   "start": 116.638,
+   "end": 128.037
+  },
+  {
+   "t": "Tesla FSD 15.1.6: OTA can fundamentally redesign an existing cockpit.",
+   "start": 128.037,
+   "end": 135.125
+  },
+  {
+   "t": "The most important UX change is the relocation of driving visualization and self-driving controls to the center touchscreen.",
+   "start": 135.125,
+   "end": 142.787
+  },
+  {
+   "t": "Strategic takeaway: Future automotive design systems should define how experiences migrate between displays, not simply how individual screens are designed.",
+   "start": 142.787,
+   "end": 152.912
+  },
+  {
+   "t": "Tesla Holiday Update: Five features worth benchmarking.",
+   "start": 152.912,
+   "end": 157.05
+  },
+  {
+   "t": "Strategic takeaway: Accessories should be treated as extensions of the vehicle's digital capability architecture, not merely physical products.",
+   "start": 157.05,
+   "end": 166.275
+  },
+  {
+   "t": "Autonomous driving: Global deployment becomes a UX problem.",
+   "start": 166.275,
+   "end": 170.613
+  },
+  {
+   "t": "Tesla published a video announcing the start of its supervised FSD rollout in Germany on December 22.",
+   "start": 170.613,
+   "end": 177.537
+  },
+  {
+   "t": "SiMa.ai plus Synopsys: AI requirements must be defined before SOP.",
+   "start": 177.537,
+   "end": 183.5
+  },
+  {
+   "t": "Strategic takeaway: Define the lifetime AI capability envelope before committing to the SOP hardware architecture.",
+   "start": 183.5,
+   "end": 191.05
+  },
+  {
+   "t": "One Map strategy: HERE and NVIDIA integrate navigation with driving intelligence.",
+   "start": 191.05,
+   "end": 196.525
+  },
+  {
+   "t": "Strategic takeaway: One Map should mean one coherent understanding of the journey—not merely a consistent map appearance across displays.",
+   "start": 196.525,
+   "end": 205.425
+  },
+  {
+   "t": "This week's design concept: Experience Capability Management.",
+   "start": 205.425,
+   "end": 209.9
+  },
+  {
+   "t": "This week's Cybercab and Tesla OTA developments suggest another foundational component: Experience Capability Management (ECM).",
+   "start": 209.9,
+   "end": 219.15
+  },
+  {
+   "t": "This is my proposed UX framework, not an established industry standard.",
+   "start": 219.15,
+   "end": 223.988
+  },
+  {
+   "t": "The objective is to determine what experiences a particular customer can access, in a particular vehicle, at a particular moment.",
+   "start": 223.988,
+   "end": 232.275
+  },
+  {
+   "t": "Bottom line.",
+   "start": 232.275,
+   "end": 233.45
+  },
+  {
+   "t": "The most important automotive UX shift in 2026 was not the introduction of larger displays, more applications or even more capable voice assistants.",
+   "start": 233.45,
+   "end": 243.2
+  },
+  {
+   "t": "It was the emerging transition from vehicles with intelligent features to vehicles whose entire experience is governed by intelligence.",
+   "start": 243.2,
+   "end": 251.025
+  },
+  {
+   "t": "The opportunity is not simply to design a smarter vehicle.",
+   "start": 251.025,
+   "end": 254.775
+  },
+  {
+   "t": "It is to design a vehicle that can remain relevant as its owner's life changes.",
+   "start": 254.775,
+   "end": 259.416
+  }
+ ],
+ "deep": [
+  {
+   "t": "Automotive UX Weekly Brief, for the week of December 22 through December 28, 2026.",
+   "start": 0.0,
+   "end": 7.4
+  },
+  {
+   "t": "This is the deep dive.",
+   "start": 7.4,
+   "end": 9.025
+  },
+  {
+   "t": "Cybercab private ownership, Tesla Holiday OTA, FSD 15.1.6, Automotive AI hardware, One Map strategy, Connected services, CES 2027, 2027 strategic outlook.",
+   "start": 9.025,
+   "end": 23.738
+  },
+  {
+   "t": "Executive summary: Autonomous driving enters a new ownership era.",
+   "start": 23.738,
+   "end": 28.363
+  },
+  {
+   "t": "This week's most consequential development is Tesla's reported first Cybercab delivery to a private customer.",
+   "start": 28.363,
+   "end": 35.062
+  },
+  {
+   "t": "It introduces a fundamentally different vehicle ownership model: owning a vehicle without conventional driving controls, whose mobility capability depends on software, service availability and regulatory permission.",
+   "start": 35.062,
+   "end": 48.337
+  },
+  {
+   "t": "Meanwhile, Tesla's Holiday Update demonstrates how OTA can fundamentally restructure an existing vehicle's HMI, rather than simply introduce additional features.",
+   "start": 48.337,
+   "end": 58.938
+  },
+  {
+   "t": "Tesla delivers its first privately owned Cybercab.",
+   "start": 58.938,
+   "end": 62.4
+  },
+  {
+   "t": "A new ownership model combining physical vehicle ownership with subscription-based autonomous mobility.",
+   "start": 62.4,
+   "end": 68.525
+  },
+  {
+   "t": "Tesla FSD 15.1.6 restructures Model S and X HMI.",
+   "start": 68.525,
+   "end": 74.15
+  },
+  {
+   "t": "Driving visualization moves from the instrument cluster to the center display, creating greater interface consistency across vehicle platforms.",
+   "start": 74.15,
+   "end": 82.875
+  },
+  {
+   "t": "Tesla introduces accessory-aware driving assistance.",
+   "start": 82.875,
+   "end": 86.725
+  },
+  {
+   "t": "Bike Rack Mode demonstrates how physical accessories can influence automated driving behavior.",
+   "start": 86.725,
+   "end": 92.35
+  },
+  {
+   "t": "SiMa.ai and Synopsys target earlier automotive AI architecture decisions.",
+   "start": 92.35,
+   "end": 97.825
+  },
+  {
+   "t": "Today's announcement reinforces the importance of defining AI workloads and computing requirements before hardware development.",
+   "start": 97.825,
+   "end": 105.175
+  },
+  {
+   "t": "For your GM advanced UX, Super Cruise, OnStar AI and SDV strategy work, I would particularly emphasize the relationship between physical ownership, software entitlement, hardware capability and experience availability.",
+   "start": 105.175,
+   "end": 120.188
+  },
+  {
+   "t": "Tesla Cybercab: A fundamentally different vehicle ownership model.",
+   "start": 120.188,
+   "end": 124.8
+  },
+  {
+   "t": "December 23, Autonomous mobility, OEM launch, Digital revenue, Ownership UX.",
+   "start": 124.8,
+   "end": 131.188
+  },
+  {
+   "t": "According to Reuters, Tesla announced its first Cybercab delivery to an external private customer on December 23.",
+   "start": 131.188,
+   "end": 138.688
+  },
+  {
+   "t": "The vehicle has no conventional steering wheel or pedals.",
+   "start": 138.688,
+   "end": 142.25
+  },
+  {
+   "t": "Tesla reportedly offered the vehicle to selected customers under the following pricing structure.",
+   "start": 142.25,
+   "end": 148.1
+  },
+  {
+   "t": "Vehicle purchase price: 29,990 dollars.",
+   "start": 148.1,
+   "end": 152.95
+  },
+  {
+   "t": "Autonomous-driving subscription: 299 dollars, Per month.",
+   "start": 152.95,
+   "end": 158.05
+  },
+  {
+   "t": "Annual software expenditure: 3,588 dollars.",
+   "start": 158.05,
+   "end": 163.188
+  },
+  {
+   "t": "10-year software expenditure: 35,880 dollars.",
+   "start": 163.188,
+   "end": 168.35
+  },
+  {
+   "t": "Reported offer to selected customers.",
+   "start": 168.35,
+   "end": 171.1
+  },
+  {
+   "t": "Ten-year calculation assumes unchanged pricing and uninterrupted subscription.",
+   "start": 171.1,
+   "end": 176.113
+  },
+  {
+   "t": "The vehicle's private operation is reportedly restricted to approved Robotaxi operating areas.",
+   "start": 176.113,
+   "end": 182.175
+  },
+  {
+   "t": "Additionally, NHTSA is investigating Tesla's certification of the vehicle against applicable federal safety requirements.",
+   "start": 182.175,
+   "end": 189.738
+  },
+  {
+   "t": "The investigation is not a finding of wrongdoing.",
+   "start": 189.738,
+   "end": 192.963
+  },
+  {
+   "t": "Why this is strategically significant.",
+   "start": 192.963,
+   "end": 195.725
+  },
+  {
+   "t": "Historically, purchasing a vehicle gives customers access to its fundamental transportation capability.",
+   "start": 195.725,
+   "end": 202.287
+  },
+  {
+   "t": "With Cybercab's reported business model, customers may own the physical product while depending on an ongoing digital service to access its primary mobility function.",
+   "start": 202.287,
+   "end": 212.012
+  },
+  {
+   "t": "Ownership dimension, Conventional vehicle, Cybercab model.",
+   "start": 212.012,
+   "end": 216.075
+  },
+  {
+   "t": "Physical asset: Customer owns, Customer owns.",
+   "start": 216.075,
+   "end": 219.8
+  },
+  {
+   "t": "Driving capability: Human operated, Software dependent.",
+   "start": 219.8,
+   "end": 224.375
+  },
+  {
+   "t": "Geographic availability: Broad legal road access, Approved operating domain.",
+   "start": 224.375,
+   "end": 229.9
+  },
+  {
+   "t": "Software subscription: Generally optional, Central to intended mobility.",
+   "start": 229.9,
+   "end": 235.2
+  },
+  {
+   "t": "Service interruption: Often retains manual driving, No conventional manual fallback.",
+   "start": 235.2,
+   "end": 241.387
+  },
+  {
+   "t": "Customer role: Driver and passenger, Passenger and fleet owner.",
+   "start": 241.387,
+   "end": 246.088
+  },
+  {
+   "t": "This introduces a new category of automotive UX: mobility entitlement management.",
+   "start": 246.088,
+   "end": 251.938
+  },
+  {
+   "t": "The customer needs to understand not only whether the vehicle is mechanically operational, but also whether its transportation service is currently available.",
+   "start": 251.938,
+   "end": 260.9
+  },
+  {
+   "t": "Interactive concept: Cybercab lifetime revenue.",
+   "start": 260.9,
+   "end": 264.837
+  },
+  {
+   "t": "Vehicle plus software revenue model.",
+   "start": 264.837,
+   "end": 267.5
+  },
+  {
+   "t": "Based on the reported 29,990 dollars vehicle purchase price.",
+   "start": 267.5,
+   "end": 272.962
+  },
+  {
+   "t": "Ownership duration: 10 years.",
+   "start": 272.962,
+   "end": 275.488
+  },
+  {
+   "t": "Monthly software subscription: 299 dollars.",
+   "start": 275.488,
+   "end": 279.887
+  },
+  {
+   "t": "Subscription-active months: 100 percent.",
+   "start": 279.887,
+   "end": 283.375
+  },
+  {
+   "t": "65,870 dollars, Combined nominal vehicle and subscription revenue.",
+   "start": 283.375,
+   "end": 289.5
+  },
+  {
+   "t": "Vehicle.",
+   "start": 289.5,
+   "end": 290.562
+  },
+  {
+   "t": "Software.",
+   "start": 290.562,
+   "end": 291.675
+  },
+  {
+   "t": "Physical vehicle: 29,990 dollars.",
+   "start": 291.675,
+   "end": 296.209
+  },
+  {
+   "t": "Software revenue: 35,880 dollars.",
+   "start": 296.209,
+   "end": 300.647
+  },
+  {
+   "t": "Software share of revenue: 54.5 percent.",
+   "start": 300.647,
+   "end": 304.772
+  },
+  {
+   "t": "Software exceeds vehicle price after: 8.4 years.",
+   "start": 304.772,
+   "end": 309.147
+  },
+  {
+   "t": "Illustrative gross revenue, not profit.",
+   "start": 309.147,
+   "end": 311.909
+  },
+  {
+   "t": "Excludes operating costs, financing, insurance, taxes, infrastructure and future price changes.",
+   "start": 311.909,
+   "end": 318.434
+  },
+  {
+   "t": "Reduced subscription availability is a hypothetical sensitivity test, not a confirmed Cybercab ownership option.",
+   "start": 318.434,
+   "end": 325.897
+  },
+  {
+   "t": "At the reported subscription price, cumulative software payments exceed the original vehicle purchase price after approximately 8.4 years.",
+   "start": 325.897,
+   "end": 334.984
+  },
+  {
+   "t": "For your SaaS revenue simulator, this suggests an important distinction between optional digital features and software that enables the product's fundamental utility.",
+   "start": 334.984,
+   "end": 344.947
+  },
+  {
+   "t": "Strategic takeaway: In a highly autonomous vehicle, software availability becomes part of the customer's basic transportation experience—not simply an infotainment entitlement.",
+   "start": 344.947,
+   "end": 356.596
+  },
+  {
+   "t": "Tesla FSD 15.1.6: OTA can fundamentally redesign an existing cockpit.",
+   "start": 356.596,
+   "end": 363.834
+  },
+  {
+   "t": "December 23, Production OTA, HMI architecture, Cross-platform consistency.",
+   "start": 363.834,
+   "end": 370.522
+  },
+  {
+   "t": "Tesla began distributing firmware 2026.44.25.12, bringing FSD 15.1.6 and Reality View to eligible AI4-equipped Model S and Model X vehicles.",
+   "start": 370.522,
+   "end": 384.409
+  },
+  {
+   "t": "The most important UX change is the relocation of driving visualization and self-driving controls to the center touchscreen.",
+   "start": 384.409,
+   "end": 392.084
+  },
+  {
+   "t": "Previous architecture.",
+   "start": 392.084,
+   "end": 393.859
+  },
+  {
+   "t": "Driving visualization primarily located in the instrument cluster.",
+   "start": 393.859,
+   "end": 398.272
+  },
+  {
+   "t": "Updated architecture.",
+   "start": 398.272,
+   "end": 400.059
+  },
+  {
+   "t": "Driving visualization and FSD controls relocated to the center display.",
+   "start": 400.059,
+   "end": 405.147
+  },
+  {
+   "t": "Why this matters.",
+   "start": 405.147,
+   "end": 406.634
+  },
+  {
+   "t": "Tesla is using OTA to change the functional relationship between physical displays years after the vehicle's original design.",
+   "start": 406.634,
+   "end": 414.522
+  },
+  {
+   "t": "That is more consequential than changing colors, typography or adding widgets.",
+   "start": 414.522,
+   "end": 419.634
+  },
+  {
+   "t": "Before, Model-specific HMI architecture.",
+   "start": 419.634,
+   "end": 422.796
+  },
+  {
+   "t": "65 miles per hour, ADAS visualization.",
+   "start": 422.796,
+   "end": 426.559
+  },
+  {
+   "t": "Navigation and infotainment.",
+   "start": 426.559,
+   "end": 428.846
+  },
+  {
+   "t": "After, Shared visualization architecture.",
+   "start": 428.846,
+   "end": 431.822
+  },
+  {
+   "t": "65 miles per hour, Driving essentials.",
+   "start": 431.822,
+   "end": 435.072
+  },
+  {
+   "t": "Reality View and driving controls.",
+   "start": 435.072,
+   "end": 437.697
+  },
+  {
+   "t": "Conceptual comparison of information allocation, not exact Tesla UI screenshots.",
+   "start": 437.697,
+   "end": 443.609
+  },
+  {
+   "t": "Implications for GM's multi-brand HMI strategy.",
+   "start": 443.609,
+   "end": 447.484
+  },
+  {
+   "t": "A centralized SDV architecture could potentially support common experience components across different display configurations while maintaining brand differentiation.",
+   "start": 447.484,
+   "end": 457.171
+  },
+  {
+   "t": "Experience component, Recommended strategy.",
+   "start": 457.171,
+   "end": 460.622
+  },
+  {
+   "t": "ADAS system states: Common interaction logic.",
+   "start": 460.622,
+   "end": 464.421
+  },
+  {
+   "t": "Safety warnings: Consistent meaning and priority.",
+   "start": 464.421,
+   "end": 468.247
+  },
+  {
+   "t": "Driving visualization: Reusable rendering architecture.",
+   "start": 468.247,
+   "end": 472.459
+  },
+  {
+   "t": "Display allocation: Adaptable to vehicle hardware.",
+   "start": 472.459,
+   "end": 476.359
+  },
+  {
+   "t": "Brand expression: Brand-specific visual treatment.",
+   "start": 476.359,
+   "end": 480.072
+  },
+  {
+   "t": "Customer preferences: Persistent across compatible vehicles.",
+   "start": 480.072,
+   "end": 484.584
+  },
+  {
+   "t": "The challenge is preserving familiarity when OTA changes the location of important information.",
+   "start": 484.584,
+   "end": 490.784
+  },
+  {
+   "t": "A technically successful update can still create a human-factors problem if customers need to relearn established interaction patterns.",
+   "start": 490.784,
+   "end": 499.122
+  },
+  {
+   "t": "Strategic takeaway: Future automotive design systems should define how experiences migrate between displays, not simply how individual screens are designed.",
+   "start": 499.122,
+   "end": 509.209
+  },
+  {
+   "t": "Tesla Holiday Update: Five features worth benchmarking.",
+   "start": 509.209,
+   "end": 513.422
+  },
+  {
+   "t": "December 23 through 24, OTA, Accessibility, Accessories, AI, Stationary UX.",
+   "start": 513.422,
+   "end": 520.596
+  },
+  {
+   "t": "The Holiday Update contains several seemingly small features with larger strategic implications.",
+   "start": 520.596,
+   "end": 526.484
+  },
+  {
+   "t": "Tap to Park.",
+   "start": 526.484,
+   "end": 527.771
+  },
+  {
+   "t": "Customers can interact with the reconstructed driving environment to communicate a parking intention.",
+   "start": 527.771,
+   "end": 534.197
+  },
+  {
+   "t": "Design significance: The ADAS visualization becomes an interactive control surface rather than a passive representation.",
+   "start": 534.197,
+   "end": 542.646
+  },
+  {
+   "t": "Bike Rack Mode.",
+   "start": 542.646,
+   "end": 543.959
+  },
+  {
+   "t": "Allows supported driving assistance with a hitch-mounted accessory while changing certain parking and reversing behaviors.",
+   "start": 543.959,
+   "end": 550.959
+  },
+  {
+   "t": "Design significance: Physical vehicle configuration influences software behavior.",
+   "start": 550.959,
+   "end": 556.884
+  },
+  {
+   "t": "XL Text Size.",
+   "start": 556.884,
+   "end": 558.534
+  },
+  {
+   "t": "Adds a larger typography option on supported vehicles, initially limited to English.",
+   "start": 558.534,
+   "end": 564.172
+  },
+  {
+   "t": "Design significance: Accessibility can continue evolving after SOP.",
+   "start": 564.172,
+   "end": 569.609
+  },
+  {
+   "t": "Grok Bots.",
+   "start": 569.609,
+   "end": 570.784
+  },
+  {
+   "t": "Supported customers can interact with AI bots and return to them through the interface.",
+   "start": 570.784,
+   "end": 576.034
+  },
+  {
+   "t": "Design significance: Vehicle AI begins expanding beyond a single assistant interaction.",
+   "start": 576.034,
+   "end": 582.284
+  },
+  {
+   "t": "Disney Plus integration.",
+   "start": 582.284,
+   "end": 584.259
+  },
+  {
+   "t": "Supported parked and rear-passenger entertainment experiences expand.",
+   "start": 584.259,
+   "end": 589.536
+  },
+  {
+   "t": "Design significance: Stationary and passenger UX continue developing independently of driving functions.",
+   "start": 589.536,
+   "end": 597.173
+  },
+  {
+   "t": "My highest-priority feature: Bike Rack Mode.",
+   "start": 597.173,
+   "end": 600.448
+  },
+  {
+   "t": "This is especially relevant to your previous accessory UX work at Scout and your current EV lifestyle experience strategy.",
+   "start": 600.448,
+   "end": 608.061
+  },
+  {
+   "t": "Tesla's implementation reportedly changes automated arrival behavior, disables certain parking functions and avoids reversing as part of the supported FSD arrival workflow.",
+   "start": 608.061,
+   "end": 619.124
+  },
+  {
+   "t": "That suggests an opportunity to establish a more comprehensive accessory-aware vehicle architecture.",
+   "start": 619.124,
+   "end": 625.323
+  },
+  {
+   "t": "Physical accessory, Potential software adaptation.",
+   "start": 625.323,
+   "end": 629.186
+  },
+  {
+   "t": "Bike rack: Parking and rear-clearance behavior.",
+   "start": 629.186,
+   "end": 632.499
+  },
+  {
+   "t": "Trailer: Navigation, range estimation, camera views.",
+   "start": 632.499,
+   "end": 636.899
+  },
+  {
+   "t": "Roof cargo box: Clearance awareness and energy estimation.",
+   "start": 636.899,
+   "end": 641.261
+  },
+  {
+   "t": "Camping refrigerator: Energy management and remote monitoring.",
+   "start": 641.261,
+   "end": 645.586
+  },
+  {
+   "t": "Rooftop tent: Stationary controls and lighting.",
+   "start": 645.586,
+   "end": 649.298
+  },
+  {
+   "t": "Snowplow: Specialized low-speed controls and camera presentation.",
+   "start": 649.298,
+   "end": 654.073
+  },
+  {
+   "t": "These are proposed future experiences, not a list of announced Tesla capabilities.",
+   "start": 654.073,
+   "end": 659.524
+  },
+  {
+   "t": "Ideally, the vehicle would recognize compatible accessories automatically, verify their configuration and communicate which functions have changed.",
+   "start": 659.524,
+   "end": 668.911
+  },
+  {
+   "t": "Strategic takeaway: Accessories should be treated as extensions of the vehicle's digital capability architecture, not merely physical products.",
+   "start": 668.911,
+   "end": 677.961
+  },
+  {
+   "t": "Autonomous driving: Global deployment becomes a UX problem.",
+   "start": 677.961,
+   "end": 682.348
+  },
+  {
+   "t": "December 22 through 28, International ADAS deployment, Localization, Regulatory availability.",
+   "start": 682.348,
+   "end": 690.036
+  },
+  {
+   "t": "Tesla published a video announcing the start of its supervised FSD rollout in Germany on December 22.",
+   "start": 690.036,
+   "end": 697.061
+  },
+  {
+   "t": "Separate reporting indicates that Taiwan approved a road-testing program for Tesla Assisted Driving, scheduled to begin December 28 and covering at least 5,600 kilometers.",
+   "start": 697.061,
+   "end": 708.399
+  },
+  {
+   "t": "This represents testing permission rather than general customer availability.",
+   "start": 708.399,
+   "end": 713.249
+  },
+  {
+   "t": "Why global deployment matters to automotive designers.",
+   "start": 713.249,
+   "end": 716.798
+  },
+  {
+   "t": "An identical vehicle may deliver different experiences depending on its market, software branch, hardware generation and regulatory approval.",
+   "start": 716.798,
+   "end": 725.723
+  },
+  {
+   "t": "This creates a problem that conventional feature-based HMI architecture does not handle particularly well.",
+   "start": 725.723,
+   "end": 732.348
+  },
+  {
+   "t": "Five conditions governing feature availability.",
+   "start": 732.348,
+   "end": 735.536
+  },
+  {
+   "t": "A future Super Cruise interface should potentially distinguish among several reasons a capability is unavailable.",
+   "start": 735.536,
+   "end": 742.686
+  },
+  {
+   "t": "1, Hardware, Does the vehicle support it?",
+   "start": 742.686,
+   "end": 745.298
+  },
+  {
+   "t": "2, Software, Is the required version installed?",
+   "start": 745.298,
+   "end": 748.473
+  },
+  {
+   "t": "3, Entitlement, Does the customer have access?",
+   "start": 748.473,
+   "end": 751.861
+  },
+  {
+   "t": "4, Regulation, Is operation permitted here?",
+   "start": 751.861,
+   "end": 755.124
+  },
+  {
+   "t": "5, Environment, Are current conditions appropriate?",
+   "start": 755.124,
+   "end": 758.698
+  },
+  {
+   "t": "Customer experience availability.",
+   "start": 758.698,
+   "end": 761.249
+  },
+  {
+   "t": "System condition, Appropriate customer explanation.",
+   "start": 761.249,
+   "end": 765.136
+  },
+  {
+   "t": "Unsupported hardware: Not supported by this vehicle.",
+   "start": 765.136,
+   "end": 769.011
+  },
+  {
+   "t": "Missing software: Software update required.",
+   "start": 769.011,
+   "end": 772.336
+  },
+  {
+   "t": "Missing entitlement: Subscription or activation required.",
+   "start": 772.336,
+   "end": 776.636
+  },
+  {
+   "t": "Geographic restriction: Not available in this region.",
+   "start": 776.636,
+   "end": 780.461
+  },
+  {
+   "t": "Environmental limitation: Temporarily unavailable.",
+   "start": 780.461,
+   "end": 784.598
+  },
+  {
+   "t": "System fault: Service or diagnostic action required.",
+   "start": 784.598,
+   "end": 788.798
+  },
+  {
+   "t": "A generic unavailable message does not help customers understand what they can do next.",
+   "start": 788.798,
+   "end": 794.136
+  },
+  {
+   "t": "This is especially important for features customers have paid to access.",
+   "start": 794.136,
+   "end": 798.598
+  },
+  {
+   "t": "SiMa.ai plus Synopsys: AI requirements must be defined before SOP.",
+   "start": 798.598,
+   "end": 804.286
+  },
+  {
+   "t": "December 28, New announcement, Automotive computing, CES 2027.",
+   "start": 804.286,
+   "end": 810.036
+  },
+  {
+   "t": "Today, SiMa.ai announced that its CES demonstration with Synopsys will focus on developing automotive AI solutions for ADAS and in-vehicle infotainment.",
+   "start": 810.036,
+   "end": 820.249
+  },
+  {
+   "t": "The demonstration emphasizes early architecture validation, workload-optimized silicon and a more scalable development process.",
+   "start": 820.249,
+   "end": 828.611
+  },
+  {
+   "t": "This is a supplier technology announcement, not a production vehicle launch.",
+   "start": 828.611,
+   "end": 833.374
+  },
+  {
+   "t": "Nevertheless, it reinforces an important argument for your hardware-first SDV strategy.",
+   "start": 833.374,
+   "end": 839.411
+  },
+  {
+   "t": "The problem with traditional feature planning.",
+   "start": 839.411,
+   "end": 842.236
+  },
+  {
+   "t": "An OEM may define an attractive future experience roadmap without determining whether the vehicle's original computing architecture can support it.",
+   "start": 842.236,
+   "end": 851.161
+  },
+  {
+   "t": "Consider the hardware implications of several future AI experiences.",
+   "start": 851.161,
+   "end": 855.848
+  },
+  {
+   "t": "Experience, Potential hardware dependencies.",
+   "start": 855.848,
+   "end": 859.298
+  },
+  {
+   "t": "Multimodal assistant: Microphones, cameras, AI compute.",
+   "start": 859.298,
+   "end": 863.661
+  },
+  {
+   "t": "Personalized cabin: Occupant sensing, memory, actuators.",
+   "start": 863.661,
+   "end": 868.173
+  },
+  {
+   "t": "Advanced ADAS: Exterior sensors, compute, thermal capacity.",
+   "start": 868.173,
+   "end": 873.641
+  },
+  {
+   "t": "Local AI reasoning: AI accelerator, RAM, storage.",
+   "start": 873.641,
+   "end": 878.979
+  },
+  {
+   "t": "Stationary monitoring: Low-power sensing and processing.",
+   "start": 878.979,
+   "end": 883.042
+  },
+  {
+   "t": "Adaptive OTA: Storage, networking, software isolation.",
+   "start": 883.042,
+   "end": 887.354
+  },
+  {
+   "t": "The most expensive time to discover a hardware limitation is after the vehicle has entered production.",
+   "start": 887.354,
+   "end": 893.779
+  },
+  {
+   "t": "Related December benchmark: Micron LPDDR6.",
+   "start": 893.779,
+   "end": 897.979
+  },
+  {
+   "t": "On December 10, Micron announced initial shipments of automotive-grade LPDDR6 memory, emphasizing bandwidth and power efficiency for edge intelligence.",
+   "start": 897.979,
+   "end": 908.216
+  },
+  {
+   "t": "This deserves attention because AI capability is not determined by computing performance alone.",
+   "start": 908.216,
+   "end": 914.154
+  },
+  {
+   "t": "Lifetime AI capability: AI compute, Sensor quality, Memory bandwidth, Power and thermal, Storage.",
+   "start": 914.154,
+   "end": 921.754
+  },
+  {
+   "t": "Conceptual hardware dependency model.",
+   "start": 921.754,
+   "end": 924.567
+  },
+  {
+   "t": "A bottleneck in any domain can limit future software capabilities.",
+   "start": 924.567,
+   "end": 929.029
+  },
+  {
+   "t": "For a 2029 vehicle expected to receive updates into the late 2030s, hardware headroom should be evaluated against future experience workloads, not simply today's feature list.",
+   "start": 929.029,
+   "end": 940.641
+  },
+  {
+   "t": "Strategic takeaway: Define the lifetime AI capability envelope before committing to the SOP hardware architecture.",
+   "start": 940.641,
+   "end": 948.129
+  },
+  {
+   "t": "One Map strategy: HERE and NVIDIA integrate navigation with driving intelligence.",
+   "start": 948.129,
+   "end": 953.716
+  },
+  {
+   "t": "December 16 announcement, Additional benchmark not covered in last week's briefing.",
+   "start": 953.716,
+   "end": 959.354
+  },
+  {
+   "t": "HERE Technologies and NVIDIA announced an expanded collaboration integrating HERE's live mapping and navigation technology with NVIDIA's Alpamayo driving software on Hyperion.",
+   "start": 959.354,
+   "end": 970.491
+  },
+  {
+   "t": "The companies plan to demonstrate the integrated solution at CES 2027.",
+   "start": 970.491,
+   "end": 975.991
+  },
+  {
+   "t": "HERE's mapping platform provides information including road geometry, lane attributes, speed limits and traffic regulations across more than 200 countries and territories.",
+   "start": 975.991,
+   "end": 986.841
+  },
+  {
+   "t": "The strategic significance is that navigation and automated driving could operate from a more consistent understanding of the environment.",
+   "start": 986.841,
+   "end": 994.854
+  },
+  {
+   "t": "Traditional versus integrated architecture.",
+   "start": 994.854,
+   "end": 997.966
+  },
+  {
+   "t": "Traditional fragmented architecture.",
+   "start": 997.966,
+   "end": 1000.567
+  },
+  {
+   "t": "Navigation, Route and map.",
+   "start": 1000.567,
+   "end": 1002.891
+  },
+  {
+   "t": "ADAS, Driving perception.",
+   "start": 1002.891,
+   "end": 1005.016
+  },
+  {
+   "t": "Connected, Traffic and services.",
+   "start": 1005.016,
+   "end": 1007.704
+  },
+  {
+   "t": "Integrated environment architecture.",
+   "start": 1007.704,
+   "end": 1010.292
+  },
+  {
+   "t": "Shared environmental context, Map, Road rules, Perception, Traffic.",
+   "start": 1010.292,
+   "end": 1014.954
+  },
+  {
+   "t": "Navigation, ADAS, AI assistant.",
+   "start": 1014.954,
+   "end": 1017.729
+  },
+  {
+   "t": "Proposed experience architecture inspired by the partnership, not its actual technical implementation.",
+   "start": 1017.729,
+   "end": 1024.429
+  },
+  {
+   "t": "Why this matters to your One Map experience strategy.",
+   "start": 1024.429,
+   "end": 1027.941
+  },
+  {
+   "t": "Navigation should potentially become a shared spatial intelligence layer across the vehicle, rather than an isolated application.",
+   "start": 1027.941,
+   "end": 1035.716
+  },
+  {
+   "t": "That could enable more consistent experiences involving route planning, ADAS availability, charging, parking, towing, environmental hazards and AI-assisted journey planning.",
+   "start": 1035.716,
+   "end": 1046.292
+  },
+  {
+   "t": "For example, a customer towing a trailer should not receive a navigation route that conflicts with the vehicle's driving-assistance capabilities or physical dimensions.",
+   "start": 1046.292,
+   "end": 1056.104
+  },
+  {
+   "t": "A shared context architecture could help reduce such inconsistencies, provided each safety-critical system independently validates the information it uses.",
+   "start": 1056.104,
+   "end": 1065.804
+  },
+  {
+   "t": "Strategic takeaway: One Map should mean one coherent understanding of the journey—not merely a consistent map appearance across displays.",
+   "start": 1065.804,
+   "end": 1074.679
+  },
+  {
+   "t": "AI assistant UX: Could an independent AI Box extend vehicle longevity?",
+   "start": 1074.679,
+   "end": 1080.304
+  },
+  {
+   "t": "December 17 announcement, CES benchmark, Modular hardware, Onboard intelligence.",
+   "start": 1080.304,
+   "end": 1086.579
+  },
+  {
+   "t": "Cerence announced plans to offer its xUI platform running on a dedicated AI Box built on NVIDIA DRIVE AGX Thor.",
+   "start": 1086.579,
+   "end": 1094.029
+  },
+  {
+   "t": "The proposed architecture provides additional computing headroom for multimodal vision, reasoning and agent-based experiences between major vehicle platform updates.",
+   "start": 1094.029,
+   "end": 1104.042
+  },
+  {
+   "t": "This was announced before the current briefing window but is particularly relevant to the hardware longevity discussion.",
+   "start": 1104.042,
+   "end": 1110.691
+  },
+  {
+   "t": "Three possible AI hardware strategies.",
+   "start": 1110.691,
+   "end": 1113.579
+  },
+  {
+   "t": "Centralized computing.",
+   "start": 1113.579,
+   "end": 1115.466
+  },
+  {
+   "t": "Integrate AI into the main vehicle computing architecture.",
+   "start": 1115.466,
+   "end": 1119.404
+  },
+  {
+   "t": "Potentially efficient, but future capability depends on the original hardware envelope.",
+   "start": 1119.404,
+   "end": 1124.792
+  },
+  {
+   "t": "Dedicated AI module.",
+   "start": 1124.792,
+   "end": 1126.804
+  },
+  {
+   "t": "Provide specialized computing capacity for evolving cabin intelligence and AI workloads.",
+   "start": 1126.804,
+   "end": 1133.016
+  },
+  {
+   "t": "Hybrid local-cloud intelligence.",
+   "start": 1133.016,
+   "end": 1135.404
+  },
+  {
+   "t": "Combine onboard processing with more flexible cloud-based reasoning, subject to connectivity, latency and privacy constraints.",
+   "start": 1135.404,
+   "end": 1143.466
+  },
+  {
+   "t": "Cerence has not established that its AI Box will be a customer-upgradeable aftermarket module.",
+   "start": 1143.466,
+   "end": 1150.099
+  },
+  {
+   "t": "However, its approach raises a valuable strategic question: could future OEMs design a serviceable AI computing module that evolves independently of the vehicle's primary lifecycle?",
+   "start": 1150.099,
+   "end": 1161.623
+  },
+  {
+   "t": "A replaceable module could potentially extend vehicle intelligence, reduce hardware obsolescence and introduce new ownership upgrade opportunities.",
+   "start": 1161.623,
+   "end": 1170.686
+  },
+  {
+   "t": "Cost, thermal management, cybersecurity and safety validation would be substantial considerations.",
+   "start": 1170.686,
+   "end": 1177.248
+  },
+  {
+   "t": "Research and standards watch: ADAS is becoming mainstream.",
+   "start": 1177.248,
+   "end": 1181.549
+  },
+  {
+   "t": "One useful research benchmark for your 2027 planning is the November 16 report from the Partnership for Analytics Research in Traffic Safety (PARTS).",
+   "start": 1181.549,
+   "end": 1191.524
+  },
+  {
+   "t": "Although not newly published this week, its dataset provides important context for the industry's transition toward increasingly automated vehicles.",
+   "start": 1191.524,
+   "end": 1200.474
+  },
+  {
+   "t": "Vehicles in research dataset: 139 million.",
+   "start": 1200.474,
+   "end": 1204.799
+  },
+  {
+   "t": "Vehicle models: 256.",
+   "start": 1204.799,
+   "end": 1207.761
+  },
+  {
+   "t": "Technologies analyzed: 24.",
+   "start": 1207.761,
+   "end": 1210.611
+  },
+  {
+   "t": "Level 2 active driving assistance penetration: 50 percent.",
+   "start": 1210.611,
+   "end": 1215.323
+  },
+  {
+   "t": "Model year 2025 dataset.",
+   "start": 1215.323,
+   "end": 1218.024
+  },
+  {
+   "t": "The important implication is that basic driving assistance is becoming less of a differentiator.",
+   "start": 1218.024,
+   "end": 1223.886
+  },
+  {
+   "t": "Future competition will increasingly depend on experience quality, supported journey coverage, behavioral consistency, trust and ease of use.",
+   "start": 1223.886,
+   "end": 1232.924
+  },
+  {
+   "t": "Standards to prioritize in 2027.",
+   "start": 1232.924,
+   "end": 1236.248
+  },
+  {
+   "t": "Standard, Design relevance.",
+   "start": 1236.248,
+   "end": 1238.549
+  },
+  {
+   "t": "ISO 15005: In-vehicle interaction and dialogue management.",
+   "start": 1238.549,
+   "end": 1244.436
+  },
+  {
+   "t": "ISO 15007: Driver visual behavior measurement.",
+   "start": 1244.436,
+   "end": 1249.448
+  },
+  {
+   "t": "ISO 15008: Visual information presentation.",
+   "start": 1249.448,
+   "end": 1254.611
+  },
+  {
+   "t": "ISO 21448: Safety of intended functionality.",
+   "start": 1254.611,
+   "end": 1259.461
+  },
+  {
+   "t": "ISO/PAS 8800: Automotive AI safety.",
+   "start": 1259.461,
+   "end": 1263.036
+  },
+  {
+   "t": "ISO 24089: Software-update engineering.",
+   "start": 1263.036,
+   "end": 1267.336
+  },
+  {
+   "t": "ISO/SAE 21434: Cybersecurity engineering.",
+   "start": 1267.336,
+   "end": 1272.474
+  },
+  {
+   "t": "SAE J3016: Automation levels and human responsibilities.",
+   "start": 1272.474,
+   "end": 1277.849
+  },
+  {
+   "t": "I did not identify a major newly finalized HMI standard or sufficiently verified new peer-reviewed human-factors study during this holiday week's coverage.",
+   "start": 1277.849,
+   "end": 1287.411
+  },
+  {
+   "t": "This week's design concept: Experience Capability Management.",
+   "start": 1287.411,
+   "end": 1291.861
+  },
+  {
+   "t": "Over the past month, we've discussed agent-defined vehicles, adaptive HMI and automotive AI authority.",
+   "start": 1291.861,
+   "end": 1298.636
+  },
+  {
+   "t": "This week's Cybercab and Tesla OTA developments suggest another foundational component: Experience Capability Management (ECM).",
+   "start": 1298.636,
+   "end": 1307.636
+  },
+  {
+   "t": "This is my proposed UX framework, not an established industry standard.",
+   "start": 1307.636,
+   "end": 1312.486
+  },
+  {
+   "t": "The objective is to determine what experiences a particular customer can access, in a particular vehicle, at a particular moment.",
+   "start": 1312.486,
+   "end": 1320.786
+  },
+  {
+   "t": "01, Physical capability, Sensors, Compute, Accessories.",
+   "start": 1320.786,
+   "end": 1325.386
+  },
+  {
+   "t": "02, Software capability, Installed features, OTA version.",
+   "start": 1325.386,
+   "end": 1330.049
+  },
+  {
+   "t": "03, Customer entitlement, Profile, Subscription, Permissions.",
+   "start": 1330.049,
+   "end": 1335.186
+  },
+  {
+   "t": "04, Operational eligibility, Location, Regulation, Environment.",
+   "start": 1335.186,
+   "end": 1340.761
+  },
+  {
+   "t": "05, Experience orchestration, AI, HMI, Connected services.",
+   "start": 1340.761,
+   "end": 1346.873
+  },
+  {
+   "t": "Available customer experience.",
+   "start": 1346.873,
+   "end": 1349.323
+  },
+  {
+   "t": "Interactive prototype: Dynamic experience availability.",
+   "start": 1349.323,
+   "end": 1353.623
+  },
+  {
+   "t": "Future SDV, Illustrative experience prototype.",
+   "start": 1353.623,
+   "end": 1357.611
+  },
+  {
+   "t": "Vehicle hardware generation: Legacy, Next generation.",
+   "start": 1357.611,
+   "end": 1361.636
+  },
+  {
+   "t": "Vehicle state: Driving, Parked.",
+   "start": 1361.636,
+   "end": 1364.274
+  },
+  {
+   "t": "Checked: Advanced driving entitlement active.",
+   "start": 1364.274,
+   "end": 1367.611
+  },
+  {
+   "t": "Checked: Supported geographic region.",
+   "start": 1367.611,
+   "end": 1370.524
+  },
+  {
+   "t": "Unchecked: Compatible hitch accessory detected.",
+   "start": 1370.524,
+   "end": 1374.149
+  },
+  {
+   "t": "Your vehicle experiences.",
+   "start": 1374.149,
+   "end": 1376.198
+  },
+  {
+   "t": "3 of 6 available.",
+   "start": 1376.198,
+   "end": 1377.998
+  },
+  {
+   "t": "Basic vehicle controls, Available.",
+   "start": 1377.998,
+   "end": 1380.549
+  },
+  {
+   "t": "Advanced driving assistance, Available under supported conditions.",
+   "start": 1380.549,
+   "end": 1385.049
+  },
+  {
+   "t": "Multimodal AI assistant, Available.",
+   "start": 1385.049,
+   "end": 1387.873
+  },
+  {
+   "t": "Theater experience, Park to access.",
+   "start": 1387.873,
+   "end": 1390.674
+  },
+  {
+   "t": "Accessory-aware parking, No accessory detected.",
+   "start": 1390.674,
+   "end": 1394.198
+  },
+  {
+   "t": "Camping experience, Park to access.",
+   "start": 1394.198,
+   "end": 1397.149
+  },
+  {
+   "t": "Hypothetical feature rules for UX exploration, not validated vehicle-control logic or an actual GM product.",
+   "start": 1397.149,
+   "end": 1404.873
+  },
+  {
+   "t": "Try changing the hardware generation, subscription status or vehicle state.",
+   "start": 1404.873,
+   "end": 1409.961
+  },
+  {
+   "t": "Instead of displaying the same static feature menu to every customer, the vehicle communicates its current capability and explains restrictions.",
+   "start": 1409.961,
+   "end": 1418.736
+  },
+  {
+   "t": "This framework could connect your driver profile strategy, personalized OTA, accessory UX, digital revenue simulator and hardware roadmap.",
+   "start": 1418.736,
+   "end": 1428.136
+  },
+  {
+   "t": "2026 year-end review: Six strategic shifts to carry into 2027.",
+   "start": 1428.136,
+   "end": 1434.336
+  },
+  {
+   "t": "Since this is the final Monday briefing of 2026, I would consolidate the major themes from our recent briefings into six strategic directions.",
+   "start": 1434.336,
+   "end": 1443.599
+  },
+  {
+   "t": "01, Feature-based ADAS.",
+   "start": 1443.599,
+   "end": 1446.224
+  },
+  {
+   "t": "Journey-based ADAS, Customers increasingly evaluate how much of an entire journey the vehicle can assist with.",
+   "start": 1446.224,
+   "end": 1453.487
+  },
+  {
+   "t": "02, Voice assistant.",
+   "start": 1453.487,
+   "end": 1455.649
+  },
+  {
+   "t": "Vehicle-native AI agent, AI coordinates vehicle functions and connected services around customer intentions.",
+   "start": 1455.649,
+   "end": 1462.937
+  },
+  {
+   "t": "03, Fixed HMI.",
+   "start": 1462.937,
+   "end": 1465.212
+  },
+  {
+   "t": "Context-adaptive HMI, Interfaces become more personal while essential controls remain predictable.",
+   "start": 1465.212,
+   "end": 1472.074
+  },
+  {
+   "t": "04, Launch hardware.",
+   "start": 1472.074,
+   "end": 1474.024
+  },
+  {
+   "t": "Lifetime capability architecture, Hardware decisions determine which experiences remain achievable years after SOP.",
+   "start": 1474.024,
+   "end": 1481.762
+  },
+  {
+   "t": "05, Optional software.",
+   "start": 1481.762,
+   "end": 1484.124
+  },
+  {
+   "t": "Mobility entitlement, Digital services increasingly influence the fundamental utility of the vehicle.",
+   "start": 1484.124,
+   "end": 1490.762
+  },
+  {
+   "t": "06, Driving-centric UX.",
+   "start": 1490.762,
+   "end": 1493.574
+  },
+  {
+   "t": "Whole-life vehicle UX, Stationary activities, accessories, ownership and passenger experiences become larger design territories.",
+   "start": 1493.574,
+   "end": 1502.062
+  },
+  {
+   "t": "These are strategic interpretations of the developments we've covered, rather than predictions guaranteed to materialize.",
+   "start": 1502.062,
+   "end": 1509.337
+  },
+  {
+   "t": "CES 2027: Your final benchmark preparation.",
+   "start": 1509.337,
+   "end": 1513.837
+  },
+  {
+   "t": "January 6 through 9, 2027, Las Vegas.",
+   "start": 1513.837,
+   "end": 1517.962
+  },
+  {
+   "t": "With CES just over a week away, I would organize your benchmarking around these priorities.",
+   "start": 1517.962,
+   "end": 1523.687
+  },
+  {
+   "t": "Priority, Company, Technology to investigate.",
+   "start": 1523.687,
+   "end": 1527.425
+  },
+  {
+   "t": "Priority 1, Bosch plus Microsoft: Voice-to-motion interaction.",
+   "start": 1527.425,
+   "end": 1532.237
+  },
+  {
+   "t": "Priority 2, Valeo: Stationary intelligence and agentic sensing.",
+   "start": 1532.237,
+   "end": 1537.137
+  },
+  {
+   "t": "Priority 3, HERE plus NVIDIA: Integrated navigation and ADAS.",
+   "start": 1537.137,
+   "end": 1542.1
+  },
+  {
+   "t": "Priority 4, Cerence plus NVIDIA: Dedicated automotive AI computing.",
+   "start": 1542.1,
+   "end": 1547.637
+  },
+  {
+   "t": "Priority 5, SiMa.ai plus Synopsys: Early AI hardware architecture.",
+   "start": 1547.637,
+   "end": 1553.225
+  },
+  {
+   "t": "Priority 6, FORVIA: AI service orchestration and commerce.",
+   "start": 1553.225,
+   "end": 1558.05
+  },
+  {
+   "t": "Priority 7, AUMOVIO: Physical-digital HMI.",
+   "start": 1558.05,
+   "end": 1561.85
+  },
+  {
+   "t": "Priority 8, Kia: Physical modularity and intelligent accessories.",
+   "start": 1561.85,
+   "end": 1566.887
+  },
+  {
+   "t": "CES benchmark checklist.",
+   "start": 1566.887,
+   "end": 1569.175
+  },
+  {
+   "t": "Technology evaluation checklist.",
+   "start": 1569.175,
+   "end": 1571.899
+  },
+  {
+   "t": "0 out of 10.",
+   "start": 1571.899,
+   "end": 1573.399
+  },
+  {
+   "t": "Is this a concept, prototype or production-ready experience?",
+   "start": 1573.399,
+   "end": 1577.624
+  },
+  {
+   "t": "What sensors and computing hardware does it require?",
+   "start": 1577.624,
+   "end": 1581.012
+  },
+  {
+   "t": "Can existing vehicles receive it through OTA?",
+   "start": 1581.012,
+   "end": 1584.05
+  },
+  {
+   "t": "Does it work without cloud connectivity?",
+   "start": 1584.05,
+   "end": 1586.574
+  },
+  {
+   "t": "How does the customer understand system limitations?",
+   "start": 1586.574,
+   "end": 1589.999
+  },
+  {
+   "t": "What happens when the AI makes an incorrect assumption?",
+   "start": 1589.999,
+   "end": 1593.387
+  },
+  {
+   "t": "Does it create measurable customer value?",
+   "start": 1593.387,
+   "end": 1595.987
+  },
+  {
+   "t": "What is the business and monetization model?",
+   "start": 1595.987,
+   "end": 1598.762
+  },
+  {
+   "t": "Can it scale across brands and vehicle segments?",
+   "start": 1598.762,
+   "end": 1601.937
+  },
+  {
+   "t": "Can the experience evolve for 7 through 10 years?",
+   "start": 1601.937,
+   "end": 1605.187
+  },
+  {
+   "t": "Copy benchmark checklist.",
+   "start": 1605.187,
+   "end": 1607.287
+  },
+  {
+   "t": "Recommended priorities for your GM 2027 design strategy.",
+   "start": 1607.287,
+   "end": 1612.012
+  },
+  {
+   "t": "Priority, Strategic initiative.",
+   "start": 1612.012,
+   "end": 1614.824
+  },
+  {
+   "t": "Very high: Define lifetime hardware capability requirements before SOP.",
+   "start": 1614.824,
+   "end": 1620.324
+  },
+  {
+   "t": "Very high: Establish a shared AI authority and experience capability framework.",
+   "start": 1620.324,
+   "end": 1626.112
+  },
+  {
+   "t": "Very high: Develop journey-level Super Cruise experience metrics.",
+   "start": 1626.112,
+   "end": 1630.712
+  },
+  {
+   "t": "High: Connect navigation, ADAS and AI through shared environmental context.",
+   "start": 1630.712,
+   "end": 1636.399
+  },
+  {
+   "t": "High: Establish cross-platform HMI migration principles.",
+   "start": 1636.399,
+   "end": 1640.975
+  },
+  {
+   "t": "High: Connect physical accessories with adaptive software.",
+   "start": 1640.975,
+   "end": 1644.8
+  },
+  {
+   "t": "High: Model mobility entitlement alongside traditional SaaS revenue.",
+   "start": 1644.8,
+   "end": 1649.587
+  },
+  {
+   "t": "Bottom line.",
+   "start": 1649.587,
+   "end": 1650.774
+  },
+  {
+   "t": "The most important automotive UX shift in 2026 was not the introduction of larger displays, more applications or even more capable voice assistants.",
+   "start": 1650.774,
+   "end": 1660.574
+  },
+  {
+   "t": "It was the emerging transition from vehicles with intelligent features to vehicles whose entire experience is governed by intelligence.",
+   "start": 1660.574,
+   "end": 1668.612
+  },
+  {
+   "t": "Traditional vehicle: Hardware defines the product.",
+   "start": 1668.612,
+   "end": 1672.362
+  },
+  {
+   "t": "Software-defined vehicle: Software defines the capabilities.",
+   "start": 1672.362,
+   "end": 1676.725
+  },
+  {
+   "t": "AI-defined vehicle: Intelligence coordinates the capabilities.",
+   "start": 1676.725,
+   "end": 1681.437
+  },
+  {
+   "t": "Future customer-centered vehicle: The customer's life defines the experience.",
+   "start": 1681.437,
+   "end": 1686.612
+  },
+  {
+   "t": "That final statement aligns particularly well with your personalized OTA strategy: Your life defines the vehicle.",
+   "start": 1686.612,
+   "end": 1694.112
+  },
+  {
+   "t": "For 2027, I would expand that vision beyond OTA into a complete architecture connecting hardware, software, AI, permissions, accessories and customer lifestyles.",
+   "start": 1694.112,
+   "end": 1705.6
+  },
+  {
+   "t": "The opportunity is not simply to design a smarter vehicle.",
+   "start": 1705.6,
+   "end": 1709.524
+  },
+  {
+   "t": "It is to design a vehicle that can remain relevant as its owner's life changes.",
+   "start": 1709.524,
+   "end": 1714.274
+  },
+  {
+   "t": "Happy New Year, Lei!",
+   "start": 1714.274,
+   "end": 1715.787
+  },
+  {
+   "t": "CES 2027 should provide an especially interesting opportunity to test these strategic ideas against what the industry is actually building.",
+   "start": 1715.787,
+   "end": 1725.425
+  },
+  {
+   "t": "Coverage note: This holiday week's fresh developments were strongest in Tesla's private Cybercab delivery, production OTA updates and automotive AI hardware.",
+   "start": 1725.425,
+   "end": 1735.612
+  },
+  {
+   "t": "I supplemented them with previously uncovered December announcements and research relevant to 2027 planning.",
+   "start": 1735.612,
+   "end": 1742.662
+  },
+  {
+   "t": "I could not verify a comparably significant new non-Tesla production cockpit launch or newly finalized HMI standard.",
+   "start": 1742.662,
+   "end": 1750.79
+  },
+  {
+   "t": "Manufacturer claims, limited software rollouts, forthcoming CES demonstrations and my proposed design frameworks should be evaluated separately.",
+   "start": 1750.79,
+   "end": 1759.992
+  }
+ ]
+}

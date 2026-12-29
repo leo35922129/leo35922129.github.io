@@ -1,0 +1,19 @@
+Automotive UX Weekly Brief, for the week of December 22 through December 28, 2026. This is the three-minute summary.
+
+Executive summary: Autonomous driving enters a new ownership era. This week's most consequential development is Tesla's reported first Cybercab delivery to a private customer. It introduces a fundamentally different vehicle ownership model: owning a vehicle without conventional driving controls, whose mobility capability depends on software, service availability and regulatory permission. Tesla delivers its first privately owned Cybercab. A new ownership model combining physical vehicle ownership with subscription-based autonomous mobility. Tesla FSD 15.1.6 restructures Model S and X HMI. Driving visualization moves from the instrument cluster to the center display, creating greater interface consistency across vehicle platforms. Tesla introduces accessory-aware driving assistance. Bike Rack Mode demonstrates how physical accessories can influence automated driving behavior. SiMa.ai and Synopsys target earlier automotive AI architecture decisions. Today's announcement reinforces the importance of defining AI workloads and computing requirements before hardware development. For your GM advanced UX, Super Cruise, OnStar AI and SDV strategy work, I would particularly emphasize the relationship between physical ownership, software entitlement, hardware capability and experience availability.
+
+Tesla Cybercab: A fundamentally different vehicle ownership model. Vehicle purchase price: 29,990 dollars. The vehicle's private operation is reportedly restricted to approved Robotaxi operating areas. This introduces a new category of automotive UX: mobility entitlement management. Strategic takeaway: In a highly autonomous vehicle, software availability becomes part of the customer's basic transportation experience—not simply an infotainment entitlement.
+
+Tesla FSD 15.1.6: OTA can fundamentally redesign an existing cockpit. The most important UX change is the relocation of driving visualization and self-driving controls to the center touchscreen. Strategic takeaway: Future automotive design systems should define how experiences migrate between displays, not simply how individual screens are designed.
+
+Tesla Holiday Update: Five features worth benchmarking. Strategic takeaway: Accessories should be treated as extensions of the vehicle's digital capability architecture, not merely physical products.
+
+Autonomous driving: Global deployment becomes a UX problem. Tesla published a video announcing the start of its supervised FSD rollout in Germany on December 22.
+
+SiMa.ai plus Synopsys: AI requirements must be defined before SOP. Strategic takeaway: Define the lifetime AI capability envelope before committing to the SOP hardware architecture.
+
+One Map strategy: HERE and NVIDIA integrate navigation with driving intelligence. Strategic takeaway: One Map should mean one coherent understanding of the journey—not merely a consistent map appearance across displays.
+
+This week's design concept: Experience Capability Management. This week's Cybercab and Tesla OTA developments suggest another foundational component: Experience Capability Management (ECM). This is my proposed UX framework, not an established industry standard. The objective is to determine what experiences a particular customer can access, in a particular vehicle, at a particular moment.
+
+Bottom line. The most important automotive UX shift in 2026 was not the introduction of larger displays, more applications or even more capable voice assistants. It was the emerging transition from vehicles with intelligent features to vehicles whose entire experience is governed by intelligence. The opportunity is not simply to design a smarter vehicle. It is to design a vehicle that can remain relevant as its owner's life changes.

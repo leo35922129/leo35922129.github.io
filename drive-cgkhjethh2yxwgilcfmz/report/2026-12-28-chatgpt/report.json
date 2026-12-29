@@ -1,0 +1,68 @@
+{
+  "date": "2026-12-28",
+  "window": "Dec 22 – Dec 28, 2026",
+  "title": "Automotive UX Weekly Brief",
+  "source": "chatgpt",
+  "source_label": "ChatGPT · Automotive UX Weekly Brief",
+  "lead": "Cybercab private ownership · Tesla Holiday OTA · FSD 15.1.6 · Automotive AI hardware · One Map strategy · Connected services · CES 2027 · 2027 strategic outlook. Executive summary: Autonomous driving enters a new ownership era. This week's most consequential development is Tesla's reported first Cybercab delivery to a private customer. It introduces a fundamentally different vehicle ownership model: owning a vehicle without conventional driving controls, whose mobility capability depends on software, service availability and regulatory permission. Meanwhile, Tesla's Holiday Update demonstrates how OTA can fundamentally restructure an existing vehicle's HMI, rather than simply introduce additional features. Tesla delivers its first privately owned Cybercab; Tesla FSD 15.1.6 restructures Model S and X HMI; Tesla introduces accessory-aware driving assistance; SiMa.ai and Synopsys target earlier automotive AI architecture decisions. For your GM advanced UX, Super Cruise, OnStar AI and SDV strategy work, I would particularly emphasize the relationship between physical ownership, software entitlement, hardware capability and experience availability.",
+  "src": {
+    "reuters_cybercab": [
+      "Reuters, Dec 23",
+      "https://www.reuters.com/business/autos-transportation/tesla-delivers-first-cybercab-private-customer-amid-us-scrutiny-2026-12-23/"
+    ],
+    "notateslaapp_fsd": [
+      "Not a Tesla App",
+      "https://www.notateslaapp.com/software-updates/version/2026.44.25.12/release-notes"
+    ],
+    "teslanorth_model_sx": [
+      "TeslaNorth, Dec 23",
+      "https://teslanorth.com/2026/12/23/tesla-model-s-x-fsd-v15-1-6-holiday-update/"
+    ],
+    "ev_tap_to_park": [
+      "Watch Tesla's December 24 Tap to Park demonstration",
+      "https://eletric-vehicles.com/videos/tesla/tesla-fsd-tap-to-park-in-reality-view-anqlofff/"
+    ],
+    "sima_ces": [
+      "SiMa.ai, Dec 28",
+      "https://sima.ai/press-release/sima-ai-to-showcase-next-generation-automotive-ai-at-ces-2027/"
+    ],
+    "micron_lpddr6": [
+      "Micron, Dec 10",
+      "https://investors.micron.com/news/press-release/2026/Micron-First-to-Ship-Automotive-Grade-LPDDR6-Accelerating-AI-at-the-Intelligent-Edge/default.aspx"
+    ],
+    "here_nvidia": [
+      "HERE, Dec 16",
+      "https://www.here.com/about/press-releases/here-technologies-and-nvidia-expand-collaboration-on-integrated-automated-driving-solution"
+    ],
+    "cerence_ai_box": [
+      "GlobeNewswire, Dec 17",
+      "https://www.globenewswire.com/en/news-release/2026/12/17/3423443/0/en/cerence-ai-advances-in-vehicle-voice-and-vision-experiences-with-an-ai-box-built-on-nvidia.html"
+    ],
+    "mitre_parts": [
+      "MITRE",
+      "https://www.mitre.org/news-insights/news-release/parts-releases-largest-ever-report-advanced-driver-assistance-system"
+    ],
+    "iso": [
+      "ISO Standards",
+      "https://www.iso.org/standards.html"
+    ],
+    "sae": [
+      "SAE Standards",
+      "https://www.sae.org/standards"
+    ]
+  },
+  "audio": {
+    "summary": {
+      "file": "summary.mp3",
+      "duration_s": 259.416,
+      "label": "4:19",
+      "title": "3-min summary"
+    },
+    "deep": {
+      "file": "deep-dive.mp3",
+      "duration_s": 1759.992,
+      "label": "29:19",
+      "title": "Deep dive"
+    }
+  }
+}
